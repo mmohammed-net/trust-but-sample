@@ -1,0 +1,384 @@
+{
+  "ciciomt2024": {
+    "modal_benign_fingerprint_share_of_benign": 0.2835,
+    "ttl_used": 1000.0,
+    "mimicry": {
+      "p0.0": {
+        "attack_cache_hit_rate": 0.10619266055045871,
+        "attack_recall": 0.8937014820042343,
+        "skip_rate": 0.22374772773177137
+      },
+      "p0.02": {
+        "attack_cache_hit_rate": 0.10619266055045871,
+        "attack_recall": 0.8956892495883322,
+        "skip_rate": 0.21925368612401536
+      }
+    },
+    "low_and_slow": {
+      "p0.01": {
+        "M5": {
+          "empirical_P_caught": 0.05,
+          "theory_1_minus_1mp_M": 0.04900995010000009,
+          "trials": 100
+        },
+        "M10": {
+          "empirical_P_caught": 0.11,
+          "theory_1_minus_1mp_M": 0.09561792499119559,
+          "trials": 100
+        },
+        "M25": {
+          "empirical_P_caught": 0.26,
+          "theory_1_minus_1mp_M": 0.22217864060085335,
+          "trials": 100
+        },
+        "M50": {
+          "empirical_P_caught": 0.43,
+          "theory_1_minus_1mp_M": 0.39499393286246365,
+          "trials": 100
+        },
+        "M100": {
+          "empirical_P_caught": 0.65,
+          "theory_1_minus_1mp_M": 0.6339676587267709,
+          "trials": 100
+        }
+      },
+      "p0.02": {
+        "M5": {
+          "empirical_P_caught": 0.08,
+          "theory_1_minus_1mp_M": 0.09607920320000007,
+          "trials": 100
+        },
+        "M10": {
+          "empirical_P_caught": 0.19,
+          "theory_1_minus_1mp_M": 0.1829271931124533,
+          "trials": 100
+        },
+        "M25": {
+          "empirical_P_caught": 0.47,
+          "theory_1_minus_1mp_M": 0.39653527022110335,
+          "trials": 100
+        },
+        "M50": {
+          "empirical_P_caught": 0.64,
+          "theory_1_minus_1mp_M": 0.6358303199128832,
+          "trials": 100
+        },
+        "M100": {
+          "empirical_P_caught": 0.88,
+          "theory_1_minus_1mp_M": 0.8673804441052471,
+          "trials": 100
+        }
+      },
+      "p0.05": {
+        "M5": {
+          "empirical_P_caught": 0.22,
+          "theory_1_minus_1mp_M": 0.22621906250000023,
+          "trials": 100
+        },
+        "M10": {
+          "empirical_P_caught": 0.4,
+          "theory_1_minus_1mp_M": 0.4012630607616213,
+          "trials": 100
+        },
+        "M25": {
+          "empirical_P_caught": 0.73,
+          "theory_1_minus_1mp_M": 0.7226104268781662,
+          "trials": 100
+        },
+        "M50": {
+          "empirical_P_caught": 0.92,
+          "theory_1_minus_1mp_M": 0.9230550247232868,
+          "trials": 100
+        },
+        "M100": {
+          "empirical_P_caught": 0.99,
+          "theory_1_minus_1mp_M": 0.994079470779666,
+          "trials": 100
+        }
+      },
+      "p0.1": {
+        "M5": {
+          "empirical_P_caught": 0.35,
+          "theory_1_minus_1mp_M": 0.40950999999999993,
+          "trials": 100
+        },
+        "M10": {
+          "empirical_P_caught": 0.61,
+          "theory_1_minus_1mp_M": 0.6513215599,
+          "trials": 100
+        },
+        "M25": {
+          "empirical_P_caught": 0.93,
+          "theory_1_minus_1mp_M": 0.9282102012308147,
+          "trials": 100
+        },
+        "M50": {
+          "empirical_P_caught": 0.99,
+          "theory_1_minus_1mp_M": 0.9948462247926799,
+          "trials": 100
+        },
+        "M100": {
+          "empirical_P_caught": 1.0,
+          "theory_1_minus_1mp_M": 0.9999734386011124,
+          "trials": 100
+        }
+      }
+    },
+    "rf_recall_on_replay_attacks": 0.9964596565513997
+  },
+  "cicids2017": {
+    "modal_benign_fingerprint_share_of_benign": 0.1431281588390883,
+    "ttl_used": 3600.0,
+    "mimicry": {
+      "p0.0": {
+        "attack_cache_hit_rate": 0.999840857929767,
+        "attack_recall": 0.00015914207023298913,
+        "skip_rate": 0.8554532897774751
+      },
+      "p0.02": {
+        "attack_cache_hit_rate": 0.999840857929767,
+        "attack_recall": 0.020108370616213497,
+        "skip_rate": 0.8384383143357446
+      }
+    },
+    "low_and_slow": {
+      "p0.01": {
+        "M5": {
+          "empirical_P_caught": 0.05,
+          "theory_1_minus_1mp_M": 0.04900995010000009,
+          "trials": 100
+        },
+        "M10": {
+          "empirical_P_caught": 0.11,
+          "theory_1_minus_1mp_M": 0.09561792499119559,
+          "trials": 100
+        },
+        "M25": {
+          "empirical_P_caught": 0.26,
+          "theory_1_minus_1mp_M": 0.22217864060085335,
+          "trials": 100
+        },
+        "M50": {
+          "empirical_P_caught": 0.43,
+          "theory_1_minus_1mp_M": 0.39499393286246365,
+          "trials": 100
+        },
+        "M100": {
+          "empirical_P_caught": 0.65,
+          "theory_1_minus_1mp_M": 0.6339676587267709,
+          "trials": 100
+        }
+      },
+      "p0.02": {
+        "M5": {
+          "empirical_P_caught": 0.08,
+          "theory_1_minus_1mp_M": 0.09607920320000007,
+          "trials": 100
+        },
+        "M10": {
+          "empirical_P_caught": 0.19,
+          "theory_1_minus_1mp_M": 0.1829271931124533,
+          "trials": 100
+        },
+        "M25": {
+          "empirical_P_caught": 0.47,
+          "theory_1_minus_1mp_M": 0.39653527022110335,
+          "trials": 100
+        },
+        "M50": {
+          "empirical_P_caught": 0.63,
+          "theory_1_minus_1mp_M": 0.6358303199128832,
+          "trials": 100
+        },
+        "M100": {
+          "empirical_P_caught": 0.88,
+          "theory_1_minus_1mp_M": 0.8673804441052471,
+          "trials": 100
+        }
+      },
+      "p0.05": {
+        "M5": {
+          "empirical_P_caught": 0.22,
+          "theory_1_minus_1mp_M": 0.22621906250000023,
+          "trials": 100
+        },
+        "M10": {
+          "empirical_P_caught": 0.4,
+          "theory_1_minus_1mp_M": 0.4012630607616213,
+          "trials": 100
+        },
+        "M25": {
+          "empirical_P_caught": 0.73,
+          "theory_1_minus_1mp_M": 0.7226104268781662,
+          "trials": 100
+        },
+        "M50": {
+          "empirical_P_caught": 0.91,
+          "theory_1_minus_1mp_M": 0.9230550247232868,
+          "trials": 100
+        },
+        "M100": {
+          "empirical_P_caught": 0.99,
+          "theory_1_minus_1mp_M": 0.994079470779666,
+          "trials": 100
+        }
+      },
+      "p0.1": {
+        "M5": {
+          "empirical_P_caught": 0.37,
+          "theory_1_minus_1mp_M": 0.40950999999999993,
+          "trials": 100
+        },
+        "M10": {
+          "empirical_P_caught": 0.62,
+          "theory_1_minus_1mp_M": 0.6513215599,
+          "trials": 100
+        },
+        "M25": {
+          "empirical_P_caught": 0.92,
+          "theory_1_minus_1mp_M": 0.9282102012308147,
+          "trials": 100
+        },
+        "M50": {
+          "empirical_P_caught": 0.99,
+          "theory_1_minus_1mp_M": 0.9948462247926799,
+          "trials": 100
+        },
+        "M100": {
+          "empirical_P_caught": 1.0,
+          "theory_1_minus_1mp_M": 0.9999734386011124,
+          "trials": 100
+        }
+      }
+    },
+    "rf_recall_on_replay_attacks": 0.9956338602989304
+  },
+  "cse_cic_ids2018": {
+    "modal_benign_fingerprint_share_of_benign": 0.10405414059182908,
+    "ttl_used": 3600.0,
+    "mimicry": {
+      "p0.0": {
+        "attack_cache_hit_rate": 0.45439936652848295,
+        "attack_recall": 0.5455980457610715,
+        "skip_rate": 0.7811198647591154
+      },
+      "p0.02": {
+        "attack_cache_hit_rate": 0.45439936652848295,
+        "attack_recall": 0.5535242028557973,
+        "skip_rate": 0.7655765125380204
+      }
+    },
+    "low_and_slow": {
+      "p0.01": {
+        "M5": {
+          "empirical_P_caught": 0.05,
+          "theory_1_minus_1mp_M": 0.04900995010000009,
+          "trials": 100
+        },
+        "M10": {
+          "empirical_P_caught": 0.1,
+          "theory_1_minus_1mp_M": 0.09561792499119559,
+          "trials": 100
+        },
+        "M25": {
+          "empirical_P_caught": 0.24,
+          "theory_1_minus_1mp_M": 0.22217864060085335,
+          "trials": 100
+        },
+        "M50": {
+          "empirical_P_caught": 0.42,
+          "theory_1_minus_1mp_M": 0.39499393286246365,
+          "trials": 100
+        },
+        "M100": {
+          "empirical_P_caught": 0.63,
+          "theory_1_minus_1mp_M": 0.6339676587267709,
+          "trials": 100
+        }
+      },
+      "p0.02": {
+        "M5": {
+          "empirical_P_caught": 0.08,
+          "theory_1_minus_1mp_M": 0.09607920320000007,
+          "trials": 100
+        },
+        "M10": {
+          "empirical_P_caught": 0.18,
+          "theory_1_minus_1mp_M": 0.1829271931124533,
+          "trials": 100
+        },
+        "M25": {
+          "empirical_P_caught": 0.43,
+          "theory_1_minus_1mp_M": 0.39653527022110335,
+          "trials": 100
+        },
+        "M50": {
+          "empirical_P_caught": 0.63,
+          "theory_1_minus_1mp_M": 0.6358303199128832,
+          "trials": 100
+        },
+        "M100": {
+          "empirical_P_caught": 0.85,
+          "theory_1_minus_1mp_M": 0.8673804441052471,
+          "trials": 100
+        }
+      },
+      "p0.05": {
+        "M5": {
+          "empirical_P_caught": 0.21,
+          "theory_1_minus_1mp_M": 0.22621906250000023,
+          "trials": 100
+        },
+        "M10": {
+          "empirical_P_caught": 0.39,
+          "theory_1_minus_1mp_M": 0.4012630607616213,
+          "trials": 100
+        },
+        "M25": {
+          "empirical_P_caught": 0.71,
+          "theory_1_minus_1mp_M": 0.7226104268781662,
+          "trials": 100
+        },
+        "M50": {
+          "empirical_P_caught": 0.92,
+          "theory_1_minus_1mp_M": 0.9230550247232868,
+          "trials": 100
+        },
+        "M100": {
+          "empirical_P_caught": 0.99,
+          "theory_1_minus_1mp_M": 0.994079470779666,
+          "trials": 100
+        }
+      },
+      "p0.1": {
+        "M5": {
+          "empirical_P_caught": 0.35,
+          "theory_1_minus_1mp_M": 0.40950999999999993,
+          "trials": 100
+        },
+        "M10": {
+          "empirical_P_caught": 0.61,
+          "theory_1_minus_1mp_M": 0.6513215599,
+          "trials": 100
+        },
+        "M25": {
+          "empirical_P_caught": 0.91,
+          "theory_1_minus_1mp_M": 0.9282102012308147,
+          "trials": 100
+        },
+        "M50": {
+          "empirical_P_caught": 0.99,
+          "theory_1_minus_1mp_M": 0.9948462247926799,
+          "trials": 100
+        },
+        "M100": {
+          "empirical_P_caught": 1.0,
+          "theory_1_minus_1mp_M": 0.9999734386011124,
+          "trials": 100
+        }
+      }
+    },
+    "rf_recall_on_replay_attacks": 0.9402213009973036
+  },
+  "runtime_seconds": 1193.6716549396515
+}

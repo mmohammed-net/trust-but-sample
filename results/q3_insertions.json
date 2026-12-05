@@ -1,0 +1,104 @@
+{
+  "note": "Insertions are p-invariant (sampled hits never write the cache); accounting at p=0.",
+  "CICIoMT2024": {
+    "ttl_unit": "flows",
+    "by_ttl": {
+      "1000": {
+        "ttl": 1000.0,
+        "insertion_events": 1780,
+        "insertions_from_benign": 1629,
+        "insertions_from_false_negatives": 151,
+        "fn_insertion_fraction": 0.0848314606741573,
+        "distinct_fps_ever_fn_inserted": 48,
+        "attack_cache_hits": 3075,
+        "attack_hits_fn_origin": 2413,
+        "attack_hits_benign_origin": 662,
+        "attack_hit_fn_origin_fraction": 0.7847154471544715,
+        "benign_cache_hits": 26259
+      },
+      "10000": {
+        "ttl": 10000.0,
+        "insertion_events": 412,
+        "insertions_from_benign": 336,
+        "insertions_from_false_negatives": 76,
+        "fn_insertion_fraction": 0.18446601941747573,
+        "distinct_fps_ever_fn_inserted": 48,
+        "attack_cache_hits": 8696,
+        "attack_hits_fn_origin": 3193,
+        "attack_hits_benign_origin": 5503,
+        "attack_hit_fn_origin_fraction": 0.3671803127874885,
+        "benign_cache_hits": 27627
+      }
+    },
+    "rf_replay_fn_total": 602,
+    "rf_replay_attacks": 170040
+  },
+  "CSE-CIC-IDS2018": {
+    "ttl_unit": "seconds",
+    "by_ttl": {
+      "300": {
+        "ttl": 300.0,
+        "insertion_events": 252823,
+        "insertions_from_benign": 246777,
+        "insertions_from_false_negatives": 6046,
+        "fn_insertion_fraction": 0.023913963523888252,
+        "distinct_fps_ever_fn_inserted": 4547,
+        "attack_cache_hits": 67522,
+        "attack_hits_fn_origin": 13335,
+        "attack_hits_benign_origin": 54187,
+        "attack_hit_fn_origin_fraction": 0.1974911880572258,
+        "benign_cache_hits": 1608568
+      },
+      "3600": {
+        "ttl": 3600.0,
+        "insertion_events": 153724,
+        "insertions_from_benign": 149554,
+        "insertions_from_false_negatives": 4170,
+        "fn_insertion_fraction": 0.027126538471546408,
+        "distinct_fps_ever_fn_inserted": 3886,
+        "attack_cache_hits": 110591,
+        "attack_hits_fn_origin": 7503,
+        "attack_hits_benign_origin": 103088,
+        "attack_hit_fn_origin_fraction": 0.06784458048123265,
+        "benign_cache_hits": 1706945
+      }
+    },
+    "rf_replay_fn_total": 46202,
+    "rf_replay_attacks": 772884,
+    "rf_baseline_recall": 0.9402213009973036
+  },
+  "CICIDS2017": {
+    "ttl_unit": "seconds",
+    "by_ttl": {
+      "300": {
+        "ttl": 300.0,
+        "insertion_events": 366099,
+        "insertions_from_benign": 365291,
+        "insertions_from_false_negatives": 808,
+        "fn_insertion_fraction": 0.002207053283401484,
+        "distinct_fps_ever_fn_inserted": 624,
+        "attack_cache_hits": 222976,
+        "attack_hits_fn_origin": 67835,
+        "attack_hits_benign_origin": 155141,
+        "attack_hit_fn_origin_fraction": 0.3042255668771527,
+        "benign_cache_hits": 1223804
+      },
+      "3600": {
+        "ttl": 3600.0,
+        "insertion_events": 285921,
+        "insertions_from_benign": 285359,
+        "insertions_from_false_negatives": 562,
+        "fn_insertion_fraction": 0.0019655779043861767,
+        "distinct_fps_ever_fn_inserted": 558,
+        "attack_cache_hits": 283946,
+        "attack_hits_fn_origin": 75527,
+        "attack_hits_benign_origin": 208419,
+        "attack_hit_fn_origin_fraction": 0.26599071654469514,
+        "benign_cache_hits": 1303769
+      }
+    },
+    "rf_replay_fn_total": 1701,
+    "rf_replay_attacks": 389589,
+    "rf_baseline_recall": 0.9956338602989304
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "dataset": "CSE-CIC-IDS2018 (same load/split/RF as run_ids2018.py)",
+  "early_fingerprint": {
+    "fields": [
+      "Protocol",
+      "Dst Port",
+      "Init Fwd Win Byts bucket",
+      "Fwd Pkt Len Min bucket"
+    ],
+    "win_edges": [
+      0,
+      1024,
+      4096,
+      8192,
+      16384,
+      32768,
+      65535
+    ],
+    "fplmin_edges": [
+      0,
+      60,
+      100,
+      200,
+      500,
+      1000,
+      1400
+    ],
+    "hash": "SHA-256[:16] of tuple",
+    "unique_fingerprints_total": 60162,
+    "flow_start_justification": "Protocol and Dst Port are in the first packet; Init Fwd Win Byts is the TCP window advertised in the initial SYN. Fwd Pkt Len Min is a whole-flow minimum used as a first-packet-size proxy (approximation: the minimum is not knowable at flow start, but it is dominated by small early packets in practice). Excluded vs full fingerprint: Flow Duration, Tot Fwd Pkts, Fwd Pkt Len Mean (all end-of-flow aggregates)."
+  },
+  "rf_baseline_recall": 0.9402213009973036,
+  "sweep": [
+    {
+      "ttl_seconds": 300,
+      "p": 0.0,
+      "n_seeds": 1,
+      "skip_rate": 0.6790332161858832,
+      "skip_rate_std": 0.0,
+      "inspected_fraction": 0.32096678381411675,
+      "inspected_fraction_std": 0.0,
+      "attack_recall": 0.840642321486795,
+      "attack_recall_std": 0.0,
+      "benign_skip_rate": 0.8979111250069285,
+      "benign_skip_rate_std": 0.0,
+      "recall_loss_vs_baseline": 0.09957897951050865
+    },
+    {
+      "ttl_seconds": 300,
+      "p": 0.02,
+      "n_seeds": 4,
+      "skip_rate": 0.6654576294763103,
+      "skip_rate_std": 6.18399558519592e-05,
+      "inspected_fraction": 0.3345423705236898,
+      "inspected_fraction_std": 6.183995585195648e-05,
+      "attack_recall": 0.8426160976291397,
+      "attack_recall_std": 4.195064935195033e-05,
+      "benign_skip_rate": 0.8799363710283689,
+      "benign_skip_rate_std": 0.00011945545946713448,
+      "recall_loss_vs_baseline": 0.09760520336816392
+    },
+    {
+      "ttl_seconds": 300,
+      "p": 0.05,
+      "n_seeds": 4,
+      "skip_rate": 0.6451830886564351,
+      "skip_rate_std": 8.886398564858678e-05,
+      "inspected_fraction": 0.3548169113435648,
+      "inspected_fraction_std": 8.886398564860827e-05,
+      "attack_recall": 0.8455644702180405,
+      "attack_recall_std": 3.39421284940179e-05,
+      "benign_skip_rate": 0.8530966655599044,
+      "benign_skip_rate_std": 0.00012360372468273026,
+      "recall_loss_vs_baseline": 0.09465683077926312
+    },
+    {
+      "ttl_seconds": 3600,
+      "p": 0.0,
+      "n_seeds": 1,
+      "skip_rate": 0.77697796064621,
+      "skip_rate_std": 0.0,
+      "inspected_fraction": 0.22302203935378997,
+      "inspected_fraction_std": 0.0,
+      "attack_recall": 0.6074999611843434,
+      "attack_recall_std": 0.0,
+      "benign_skip_rate": 0.9388206146244389,
+      "benign_skip_rate_std": 0.0,
+      "recall_loss_vs_baseline": 0.33272133981296026
+    },
+    {
+      "ttl_seconds": 3600,
+      "p": 0.02,
+      "n_seeds": 4,
+      "skip_rate": 0.7614617827822513,
+      "skip_rate_std": 6.30909744347341e-05,
+      "inspected_fraction": 0.23853821721774868,
+      "inspected_fraction_std": 6.309097443473441e-05,
+      "attack_recall": 0.6140552786705379,
+      "attack_recall_std": 9.687727480368002e-05,
+      "benign_skip_rate": 0.9200188831242773,
+      "benign_skip_rate_std": 0.00012267295358186407,
+      "recall_loss_vs_baseline": 0.3261660223267657
+    },
+    {
+      "ttl_seconds": 3600,
+      "p": 0.05,
+      "n_seeds": 4,
+      "skip_rate": 0.7382641932807505,
+      "skip_rate_std": 8.696463683409355e-05,
+      "inspected_fraction": 0.2617358067192494,
+      "inspected_fraction_std": 8.696463683407377e-05,
+      "attack_recall": 0.6239691208512532,
+      "attack_recall_std": 7.586105545121758e-05,
+      "benign_skip_rate": 0.8919628601394951,
+      "benign_skip_rate_std": 0.0001143205625442763,
+      "recall_loss_vs_baseline": 0.3162521801460504
+    }
+  ]
+}

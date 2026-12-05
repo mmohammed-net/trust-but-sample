@@ -1,0 +1,1321 @@
+{
+  "dataset": "CESNET-TLS-Year22 (HF mirror Lystea/CESNET-TLS-YEAR22-PARQUET shards 0-3; original Zenodo 10608607)",
+  "rows_total": 3608908,
+  "ts_range_utc": [
+    "2021-12-31 22:00:00+00:00",
+    "2022-01-04 22:00:00+00:00"
+  ],
+  "tls_ja3_flows_used": 3608908,
+  "n_services": 180,
+  "fingerprint_variants": {
+    "ja3_sni_port": {
+      "unique_fingerprints": 63266,
+      "cells": [
+        {
+          "ttl_seconds": 300,
+          "skip_rate": 0.8511871180977736,
+          "n_skip": 3071856
+        },
+        {
+          "ttl_seconds": 3600,
+          "skip_rate": 0.8511871180977736,
+          "n_skip": 3071856
+        },
+        {
+          "ttl_seconds": 21600,
+          "skip_rate": 0.9419591743541259,
+          "n_skip": 3399444
+        },
+        {
+          "ttl_seconds": 86400,
+          "skip_rate": 0.9686982876814815,
+          "n_skip": 3495943
+        }
+      ]
+    },
+    "ja3_sni": {
+      "unique_fingerprints": 63266,
+      "cells": [
+        {
+          "ttl_seconds": 300,
+          "skip_rate": 0.8511871180977736,
+          "n_skip": 3071856
+        },
+        {
+          "ttl_seconds": 3600,
+          "skip_rate": 0.8511871180977736,
+          "n_skip": 3071856
+        },
+        {
+          "ttl_seconds": 21600,
+          "skip_rate": 0.9419591743541259,
+          "n_skip": 3399444
+        },
+        {
+          "ttl_seconds": 86400,
+          "skip_rate": 0.9686982876814815,
+          "n_skip": 3495943
+        }
+      ]
+    },
+    "ja3_only": {
+      "unique_fingerprints": 2586,
+      "cells": [
+        {
+          "ttl_seconds": 300,
+          "skip_rate": 0.9820776811157281,
+          "n_skip": 3544228
+        },
+        {
+          "ttl_seconds": 3600,
+          "skip_rate": 0.9820776811157281,
+          "n_skip": 3544228
+        },
+        {
+          "ttl_seconds": 21600,
+          "skip_rate": 0.9951860784481067,
+          "n_skip": 3591535
+        },
+        {
+          "ttl_seconds": 86400,
+          "skip_rate": 0.998123809196577,
+          "n_skip": 3602137
+        }
+      ]
+    }
+  },
+  "cpu_seconds_per_10k_flows_fingerprint_lookup": 0.0111870830000953,
+  "per_service_stability_ja3_sni_port": {
+    "facebook-graph": {
+      "n_flows": 120667,
+      "unique_fingerprints": 202,
+      "hit_rate_infinite_ttl": 0.998325971475217,
+      "top_fp_share": 0.19755194046425287
+    },
+    "microsoft-diagnostic": {
+      "n_flows": 108373,
+      "unique_fingerprints": 72,
+      "hit_rate_infinite_ttl": 0.9993356278777924,
+      "top_fp_share": 0.5598257868657323
+    },
+    "appnexus": {
+      "n_flows": 108318,
+      "unique_fingerprints": 1439,
+      "hit_rate_infinite_ttl": 0.9867150427445115,
+      "top_fp_share": 0.1504551413430824
+    },
+    "office365": {
+      "n_flows": 107099,
+      "unique_fingerprints": 4883,
+      "hit_rate_infinite_ttl": 0.9544066704637765,
+      "top_fp_share": 0.04929084305175585
+    },
+    "microsoft-update": {
+      "n_flows": 104774,
+      "unique_fingerprints": 370,
+      "hit_rate_infinite_ttl": 0.9964685895355718,
+      "top_fp_share": 0.11541985607116269
+    },
+    "teams": {
+      "n_flows": 104075,
+      "unique_fingerprints": 1129,
+      "hit_rate_infinite_ttl": 0.9891520538073505,
+      "top_fp_share": 0.28334374249339417
+    },
+    "rubiconproject": {
+      "n_flows": 91833,
+      "unique_fingerprints": 1162,
+      "hit_rate_infinite_ttl": 0.9873465965393704,
+      "top_fp_share": 0.20515500963705857
+    },
+    "outlook": {
+      "n_flows": 91297,
+      "unique_fingerprints": 869,
+      "hit_rate_infinite_ttl": 0.9904816149490125,
+      "top_fp_share": 0.26110386978761624
+    },
+    "skype": {
+      "n_flows": 90771,
+      "unique_fingerprints": 844,
+      "hit_rate_infinite_ttl": 0.9907018761498717,
+      "top_fp_share": 0.2706481144859041
+    },
+    "seznam-media": {
+      "n_flows": 86975,
+      "unique_fingerprints": 1615,
+      "hit_rate_infinite_ttl": 0.9814314458177638,
+      "top_fp_share": 0.13267030755964357
+    },
+    "tiktok": {
+      "n_flows": 84546,
+      "unique_fingerprints": 915,
+      "hit_rate_infinite_ttl": 0.9891774891774892,
+      "top_fp_share": 0.05436093960684125
+    },
+    "microsoft-authentication": {
+      "n_flows": 75159,
+      "unique_fingerprints": 816,
+      "hit_rate_infinite_ttl": 0.9891430168043748,
+      "top_fp_share": 0.28057850689870806
+    },
+    "microsoft-settings": {
+      "n_flows": 74643,
+      "unique_fingerprints": 123,
+      "hit_rate_infinite_ttl": 0.9983521562638158,
+      "top_fp_share": 0.7859008882279651
+    },
+    "instagram": {
+      "n_flows": 74198,
+      "unique_fingerprints": 875,
+      "hit_rate_infinite_ttl": 0.9882072293053721,
+      "top_fp_share": 0.37953853203590393
+    },
+    "apple-itunes": {
+      "n_flows": 69497,
+      "unique_fingerprints": 461,
+      "hit_rate_infinite_ttl": 0.9933666201418766,
+      "top_fp_share": 0.2826165158208268
+    },
+    "google-ads": {
+      "n_flows": 67682,
+      "unique_fingerprints": 8634,
+      "hit_rate_infinite_ttl": 0.872432847729086,
+      "top_fp_share": 0.043482757601725715
+    },
+    "pubmatic": {
+      "n_flows": 67577,
+      "unique_fingerprints": 1167,
+      "hit_rate_infinite_ttl": 0.9827308107788153,
+      "top_fp_share": 0.13987007413765037
+    },
+    "microsoft-onedrive": {
+      "n_flows": 62953,
+      "unique_fingerprints": 787,
+      "hit_rate_infinite_ttl": 0.9874986100741824,
+      "top_fp_share": 0.7991517481295569
+    },
+    "twitter": {
+      "n_flows": 59590,
+      "unique_fingerprints": 1450,
+      "hit_rate_infinite_ttl": 0.9756670582312469,
+      "top_fp_share": 0.06021144487330089
+    },
+    "facebook-media": {
+      "n_flows": 58316,
+      "unique_fingerprints": 1280,
+      "hit_rate_infinite_ttl": 0.9780506207558818,
+      "top_fp_share": 0.1097297482680568
+    },
+    "spotify": {
+      "n_flows": 56347,
+      "unique_fingerprints": 1068,
+      "hit_rate_infinite_ttl": 0.9810460184215664,
+      "top_fp_share": 0.15500381564235896
+    },
+    "microsoft-push": {
+      "n_flows": 55355,
+      "unique_fingerprints": 65,
+      "hit_rate_infinite_ttl": 0.9988257609971999,
+      "top_fp_share": 0.7618101345858549
+    },
+    "dropbox": {
+      "n_flows": 53703,
+      "unique_fingerprints": 780,
+      "hit_rate_infinite_ttl": 0.9854756717501816,
+      "top_fp_share": 0.12533750442247174
+    },
+    "seznam-authentication": {
+      "n_flows": 51040,
+      "unique_fingerprints": 405,
+      "hit_rate_infinite_ttl": 0.9920650470219435,
+      "top_fp_share": 0.20877742946708464
+    },
+    "o2tv": {
+      "n_flows": 47917,
+      "unique_fingerprints": 1771,
+      "hit_rate_infinite_ttl": 0.9630402571112548,
+      "top_fp_share": 0.0703299455308137
+    },
+    "microsoft-defender": {
+      "n_flows": 44740,
+      "unique_fingerprints": 254,
+      "hit_rate_infinite_ttl": 0.994322753687975,
+      "top_fp_share": 0.2719490388913724
+    },
+    "google-www": {
+      "n_flows": 42587,
+      "unique_fingerprints": 734,
+      "hit_rate_infinite_ttl": 0.9827646934510531,
+      "top_fp_share": 0.15131378120083594
+    },
+    "github": {
+      "n_flows": 40182,
+      "unique_fingerprints": 655,
+      "hit_rate_infinite_ttl": 0.9836991687820417,
+      "top_fp_share": 0.8358966701508138
+    },
+    "bing": {
+      "n_flows": 39925,
+      "unique_fingerprints": 625,
+      "hit_rate_infinite_ttl": 0.9843456480901691,
+      "top_fp_share": 0.2657232310582342
+    },
+    "maps-cz": {
+      "n_flows": 38623,
+      "unique_fingerprints": 916,
+      "hit_rate_infinite_ttl": 0.976283561608368,
+      "top_fp_share": 0.22706677368407427
+    },
+    "facebook-messenger": {
+      "n_flows": 38162,
+      "unique_fingerprints": 117,
+      "hit_rate_infinite_ttl": 0.996934122949531,
+      "top_fp_share": 0.4010271998322939
+    },
+    "youtube": {
+      "n_flows": 36082,
+      "unique_fingerprints": 3172,
+      "hit_rate_infinite_ttl": 0.9120891303142842,
+      "top_fp_share": 0.13153372872900615
+    },
+    "seznam-ssp": {
+      "n_flows": 33153,
+      "unique_fingerprints": 214,
+      "hit_rate_infinite_ttl": 0.993545078876723,
+      "top_fp_share": 0.27174011401683107
+    },
+    "facebook-web": {
+      "n_flows": 33048,
+      "unique_fingerprints": 383,
+      "hit_rate_infinite_ttl": 0.9884107964173323,
+      "top_fp_share": 0.21447591382231906
+    },
+    "seznam-email": {
+      "n_flows": 32981,
+      "unique_fingerprints": 305,
+      "hit_rate_infinite_ttl": 0.9907522512962008,
+      "top_fp_share": 0.3274915860647039
+    },
+    "avast": {
+      "n_flows": 32828,
+      "unique_fingerprints": 962,
+      "hit_rate_infinite_ttl": 0.9706957475325941,
+      "top_fp_share": 0.07630681125868162
+    },
+    "google-play": {
+      "n_flows": 32124,
+      "unique_fingerprints": 1289,
+      "hit_rate_infinite_ttl": 0.9598742373303449,
+      "top_fp_share": 0.11250155646868384
+    },
+    "bitdefender-gravityzone": {
+      "n_flows": 31646,
+      "unique_fingerprints": 13,
+      "hit_rate_infinite_ttl": 0.999589205586804,
+      "top_fp_share": 0.869209378752449
+    },
+    "kaspersky": {
+      "n_flows": 31567,
+      "unique_fingerprints": 162,
+      "hit_rate_infinite_ttl": 0.9948680584154338,
+      "top_fp_share": 0.5996768777520829
+    },
+    "mcafee-gti": {
+      "n_flows": 30632,
+      "unique_fingerprints": 64,
+      "hit_rate_infinite_ttl": 0.9979106816401149,
+      "top_fp_share": 0.7640376077304779
+    },
+    "grammarly": {
+      "n_flows": 26340,
+      "unique_fingerprints": 590,
+      "hit_rate_infinite_ttl": 0.9776006074411542,
+      "top_fp_share": 0.12835990888382687
+    },
+    "twitch": {
+      "n_flows": 25261,
+      "unique_fingerprints": 1173,
+      "hit_rate_infinite_ttl": 0.9535647836586042,
+      "top_fp_share": 0.10486520723645144
+    },
+    "apple-location": {
+      "n_flows": 25105,
+      "unique_fingerprints": 174,
+      "hit_rate_infinite_ttl": 0.9930691097390958,
+      "top_fp_share": 0.28846843258315075
+    },
+    "snapchat": {
+      "n_flows": 23835,
+      "unique_fingerprints": 264,
+      "hit_rate_infinite_ttl": 0.9889238514789176,
+      "top_fp_share": 0.28370044052863436
+    },
+    "apple-updates": {
+      "n_flows": 23331,
+      "unique_fingerprints": 74,
+      "hit_rate_infinite_ttl": 0.9968282542539968,
+      "top_fp_share": 0.4395010929664395
+    },
+    "king-games": {
+      "n_flows": 20798,
+      "unique_fingerprints": 216,
+      "hit_rate_infinite_ttl": 0.9896143859986537,
+      "top_fp_share": 0.14511010674103278
+    },
+    "eset-edf": {
+      "n_flows": 20470,
+      "unique_fingerprints": 45,
+      "hit_rate_infinite_ttl": 0.9978016609672692,
+      "top_fp_share": 0.9524670249145091
+    },
+    "doh": {
+      "n_flows": 20415,
+      "unique_fingerprints": 150,
+      "hit_rate_infinite_ttl": 0.9926524614254225,
+      "top_fp_share": 0.4439872642664707
+    },
+    "autodesk": {
+      "n_flows": 20326,
+      "unique_fingerprints": 26,
+      "hit_rate_infinite_ttl": 0.9987208501426744,
+      "top_fp_share": 0.9354029322050575
+    },
+    "accuweather": {
+      "n_flows": 19649,
+      "unique_fingerprints": 81,
+      "hit_rate_infinite_ttl": 0.9958776528067587,
+      "top_fp_share": 0.7138276757086874
+    },
+    "ndk": {
+      "n_flows": 19460,
+      "unique_fingerprints": 89,
+      "hit_rate_infinite_ttl": 0.995426515930113,
+      "top_fp_share": 0.5009249743062693
+    },
+    "vse-insis": {
+      "n_flows": 19154,
+      "unique_fingerprints": 121,
+      "hit_rate_infinite_ttl": 0.9936827816644043,
+      "top_fp_share": 0.45609272214681007
+    },
+    "whatsapp": {
+      "n_flows": 18153,
+      "unique_fingerprints": 340,
+      "hit_rate_infinite_ttl": 0.9812703134468131,
+      "top_fp_share": 0.20955214014212528
+    },
+    "eset-edtd": {
+      "n_flows": 17439,
+      "unique_fingerprints": 6,
+      "hit_rate_infinite_ttl": 0.9996559435747463,
+      "top_fp_share": 0.7636905785882218
+    },
+    "google-safebrowsing": {
+      "n_flows": 17271,
+      "unique_fingerprints": 166,
+      "hit_rate_infinite_ttl": 0.9903885125354641,
+      "top_fp_share": 0.1796653349545481
+    },
+    "salesforce": {
+      "n_flows": 17127,
+      "unique_fingerprints": 1011,
+      "hit_rate_infinite_ttl": 0.9409703976177964,
+      "top_fp_share": 0.08997489344310154
+    },
+    "ea-games": {
+      "n_flows": 16500,
+      "unique_fingerprints": 271,
+      "hit_rate_infinite_ttl": 0.9835757575757575,
+      "top_fp_share": 0.42418181818181816
+    },
+    "seznam-notifications": {
+      "n_flows": 16452,
+      "unique_fingerprints": 249,
+      "hit_rate_infinite_ttl": 0.9848650619985412,
+      "top_fp_share": 0.33132749817651347
+    },
+    "amazon-advertising": {
+      "n_flows": 16240,
+      "unique_fingerprints": 717,
+      "hit_rate_infinite_ttl": 0.9558497536945813,
+      "top_fp_share": 0.19858374384236452
+    },
+    "chmi": {
+      "n_flows": 16110,
+      "unique_fingerprints": 113,
+      "hit_rate_infinite_ttl": 0.9929857231533209,
+      "top_fp_share": 0.22687771570453136
+    },
+    "adobe-ads": {
+      "n_flows": 15280,
+      "unique_fingerprints": 668,
+      "hit_rate_infinite_ttl": 0.956282722513089,
+      "top_fp_share": 0.13900523560209424
+    },
+    "apple-weather": {
+      "n_flows": 14924,
+      "unique_fingerprints": 19,
+      "hit_rate_infinite_ttl": 0.9987268828732243,
+      "top_fp_share": 0.5540739748056821
+    },
+    "discord": {
+      "n_flows": 14871,
+      "unique_fingerprints": 635,
+      "hit_rate_infinite_ttl": 0.9572994418667204,
+      "top_fp_share": 0.14450944791876807
+    },
+    "eset-ts": {
+      "n_flows": 14054,
+      "unique_fingerprints": 23,
+      "hit_rate_infinite_ttl": 0.9983634552440587,
+      "top_fp_share": 0.9434324747402875
+    },
+    "vmware-vcsa": {
+      "n_flows": 13835,
+      "unique_fingerprints": 37,
+      "hit_rate_infinite_ttl": 0.9973256234188652,
+      "top_fp_share": 0.4923021322732201
+    },
+    "cesnet-login": {
+      "n_flows": 13544,
+      "unique_fingerprints": 61,
+      "hit_rate_infinite_ttl": 0.9954961606615476,
+      "top_fp_share": 0.913984051978736
+    },
+    "google-fonts": {
+      "n_flows": 12594,
+      "unique_fingerprints": 210,
+      "hit_rate_infinite_ttl": 0.9833253930443068,
+      "top_fp_share": 0.31673812926790534
+    },
+    "docker-registry": {
+      "n_flows": 12377,
+      "unique_fingerprints": 15,
+      "hit_rate_infinite_ttl": 0.9987880746546013,
+      "top_fp_share": 0.6928981174759635
+    },
+    "moodle": {
+      "n_flows": 12110,
+      "unique_fingerprints": 193,
+      "hit_rate_infinite_ttl": 0.9840627580511974,
+      "top_fp_share": 0.28166804293971925
+    },
+    "sumava-camdata": {
+      "n_flows": 11780,
+      "unique_fingerprints": 7,
+      "hit_rate_infinite_ttl": 0.9994057724957556,
+      "top_fp_share": 0.9932088285229203
+    },
+    "google-services": {
+      "n_flows": 11560,
+      "unique_fingerprints": 301,
+      "hit_rate_infinite_ttl": 0.9739619377162629,
+      "top_fp_share": 0.13598615916955017
+    },
+    "super-media": {
+      "n_flows": 11371,
+      "unique_fingerprints": 159,
+      "hit_rate_infinite_ttl": 0.9860170609445079,
+      "top_fp_share": 0.2443056899129364
+    },
+    "google-conncheck": {
+      "n_flows": 10687,
+      "unique_fingerprints": 43,
+      "hit_rate_infinite_ttl": 0.9959764199494713,
+      "top_fp_share": 0.38804154580331246
+    },
+    "vsb-sso": {
+      "n_flows": 9950,
+      "unique_fingerprints": 255,
+      "hit_rate_infinite_ttl": 0.9743718592964824,
+      "top_fp_share": 0.2087437185929648
+    },
+    "mcafee-ccs": {
+      "n_flows": 9478,
+      "unique_fingerprints": 96,
+      "hit_rate_infinite_ttl": 0.9898712808609411,
+      "top_fp_share": 0.3415277484701414
+    },
+    "xiaomi-tracking": {
+      "n_flows": 9112,
+      "unique_fingerprints": 16,
+      "hit_rate_infinite_ttl": 0.9982440737489026,
+      "top_fp_share": 0.6989683933274803
+    },
+    "apple-icloud": {
+      "n_flows": 8937,
+      "unique_fingerprints": 473,
+      "hit_rate_infinite_ttl": 0.9470739621797024,
+      "top_fp_share": 0.3448584536197829
+    },
+    "xbox-live": {
+      "n_flows": 8815,
+      "unique_fingerprints": 413,
+      "hit_rate_infinite_ttl": 0.953148043108338,
+      "top_fp_share": 0.08825865002836075
+    },
+    "thunderbird-telemetry": {
+      "n_flows": 8811,
+      "unique_fingerprints": 14,
+      "hit_rate_infinite_ttl": 0.9984110770627624,
+      "top_fp_share": 0.5788219271365339
+    },
+    "adobe-cloud": {
+      "n_flows": 8749,
+      "unique_fingerprints": 122,
+      "hit_rate_infinite_ttl": 0.9860555492056235,
+      "top_fp_share": 0.23408389530232027
+    },
+    "firefox-settings": {
+      "n_flows": 8454,
+      "unique_fingerprints": 90,
+      "hit_rate_infinite_ttl": 0.9893541518807665,
+      "top_fp_share": 0.2195410456588597
+    },
+    "steam": {
+      "n_flows": 8397,
+      "unique_fingerprints": 273,
+      "hit_rate_infinite_ttl": 0.9674883887102537,
+      "top_fp_share": 0.08181493390496605
+    },
+    "loggly": {
+      "n_flows": 8363,
+      "unique_fingerprints": 120,
+      "hit_rate_infinite_ttl": 0.9856510821475547,
+      "top_fp_share": 0.4650245127346646
+    },
+    "edge-ntp": {
+      "n_flows": 7863,
+      "unique_fingerprints": 31,
+      "hit_rate_infinite_ttl": 0.9960574844207045,
+      "top_fp_share": 0.5969731654584765
+    },
+    "signageos": {
+      "n_flows": 7792,
+      "unique_fingerprints": 39,
+      "hit_rate_infinite_ttl": 0.9949948665297741,
+      "top_fp_share": 0.5662217659137577
+    },
+    "google-authentication": {
+      "n_flows": 7620,
+      "unique_fingerprints": 300,
+      "hit_rate_infinite_ttl": 0.9606299212598425,
+      "top_fp_share": 0.3031496062992126
+    },
+    "nvidiagfe-events": {
+      "n_flows": 7610,
+      "unique_fingerprints": 42,
+      "hit_rate_infinite_ttl": 0.9944809461235217,
+      "top_fp_share": 0.7646517739816031
+    },
+    "nvidiagfe-services": {
+      "n_flows": 7427,
+      "unique_fingerprints": 30,
+      "hit_rate_infinite_ttl": 0.9959606839908443,
+      "top_fp_share": 0.5910865760064629
+    },
+    "ctu-felmail": {
+      "n_flows": 7372,
+      "unique_fingerprints": 74,
+      "hit_rate_infinite_ttl": 0.9899620184481823,
+      "top_fp_share": 0.3038524145415084
+    },
+    "obalky-knih": {
+      "n_flows": 7336,
+      "unique_fingerprints": 200,
+      "hit_rate_infinite_ttl": 0.9727371864776445,
+      "top_fp_share": 0.22164667393675028
+    },
+    "rozhlas-api": {
+      "n_flows": 7214,
+      "unique_fingerprints": 50,
+      "hit_rate_infinite_ttl": 0.9930690324369282,
+      "top_fp_share": 0.3268644302744663
+    },
+    "sukl-api": {
+      "n_flows": 7185,
+      "unique_fingerprints": 18,
+      "hit_rate_infinite_ttl": 0.9974947807933194,
+      "top_fp_share": 0.7684064022268615
+    },
+    "dopravni-info": {
+      "n_flows": 7166,
+      "unique_fingerprints": 205,
+      "hit_rate_infinite_ttl": 0.9713926876918784,
+      "top_fp_share": 0.25927993301702484
+    },
+    "r2d2": {
+      "n_flows": 7136,
+      "unique_fingerprints": 110,
+      "hit_rate_infinite_ttl": 0.984585201793722,
+      "top_fp_share": 0.25448430493273544
+    },
+    "mozilla-location": {
+      "n_flows": 7114,
+      "unique_fingerprints": 42,
+      "hit_rate_infinite_ttl": 0.9940961484396964,
+      "top_fp_share": 0.7527410739387124
+    },
+    "opera-sitecheck": {
+      "n_flows": 6980,
+      "unique_fingerprints": 26,
+      "hit_rate_infinite_ttl": 0.9962750716332378,
+      "top_fp_share": 0.7842406876790831
+    },
+    "malwarebytes-telemetry": {
+      "n_flows": 6953,
+      "unique_fingerprints": 15,
+      "hit_rate_infinite_ttl": 0.9978426578455343,
+      "top_fp_share": 0.8474039982741263
+    },
+    "booking-com": {
+      "n_flows": 6878,
+      "unique_fingerprints": 307,
+      "hit_rate_infinite_ttl": 0.9553649316661821,
+      "top_fp_share": 0.1552776970049433
+    },
+    "opera-autoupdate": {
+      "n_flows": 6697,
+      "unique_fingerprints": 62,
+      "hit_rate_infinite_ttl": 0.9907421233388084,
+      "top_fp_share": 0.5780200089592354
+    },
+    "docker-authentication": {
+      "n_flows": 6692,
+      "unique_fingerprints": 19,
+      "hit_rate_infinite_ttl": 0.9971607890017932,
+      "top_fp_share": 0.6560071727435745
+    },
+    "opera-speeddial": {
+      "n_flows": 6626,
+      "unique_fingerprints": 28,
+      "hit_rate_infinite_ttl": 0.9957742227588289,
+      "top_fp_share": 0.7826743133111983
+    },
+    "firefox-accounts": {
+      "n_flows": 6586,
+      "unique_fingerprints": 54,
+      "hit_rate_infinite_ttl": 0.9918007895535985,
+      "top_fp_share": 0.5914060127543274
+    },
+    "ctu-idp2": {
+      "n_flows": 6579,
+      "unique_fingerprints": 103,
+      "hit_rate_infinite_ttl": 0.984344125246998,
+      "top_fp_share": 0.35917312661498707
+    },
+    "eset-esa": {
+      "n_flows": 6494,
+      "unique_fingerprints": 4,
+      "hit_rate_infinite_ttl": 0.9993840468124423,
+      "top_fp_share": 0.5197105020018479
+    },
+    "riot-games": {
+      "n_flows": 6455,
+      "unique_fingerprints": 116,
+      "hit_rate_infinite_ttl": 0.9820294345468629,
+      "top_fp_share": 0.3951975213013168
+    },
+    "sukl-erecept": {
+      "n_flows": 6438,
+      "unique_fingerprints": 125,
+      "hit_rate_infinite_ttl": 0.9805840323081703,
+      "top_fp_share": 0.21388630009319665
+    },
+    "tinder": {
+      "n_flows": 6367,
+      "unique_fingerprints": 160,
+      "hit_rate_infinite_ttl": 0.9748704256321659,
+      "top_fp_share": 0.16365635307051987
+    },
+    "uzis-api": {
+      "n_flows": 6350,
+      "unique_fingerprints": 19,
+      "hit_rate_infinite_ttl": 0.9970078740157481,
+      "top_fp_share": 0.4837795275590551
+    },
+    "mozilla-push": {
+      "n_flows": 6290,
+      "unique_fingerprints": 47,
+      "hit_rate_infinite_ttl": 0.9925278219395867,
+      "top_fp_share": 0.3724960254372019
+    },
+    "adobe-notifications": {
+      "n_flows": 6245,
+      "unique_fingerprints": 59,
+      "hit_rate_infinite_ttl": 0.9905524419535628,
+      "top_fp_share": 0.6614891913530825
+    },
+    "ulozto": {
+      "n_flows": 6141,
+      "unique_fingerprints": 853,
+      "hit_rate_infinite_ttl": 0.8610975411170819,
+      "top_fp_share": 0.051457417358736365
+    },
+    "zoom": {
+      "n_flows": 6089,
+      "unique_fingerprints": 532,
+      "hit_rate_infinite_ttl": 0.9126293315815405,
+      "top_fp_share": 0.09738873378223026
+    },
+    "apple-siri": {
+      "n_flows": 6078,
+      "unique_fingerprints": 22,
+      "hit_rate_infinite_ttl": 0.9963803882856203,
+      "top_fp_share": 0.5274761434682461
+    },
+    "google-hangouts": {
+      "n_flows": 6018,
+      "unique_fingerprints": 140,
+      "hit_rate_infinite_ttl": 0.9767364572947823,
+      "top_fp_share": 0.20039880358923232
+    },
+    "microsoft-weather": {
+      "n_flows": 5826,
+      "unique_fingerprints": 54,
+      "hit_rate_infinite_ttl": 0.9907312049433573,
+      "top_fp_share": 0.47167868177136973
+    },
+    "mozilla-telemetry": {
+      "n_flows": 5715,
+      "unique_fingerprints": 99,
+      "hit_rate_infinite_ttl": 0.9826771653543307,
+      "top_fp_share": 0.2568678915135608
+    },
+    "eset-epns": {
+      "n_flows": 5630,
+      "unique_fingerprints": 10,
+      "hit_rate_infinite_ttl": 0.9982238010657194,
+      "top_fp_share": 0.89449378330373
+    },
+    "font-awesome": {
+      "n_flows": 5622,
+      "unique_fingerprints": 119,
+      "hit_rate_infinite_ttl": 0.9788331554606902,
+      "top_fp_share": 0.467982924226254
+    },
+    "xiaomi-accounts": {
+      "n_flows": 5606,
+      "unique_fingerprints": 13,
+      "hit_rate_infinite_ttl": 0.9976810560114163,
+      "top_fp_share": 0.9425615412058509
+    },
+    "slack": {
+      "n_flows": 5497,
+      "unique_fingerprints": 514,
+      "hit_rate_infinite_ttl": 0.9064944515190104,
+      "top_fp_share": 0.1799163179916318
+    },
+    "mozilla-token": {
+      "n_flows": 5496,
+      "unique_fingerprints": 47,
+      "hit_rate_infinite_ttl": 0.991448326055313,
+      "top_fp_share": 0.6086244541484717
+    },
+    "hicloud-logservice": {
+      "n_flows": 5490,
+      "unique_fingerprints": 13,
+      "hit_rate_infinite_ttl": 0.997632058287796,
+      "top_fp_share": 0.5373406193078324
+    },
+    "adobe-authentication": {
+      "n_flows": 5488,
+      "unique_fingerprints": 55,
+      "hit_rate_infinite_ttl": 0.9899781341107872,
+      "top_fp_share": 0.7188411078717201
+    },
+    "webex": {
+      "n_flows": 5450,
+      "unique_fingerprints": 638,
+      "hit_rate_infinite_ttl": 0.8829357798165137,
+      "top_fp_share": 0.09100917431192661
+    },
+    "opera-weather": {
+      "n_flows": 5445,
+      "unique_fingerprints": 23,
+      "hit_rate_infinite_ttl": 0.9957759412304867,
+      "top_fp_share": 0.7823691460055097
+    },
+    "unpkg": {
+      "n_flows": 5382,
+      "unique_fingerprints": 140,
+      "hit_rate_infinite_ttl": 0.9739873652917131,
+      "top_fp_share": 0.3487551096246748
+    },
+    "ctu-kos": {
+      "n_flows": 5365,
+      "unique_fingerprints": 131,
+      "hit_rate_infinite_ttl": 0.9755824790307549,
+      "top_fp_share": 0.19198508853681268
+    },
+    "seznam-search": {
+      "n_flows": 5353,
+      "unique_fingerprints": 144,
+      "hit_rate_infinite_ttl": 0.9730991967121241,
+      "top_fp_share": 0.18643751167569586
+    },
+    "soundcloud": {
+      "n_flows": 5315,
+      "unique_fingerprints": 212,
+      "hit_rate_infinite_ttl": 0.9601128880526811,
+      "top_fp_share": 0.38137347130761995
+    },
+    "bitdefender-nimbus": {
+      "n_flows": 5216,
+      "unique_fingerprints": 43,
+      "hit_rate_infinite_ttl": 0.9917561349693251,
+      "top_fp_share": 0.18941717791411042
+    },
+    "google-drive": {
+      "n_flows": 5186,
+      "unique_fingerprints": 333,
+      "hit_rate_infinite_ttl": 0.93578866178172,
+      "top_fp_share": 0.14327034323177787
+    },
+    "the-weather-channel": {
+      "n_flows": 5101,
+      "unique_fingerprints": 141,
+      "hit_rate_infinite_ttl": 0.9723583611056655,
+      "top_fp_share": 0.5144089394236424
+    },
+    "apple-ocsp": {
+      "n_flows": 4843,
+      "unique_fingerprints": 6,
+      "hit_rate_infinite_ttl": 0.9987610984926698,
+      "top_fp_share": 0.7732810241585794
+    },
+    "alza-webapi": {
+      "n_flows": 4785,
+      "unique_fingerprints": 111,
+      "hit_rate_infinite_ttl": 0.9768025078369906,
+      "top_fp_share": 0.5322884012539185
+    },
+    "datova-schranka": {
+      "n_flows": 4713,
+      "unique_fingerprints": 65,
+      "hit_rate_infinite_ttl": 0.9862083598557182,
+      "top_fp_share": 0.5378739656269892
+    },
+    "adobe-updater": {
+      "n_flows": 4643,
+      "unique_fingerprints": 70,
+      "hit_rate_infinite_ttl": 0.9849235408141288,
+      "top_fp_share": 0.46133965108765884
+    },
+    "visualstudio-insights": {
+      "n_flows": 4562,
+      "unique_fingerprints": 107,
+      "hit_rate_infinite_ttl": 0.9765453748355984,
+      "top_fp_share": 0.292415607189829
+    },
+    "vimeo": {
+      "n_flows": 4478,
+      "unique_fingerprints": 175,
+      "hit_rate_infinite_ttl": 0.960920053595355,
+      "top_fp_share": 0.37583742742295667
+    },
+    "aukro-backend": {
+      "n_flows": 4348,
+      "unique_fingerprints": 66,
+      "hit_rate_infinite_ttl": 0.984820607175713,
+      "top_fp_share": 0.48045078196872126
+    },
+    "cesnet-nerd": {
+      "n_flows": 4327,
+      "unique_fingerprints": 14,
+      "hit_rate_infinite_ttl": 0.9967645019644095,
+      "top_fp_share": 0.9623295585856252
+    },
+    "owncloud": {
+      "n_flows": 4098,
+      "unique_fingerprints": 65,
+      "hit_rate_infinite_ttl": 0.9841386041971694,
+      "top_fp_share": 0.6356759394826744
+    },
+    "ctu-matrix": {
+      "n_flows": 4010,
+      "unique_fingerprints": 7,
+      "hit_rate_infinite_ttl": 0.9982543640897755,
+      "top_fp_share": 0.9897755610972568
+    },
+    "duckduckgo": {
+      "n_flows": 3948,
+      "unique_fingerprints": 264,
+      "hit_rate_infinite_ttl": 0.9331306990881459,
+      "top_fp_share": 0.07421479229989868
+    },
+    "uzis-ocko": {
+      "n_flows": 3912,
+      "unique_fingerprints": 116,
+      "hit_rate_infinite_ttl": 0.9703476482617587,
+      "top_fp_share": 0.28169734151329245
+    },
+    "sukl-authentication": {
+      "n_flows": 3911,
+      "unique_fingerprints": 3,
+      "hit_rate_infinite_ttl": 0.9992329327537715,
+      "top_fp_share": 0.9994886218358476
+    },
+    "apple-pancake": {
+      "n_flows": 3691,
+      "unique_fingerprints": 13,
+      "hit_rate_infinite_ttl": 0.9964779192630724,
+      "top_fp_share": 0.7239230560823625
+    },
+    "npm-registry": {
+      "n_flows": 3602,
+      "unique_fingerprints": 15,
+      "hit_rate_infinite_ttl": 0.995835646862854,
+      "top_fp_share": 0.5247084952803998
+    },
+    "google-translate": {
+      "n_flows": 3576,
+      "unique_fingerprints": 112,
+      "hit_rate_infinite_ttl": 0.9686800894854586,
+      "top_fp_share": 0.2041387024608501
+    },
+    "unity-games": {
+      "n_flows": 3563,
+      "unique_fingerprints": 292,
+      "hit_rate_infinite_ttl": 0.9180465899522874,
+      "top_fp_share": 0.1094583216390682
+    },
+    "vzp-api": {
+      "n_flows": 3518,
+      "unique_fingerprints": 16,
+      "hit_rate_infinite_ttl": 0.9954519613416714,
+      "top_fp_share": 0.6893121091529278
+    },
+    "chrome-remotedesktop": {
+      "n_flows": 3405,
+      "unique_fingerprints": 12,
+      "hit_rate_infinite_ttl": 0.9964757709251101,
+      "top_fp_share": 0.6490455212922174
+    },
+    "hicloud-conncheck": {
+      "n_flows": 3364,
+      "unique_fingerprints": 7,
+      "hit_rate_infinite_ttl": 0.9979191438763377,
+      "top_fp_share": 0.4343043995243757
+    },
+    "mlp-search": {
+      "n_flows": 3323,
+      "unique_fingerprints": 113,
+      "hit_rate_infinite_ttl": 0.9659945832079446,
+      "top_fp_share": 0.38609690039121275
+    },
+    "netflix": {
+      "n_flows": 3294,
+      "unique_fingerprints": 450,
+      "hit_rate_infinite_ttl": 0.8633879781420765,
+      "top_fp_share": 0.07377049180327869
+    },
+    "fio-ib": {
+      "n_flows": 3008,
+      "unique_fingerprints": 58,
+      "hit_rate_infinite_ttl": 0.980718085106383,
+      "top_fp_share": 0.3992686170212766
+    },
+    "alza-logapi": {
+      "n_flows": 2936,
+      "unique_fingerprints": 62,
+      "hit_rate_infinite_ttl": 0.978882833787466,
+      "top_fp_share": 0.5861716621253406
+    },
+    "teamviewer-client": {
+      "n_flows": 2901,
+      "unique_fingerprints": 57,
+      "hit_rate_infinite_ttl": 0.9803516028955532,
+      "top_fp_share": 0.6373664253705619
+    },
+    "alza-cdn": {
+      "n_flows": 2880,
+      "unique_fingerprints": 110,
+      "hit_rate_infinite_ttl": 0.9618055555555556,
+      "top_fp_share": 0.32430555555555557
+    },
+    "gitlab": {
+      "n_flows": 2854,
+      "unique_fingerprints": 66,
+      "hit_rate_infinite_ttl": 0.9768745620182201,
+      "top_fp_share": 0.3237561317449194
+    },
+    "google-userlocation": {
+      "n_flows": 2826,
+      "unique_fingerprints": 7,
+      "hit_rate_infinite_ttl": 0.997523000707714,
+      "top_fp_share": 0.8085633404104742
+    },
+    "rb-ib": {
+      "n_flows": 2820,
+      "unique_fingerprints": 57,
+      "hit_rate_infinite_ttl": 0.9797872340425532,
+      "top_fp_share": 0.33085106382978724
+    },
+    "adobe-analytics": {
+      "n_flows": 2735,
+      "unique_fingerprints": 49,
+      "hit_rate_infinite_ttl": 0.9820840950639854,
+      "top_fp_share": 0.6672760511882998
+    },
+    "zotero": {
+      "n_flows": 2651,
+      "unique_fingerprints": 20,
+      "hit_rate_infinite_ttl": 0.99245567710298,
+      "top_fp_share": 0.6065635609204074
+    },
+    "amazon-prime": {
+      "n_flows": 2473,
+      "unique_fingerprints": 280,
+      "hit_rate_infinite_ttl": 0.8867771936918722,
+      "top_fp_share": 0.09583501819652245
+    },
+    "uschovna": {
+      "n_flows": 1873,
+      "unique_fingerprints": 110,
+      "hit_rate_infinite_ttl": 0.9412706887346503,
+      "top_fp_share": 0.23064602242391885
+    },
+    "airbank-ib": {
+      "n_flows": 1764,
+      "unique_fingerprints": 62,
+      "hit_rate_infinite_ttl": 0.9648526077097506,
+      "top_fp_share": 0.33049886621315194
+    },
+    "alza-bnr": {
+      "n_flows": 1704,
+      "unique_fingerprints": 61,
+      "hit_rate_infinite_ttl": 0.9642018779342723,
+      "top_fp_share": 0.5610328638497653
+    },
+    "amazon-alexa": {
+      "n_flows": 1598,
+      "unique_fingerprints": 65,
+      "hit_rate_infinite_ttl": 0.9593241551939925,
+      "top_fp_share": 0.2909887359198999
+    },
+    "cesnet-kalendar": {
+      "n_flows": 1278,
+      "unique_fingerprints": 38,
+      "hit_rate_infinite_ttl": 0.9702660406885759,
+      "top_fp_share": 0.4287949921752739
+    },
+    "cesnet-gerrit": {
+      "n_flows": 1079,
+      "unique_fingerprints": 25,
+      "hit_rate_infinite_ttl": 0.9768303985171455,
+      "top_fp_share": 0.5792400370713624
+    },
+    "kb-ib": {
+      "n_flows": 939,
+      "unique_fingerprints": 32,
+      "hit_rate_infinite_ttl": 0.9659211927582535,
+      "top_fp_share": 0.4547390841320554
+    },
+    "3dsecure": {
+      "n_flows": 900,
+      "unique_fingerprints": 20,
+      "hit_rate_infinite_ttl": 0.9777777777777777,
+      "top_fp_share": 0.7422222222222222
+    },
+    "gmail": {
+      "n_flows": 828,
+      "unique_fingerprints": 78,
+      "hit_rate_infinite_ttl": 0.9057971014492754,
+      "top_fp_share": 0.3393719806763285
+    },
+    "vscode-update": {
+      "n_flows": 700,
+      "unique_fingerprints": 16,
+      "hit_rate_infinite_ttl": 0.9771428571428571,
+      "top_fp_share": 0.8114285714285714
+    },
+    "cesnet-perun": {
+      "n_flows": 656,
+      "unique_fingerprints": 32,
+      "hit_rate_infinite_ttl": 0.9512195121951219,
+      "top_fp_share": 0.29573170731707316
+    },
+    "katastr-nahlizeni": {
+      "n_flows": 536,
+      "unique_fingerprints": 37,
+      "hit_rate_infinite_ttl": 0.9309701492537313,
+      "top_fp_share": 0.3694029850746269
+    },
+    "ctu-kosapi": {
+      "n_flows": 254,
+      "unique_fingerprints": 29,
+      "hit_rate_infinite_ttl": 0.8858267716535433,
+      "top_fp_share": 0.36220472440944884
+    },
+    "cesnet-filesender": {
+      "n_flows": 244,
+      "unique_fingerprints": 39,
+      "hit_rate_infinite_ttl": 0.8401639344262295,
+      "top_fp_share": 0.32786885245901637
+    }
+  },
+  "weekly_fp_overlap_top10_services": {
+    "facebook-graph": {
+      "weeks": [
+        "2021-52",
+        "2022-00",
+        "2022-01"
+      ],
+      "fp_counts": [
+        43,
+        135,
+        184
+      ],
+      "consecutive_jaccard": [
+        0.29927007299270075,
+        0.595
+      ]
+    },
+    "microsoft-diagnostic": {
+      "weeks": [
+        "2021-52",
+        "2022-00",
+        "2022-01"
+      ],
+      "fp_counts": [
+        19,
+        62,
+        64
+      ],
+      "consecutive_jaccard": [
+        0.2857142857142857,
+        0.75
+      ]
+    },
+    "appnexus": {
+      "weeks": [
+        "2021-52",
+        "2022-00",
+        "2022-01"
+      ],
+      "fp_counts": [
+        52,
+        587,
+        1355
+      ],
+      "consecutive_jaccard": [
+        0.08858603066439523,
+        0.34954829742876997
+      ]
+    },
+    "office365": {
+      "weeks": [
+        "2021-52",
+        "2022-00",
+        "2022-01"
+      ],
+      "fp_counts": [
+        128,
+        1841,
+        4159
+      ],
+      "consecutive_jaccard": [
+        0.06317494600431965,
+        0.2312743689718859
+      ]
+    },
+    "microsoft-update": {
+      "weeks": [
+        "2021-52",
+        "2022-00",
+        "2022-01"
+      ],
+      "fp_counts": [
+        87,
+        280,
+        320
+      ],
+      "consecutive_jaccard": [
+        0.30604982206405695,
+        0.6216216216216216
+      ]
+    },
+    "teams": {
+      "weeks": [
+        "2021-52",
+        "2022-00",
+        "2022-01"
+      ],
+      "fp_counts": [
+        64,
+        605,
+        1026
+      ],
+      "consecutive_jaccard": [
+        0.10396039603960396,
+        0.44592198581560283
+      ]
+    },
+    "rubiconproject": {
+      "weeks": [
+        "2021-52",
+        "2022-00",
+        "2022-01"
+      ],
+      "fp_counts": [
+        35,
+        484,
+        1100
+      ],
+      "consecutive_jaccard": [
+        0.06570841889117043,
+        0.36316695352839934
+      ]
+    },
+    "outlook": {
+      "weeks": [
+        "2021-52",
+        "2022-00",
+        "2022-01"
+      ],
+      "fp_counts": [
+        69,
+        434,
+        793
+      ],
+      "consecutive_jaccard": [
+        0.14840182648401826,
+        0.41359447004608296
+      ]
+    },
+    "skype": {
+      "weeks": [
+        "2021-52",
+        "2022-00",
+        "2022-01"
+      ],
+      "fp_counts": [
+        75,
+        472,
+        716
+      ],
+      "consecutive_jaccard": [
+        0.15644820295983086,
+        0.4092526690391459
+      ]
+    },
+    "seznam-media": {
+      "weeks": [
+        "2021-52",
+        "2022-00",
+        "2022-01"
+      ],
+      "fp_counts": [
+        116,
+        894,
+        1477
+      ],
+      "consecutive_jaccard": [
+        0.12723214285714285,
+        0.4681114551083591
+      ]
+    }
+  },
+  "runtime_seconds": 92.84010696411133
+}

@@ -1,0 +1,24 @@
+# Datasets (download separately; see results/Dataset-provenance.md)
+data/
+*.parquet
+*.csv
+*.csv.gz
+*.log.labeled
+*.pcap
+*.pcapng
+
+# Run logs
+*.log
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# Generated figures (regenerate with code/make_figs.py)
+figs/*.pdf
+
+# Editor / OS noise
+.DS_Store
+*.swp
