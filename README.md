@@ -1,6 +1,6 @@
 # Trust, but Sample: Quantified Detection in Fingerprint-Cached DPI for Network Monitoring
 
-Experiment code and results accompanying the paper **"Trust, but Sample: Quantified Detection in Fingerprint-Cached DPI for Network Monitoring"**. Manuscript prepared for IEEE Transactions on Network and Service Management (TNSM).
+Experiment code and results accompanying the paper **"Trust, but Sample: Quantified Detection in Fingerprint-Cached DPI for Network Monitoring"**. Manuscript under review.
 
 ## Summary
 
@@ -84,7 +84,7 @@ Protocol (frozen): stratified 30% train / 70% replay split (seed 42, train cappe
 
 ## Citation
 
-Muzzamil Mohammed, "Trust, but Sample: Quantified Detection in Fingerprint-Cached DPI for Network Monitoring," manuscript prepared for IEEE Transactions on Network and Service Management. Corresponding author: mmohammed5176@ucumberlands.edu.
+Muzzamil Mohammed, "Trust, but Sample: Quantified Detection in Fingerprint-Cached DPI for Network Monitoring," manuscript under review. Corresponding author: mmohammed5176@ucumberlands.edu.
 
 ## License
 
