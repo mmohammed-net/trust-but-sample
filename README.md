@@ -26,7 +26,7 @@ Origin attribution: stratified IDS2018 loss is 98.7% benign-origin fingerprint c
 - `code/` — stratified sweep runners, evasion, reviewer-fix accounting, figure scripts.
 - `code/comnet2026/` — disjoint splits, per-family, corroboration, confidence gating, Platt calibration freeze, origin attribution, eviction, delayed insertion.
 - `results/` — stratified sweep JSONs including `cicids2017_sweep.json`; `Experiment-results.md`, `Dataset-provenance.md`.
-- `results/comnet2026/` — disjoint/per-family/corroboration/freeze/referee-fix result JSONs and the calibration-freeze protocol.
+- `results/comnet2026/` — disjoint/per-family/corroboration/freeze/origin-eviction-delayed result JSONs and the calibration-freeze protocol.
 
 ## Reproducing
 

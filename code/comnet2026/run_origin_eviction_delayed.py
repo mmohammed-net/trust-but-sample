@@ -336,7 +336,7 @@ def load_cells():
 def main():
     t0 = time.time()
     cells = load_cells()
-    results = {"generated": "2026-12-29 referee-fix experiments",
+    results = {"generated": "2026-12-29 origin-eviction-delayed experiments",
                "p": P, "eviction_seeds": SEEDS,
                "methods": __doc__.strip().split("Experiments:")[1].strip(),
                "cells": {}}
@@ -459,12 +459,12 @@ def main():
                   f"max {ds['all']['max_s']:.1f} frac>60s {ds['all']['frac_gt_60s']:.4f} "
                   f"frac>300s {ds['all']['frac_gt_300s']:.4f}", flush=True)
         results["cells"][name] = entry
-        with open(os.path.join(HERE, "results.json"), "w") as f:
+        with open(os.path.join(HERE, "origin_eviction_delayed_results.json"), "w") as f:
             json.dump(results, f, indent=2)
     results["runtime_seconds"] = time.time() - t0
-    with open(os.path.join(HERE, "results.json"), "w") as f:
+    with open(os.path.join(HERE, "origin_eviction_delayed_results.json"), "w") as f:
         json.dump(results, f, indent=2)
-    print("\nwrote results.json in", round(results["runtime_seconds"], 1), "s")
+    print("\nwrote origin_eviction_delayed_results.json in", round(results["runtime_seconds"], 1), "s")
 
 
 if __name__ == "__main__":

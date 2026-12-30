@@ -5,7 +5,7 @@ from common_fresh import hit_mask, metrics_for_hit, per_family, train_rf_predict
 from sklearn.model_selection import train_test_split
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.expanduser("~/workspace/goals/trust-but-sample-paper/hidden_files/data/iot23")
+DATA = os.environ.get("IOT23_DATA_DIR", "data/iot23")
 FILES = [("capture48_mirai_conn.log.labeled", "Mirai"),
          ("capture1_hideandseek_conn.log.labeled", "HideAndSeek"),
          ("honeypot5_conn.log.labeled", "Honeypot5_Echo"),

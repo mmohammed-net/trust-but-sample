@@ -9,7 +9,7 @@ replicating run_ids2018_disjoint.py's reference-fold protocol verbatim:
 stratified 30% train (seed 42) capped at 500k proportionally per binary class
 (seed 42), median imputation over ALL rows, RandomForest 300 trees seed 42,
 70% replay stream in timestamp order. Predictions are cached here so the
-referee-fix experiments themselves never retrain.
+origin-eviction-delayed experiments themselves never retrain.
 
 It also extracts Flow Duration (microseconds, as stored in the feature matrix)
 aligned to (a) the day-disjoint test stream, verifying fp/y/labels/basis

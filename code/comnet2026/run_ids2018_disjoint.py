@@ -5,7 +5,7 @@ from common_fresh import hit_mask, metrics_for_hit, per_family, train_rf_predict
 from sklearn.model_selection import train_test_split
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.expanduser("~/workspace/goals/trust-but-sample-paper/hidden_files/data")
+DATA = os.environ.get("TRUST_DATA_DIR", "data")
 DAYS = ["Wednesday-14-02-2018", "Thursday-15-02-2018", "Friday-16-02-2018", "Wednesday-28-02-2018"]
 FPLM_EDGES = [0, 60, 100, 200, 500, 1000, 1400]
 DUR_EDGES = [1000, 10000, 100000, 1000000, 10000000, 100000000]

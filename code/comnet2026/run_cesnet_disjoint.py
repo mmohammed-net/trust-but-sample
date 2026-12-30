@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common_fresh import hit_mask
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.expanduser("~/workspace/goals/trust-but-sample-paper/hidden_files/data")
+DATA = os.environ.get("TRUST_DATA_DIR", "data")
 
 def main():
     t0 = time.time()

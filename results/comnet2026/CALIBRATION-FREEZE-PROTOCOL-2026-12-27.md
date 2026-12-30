@@ -24,7 +24,6 @@ below is fixed before calibration results are inspected.
 - Report per seed and mean/sd across seeds: baseline recall, benign skip,
   loss pt, worst-family loss, FN insertions; Brier/ECE (10 bins, benign
   outcome) raw vs Platt on tau-selection split and test (descriptive).
-- No submission, no repo push.
 
 ## IDS2018
 - Inspector train: Feb 14+15 pool, 500k stratified cap seed 42 (same rows

@@ -5,7 +5,7 @@ from common_fresh import hit_mask, metrics_for_hit, per_family, train_rf_predict
 from sklearn.model_selection import train_test_split
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.expanduser("~/workspace/goals/zero-trust-segmentation-paper-for-medical-devices/files/reproducibility-package/data/ciciomt2024_sampled_v2.csv.gz")
+DATA = os.environ.get("CICIOMT_CSV", "data/ciciomt2024_sampled_v2.csv.gz")
 PROTOCOLS = ["TCP", "UDP", "ICMP", "ARP", "IGMP", "LLC", "IPv"]
 SERVICES = ["HTTP", "HTTPS", "DNS", "Telnet", "SMTP", "SSH", "IRC", "DHCP"]
 DUR_EDGES = [0.001, 0.01, 0.1, 1, 10, 100]

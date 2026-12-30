@@ -196,7 +196,7 @@ def run_dataset(name, X, y, labels, fp, splits_idx, basis, ttl, seeds, fixed_tau
 
 # ---------------- IDS2018 ----------------
 def load_ids():
-    DATA = os.path.expanduser("~/workspace/goals/trust-but-sample-paper/hidden_files/data")
+    DATA = os.environ.get("TRUST_DATA_DIR", "data")
     DAYS = ["Wednesday-14-02-2018", "Thursday-15-02-2018",
             "Friday-16-02-2018", "Wednesday-28-02-2018"]
     ts_parts, y_parts, lab_parts, day_parts, X_parts = [], [], [], [], []
