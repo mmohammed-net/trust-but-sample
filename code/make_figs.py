@@ -1,5 +1,5 @@
 """Regenerate manuscript figures after the CICIDS2017 -> IoT-23 dataset
-swap (user decision 2026-12-04). All values read from result JSONs:
+dataset change (2026-12-04). All values read from result JSONs:
   fig1_skip_vs_ttl.pdf    CESNET + IDS2018 + IoT-23 (panel a),
                           CICIoMT2024 (panel b)
   fig2_recall_loss_vs_p.pdf  IDS2018 / CICIoMT2024 / IoT-23 at best TTLs

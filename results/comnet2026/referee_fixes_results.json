@@ -1,0 +1,2302 @@
+{
+  "generated": "2026-12-29 referee-fix experiments",
+  "p": 0.02,
+  "eviction_seeds": [
+    42,
+    3,
+    5,
+    10,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115
+  ],
+  "methods": "1. Origin attribution of incremental loss: every cache entry remembers\n     whether the inserting flow was truly benign (y=0, predicted benign:\n     \"benign entry\" / collision) or a false negative (y=1, predicted benign:\n     \"FN entry\" / self-poisoning). Incremental loss = attack flows the\n     full-inspection baseline detects (y=1, pred=1) that the cache skips;\n     expected count over the sampling draw is (1-p) x victim hits, split by\n     entry origin. Accounting attribution under the realized cache evolution\n     (not a counterfactual); oracle insertion-blocking ablations are reported\n     separately as counterfactuals.\n  2. Eviction-on-malicious-sampled-hit: a sampled cache hit whose inspector\n     verdict is malicious (pred=1) evicts the entry immediately; sampled\n     benign verdicts do not refresh (baseline semantics otherwise). Sampling\n     now affects cache evolution, so this is Monte Carlo over 20 sampling\n     seeds (first four = prior protocol seeds 42/3/5/10), common random\n     numbers with the realized baseline. Eviction is verdict-based: a benign\n     flow falsely flagged on a sampled hit also evicts.\n  3. Delayed insertion (IDS2018 A+B): a predicted-benign miss inserts only at\n     flow end + delay, delay in {0,1,10,60} s, flow end = start timestamp +\n     Flow Duration (microseconds). Primary: TTL runs from insertion\n     (expiry = visible + TTL). Sensitivity: TTL anchored at flow start\n     (expiry = start + TTL; writes already expired at visibility are dropped,\n     other writes overwrite at visibility time). Compared against the current\n     instant-at-flow-start insertion. Sampling analytic (no eviction here, so\n     sampling does not affect evolution). Pending insertions are applied in\n     visibility-time order before each flow; a flow hits iff a visible entry\n     has expiry > flow start. Sensitivity: coalesce_pending suppresses duplicate pending insertions for\n     a fingerprint already awaiting visibility (primary model lets every\n     predicted-benign miss schedule a write). The fingerprint itself is still assumed known\n     at flow start (optimistic; see report caveats).\n\nBaseline replay semantics match common_fresh.hit_mask: miss/expired ->\ninspect; predicted-benign miss inserts expiry basis+TTL; hit (expiry > basis)\nskips unless sampled; sampled hits do not refresh/insert.",
+  "cells": {
+    "ids2018_day_disjoint_ttl300": {
+      "dataset": "CSE-CIC-IDS2018 day-disjoint Feb14+15 -> Feb16+28",
+      "ttl": 300.0,
+      "ttl_unit": "seconds",
+      "pred_source": "comnet2026/corrob_ids_pred_cache.npz (RF300 seed42)",
+      "stream_source": "comnet2026/calib_ids2018_test_stream.npz; durations from ids2018_disjoint_stream_dur.npz (alignment asserted)",
+      "baseline_origin_attribution": {
+        "n": 1661645,
+        "n_attack": 670673,
+        "n_benign": 990972,
+        "baseline_recall": 0.8102935409655674,
+        "cache_recall_expected": 0.4624138738252472,
+        "loss_pt_expected": 34.787966714032024,
+        "skip_rate_expected": 0.7378888751809201,
+        "benign_skip_rate_expected": 0.8760339949060114,
+        "attack_skip_rate_expected": 0.5337686174931748,
+        "hit_rate": 0.7529478318172654,
+        "origin_attribution": {
+          "victim_hits_total": 238075,
+          "victim_hits_benign_entry": 9,
+          "victim_hits_fn_entry": 238066,
+          "expected_missed_detections_total": 233313.5,
+          "expected_missed_benign_entry": 8.82,
+          "expected_missed_fn_entry": 233304.68,
+          "loss_pt_benign_entry": 0.001315096925029038,
+          "loss_pt_fn_entry": 34.786651617107,
+          "share_benign_entry": 3.780321327312821e-05,
+          "share_fn_entry": 0.9999621967867268,
+          "attack_hits_benign_entry": 68865,
+          "attack_hits_fn_entry": 296425,
+          "benign_hits_benign_entry": 885842,
+          "benign_hits_fn_entry": 0,
+          "victim_loss_by_origin_family": {
+            "Benign": 9,
+            "DoS attacks-Hulk": 238066
+          }
+        },
+        "per_family": {
+          "Benign": {
+            "n": 990972,
+            "hit_rate": 0.8939122397000117,
+            "skip_rate_expected": 0.8760339949060114
+          },
+          "DoS attacks-Hulk": {
+            "n": 461912,
+            "hit_rate": 0.641734789310518,
+            "skip_rate_expected": 0.6289000935243076,
+            "baseline_recall": 0.8736231143594451,
+            "cache_recall_expected": 0.3685384229030638,
+            "loss_pt_expected": 50.508469145638124,
+            "loss_pt_benign_entry": 0.0,
+            "loss_pt_fn_entry": 50.50846914563813,
+            "victim_hits": 238066
+          },
+          "DoS attacks-SlowHTTPTest": {
+            "n": 139890,
+            "hit_rate": 0.0,
+            "skip_rate_expected": 0.0,
+            "baseline_recall": 1.0,
+            "cache_recall_expected": 1.0,
+            "loss_pt_expected": 0.0,
+            "loss_pt_benign_entry": 0.0,
+            "loss_pt_fn_entry": 0.0,
+            "victim_hits": 0
+          },
+          "Infilteration": {
+            "n": 68871,
+            "hit_rate": 0.9999128806028662,
+            "skip_rate_expected": 0.9799146229908089,
+            "baseline_recall": 0.00021779849283442957,
+            "cache_recall_expected": 8.973297904778498e-05,
+            "loss_pt_expected": 0.012806551378664459,
+            "loss_pt_benign_entry": 0.01280655137866446,
+            "loss_pt_fn_entry": 0.0,
+            "victim_hits": 9
+          }
+        },
+        "insertions": {
+          "insertions_benign_origin": 104810,
+          "insertions_fn_origin": 16,
+          "insertions_total": 104826
+        }
+      },
+      "oracle_ablations_counterfactual": {
+        "oracle_block_fn_insertions": {
+          "n": 1661645,
+          "n_attack": 670673,
+          "n_benign": 990972,
+          "baseline_recall": 0.8102935409655674,
+          "cache_recall_expected": 0.8102803899963172,
+          "loss_pt_expected": 0.001315096925014192,
+          "skip_rate_expected": 0.5630642285205323,
+          "benign_skip_rate_expected": 0.8760339949060114,
+          "attack_skip_rate_expected": 0.10062683304680523,
+          "hit_rate": 0.574555335225033,
+          "origin_attribution": {
+            "victim_hits_total": 9,
+            "victim_hits_benign_entry": 9,
+            "victim_hits_fn_entry": 0,
+            "expected_missed_detections_total": 8.82,
+            "expected_missed_benign_entry": 8.82,
+            "expected_missed_fn_entry": 0.0,
+            "loss_pt_benign_entry": 0.001315096925029038,
+            "loss_pt_fn_entry": 0.0,
+            "share_benign_entry": 1.0,
+            "share_fn_entry": 0.0,
+            "attack_hits_benign_entry": 68865,
+            "attack_hits_fn_entry": 0,
+            "benign_hits_benign_entry": 885842,
+            "benign_hits_fn_entry": 0,
+            "victim_loss_by_origin_family": {
+              "Benign": 9
+            }
+          },
+          "per_family": {
+            "Benign": {
+              "n": 990972,
+              "hit_rate": 0.8939122397000117,
+              "skip_rate_expected": 0.8760339949060114
+            },
+            "DoS attacks-Hulk": {
+              "n": 461912,
+              "hit_rate": 0.0,
+              "skip_rate_expected": 0.0,
+              "baseline_recall": 0.8736231143594451,
+              "cache_recall_expected": 0.8736231143594451,
+              "loss_pt_expected": 0.0,
+              "loss_pt_benign_entry": 0.0,
+              "loss_pt_fn_entry": 0.0,
+              "victim_hits": 0
+            },
+            "DoS attacks-SlowHTTPTest": {
+              "n": 139890,
+              "hit_rate": 0.0,
+              "skip_rate_expected": 0.0,
+              "baseline_recall": 1.0,
+              "cache_recall_expected": 1.0,
+              "loss_pt_expected": 0.0,
+              "loss_pt_benign_entry": 0.0,
+              "loss_pt_fn_entry": 0.0,
+              "victim_hits": 0
+            },
+            "Infilteration": {
+              "n": 68871,
+              "hit_rate": 0.9999128806028662,
+              "skip_rate_expected": 0.9799146229908089,
+              "baseline_recall": 0.00021779849283442957,
+              "cache_recall_expected": 8.973297904778498e-05,
+              "loss_pt_expected": 0.012806551378664459,
+              "loss_pt_benign_entry": 0.01280655137866446,
+              "loss_pt_fn_entry": 0.0,
+              "victim_hits": 9
+            }
+          },
+          "insertions": {
+            "insertions_benign_origin": 104810,
+            "insertions_fn_origin": 0,
+            "insertions_total": 104810
+          }
+        },
+        "oracle_block_benign_insertions": {
+          "n": 1661645,
+          "n_attack": 670673,
+          "n_benign": 990972,
+          "baseline_recall": 0.8102935409655674,
+          "cache_recall_expected": 0.4624138738252472,
+          "loss_pt_expected": 34.787966714032024,
+          "skip_rate_expected": 0.2523449352900289,
+          "benign_skip_rate_expected": 0.07863164650464392,
+          "attack_skip_rate_expected": 0.5090199545829339,
+          "hit_rate": 0.2574948319286009,
+          "origin_attribution": {
+            "victim_hits_total": 238075,
+            "victim_hits_benign_entry": 0,
+            "victim_hits_fn_entry": 238075,
+            "expected_missed_detections_total": 233313.5,
+            "expected_missed_benign_entry": 0.0,
+            "expected_missed_fn_entry": 233313.5,
+            "loss_pt_benign_entry": 0.0,
+            "loss_pt_fn_entry": 34.787966714032024,
+            "share_benign_entry": 0.0,
+            "share_fn_entry": 1.0,
+            "attack_hits_benign_entry": 0,
+            "attack_hits_fn_entry": 348353,
+            "benign_hits_benign_entry": 0,
+            "benign_hits_fn_entry": 79512,
+            "victim_loss_by_origin_family": {
+              "DoS attacks-Hulk": 238066,
+              "Infilteration": 9
+            }
+          },
+          "per_family": {
+            "Benign": {
+              "n": 990972,
+              "hit_rate": 0.08023637398433053,
+              "skip_rate_expected": 0.07863164650464392
+            },
+            "DoS attacks-Hulk": {
+              "n": 461912,
+              "hit_rate": 0.641734789310518,
+              "skip_rate_expected": 0.6289000935243076,
+              "baseline_recall": 0.8736231143594451,
+              "cache_recall_expected": 0.3685384229030638,
+              "loss_pt_expected": 50.508469145638124,
+              "loss_pt_benign_entry": 0.0,
+              "loss_pt_fn_entry": 50.50846914563813,
+              "victim_hits": 238066
+            },
+            "DoS attacks-SlowHTTPTest": {
+              "n": 139890,
+              "hit_rate": 0.0,
+              "skip_rate_expected": 0.0,
+              "baseline_recall": 1.0,
+              "cache_recall_expected": 1.0,
+              "loss_pt_expected": 0.0,
+              "loss_pt_benign_entry": 0.0,
+              "loss_pt_fn_entry": 0.0,
+              "victim_hits": 0
+            },
+            "Infilteration": {
+              "n": 68871,
+              "hit_rate": 0.7539893423937506,
+              "skip_rate_expected": 0.7389095555458756,
+              "baseline_recall": 0.00021779849283442957,
+              "cache_recall_expected": 8.973297904778498e-05,
+              "loss_pt_expected": 0.012806551378664459,
+              "loss_pt_benign_entry": 0.0,
+              "loss_pt_fn_entry": 0.01280655137866446,
+              "victim_hits": 9
+            }
+          },
+          "insertions": {
+            "insertions_benign_origin": 0,
+            "insertions_fn_origin": 16953,
+            "insertions_total": 16953
+          }
+        }
+      },
+      "eviction_on_malicious_sampled_hit": {
+        "aggregate": {
+          "skip_rate": {
+            "mean": 0.6151515516250463,
+            "sd_sample": 0.0005227858637997811,
+            "min": 0.6142732051671687,
+            "max": 0.616046748854298,
+            "mean_first4_prior_seeds": 0.6150818917398121
+          },
+          "benign_skip_rate": {
+            "mean": 0.8760737437586531,
+            "sd_sample": 0.0001299877468844766,
+            "min": 0.8758138474144577,
+            "max": 0.8762851018999528,
+            "mean_first4_prior_seeds": 0.8760709182499606
+          },
+          "attack_recall": {
+            "mean": 0.7656572577097929,
+            "sd_sample": 0.0012425852666812522,
+            "min": 0.7635300660679646,
+            "max": 0.7674410629323083,
+            "mean_first4_prior_seeds": 0.765771098583065
+          },
+          "loss_pt": {
+            "mean": 4.463628325577439,
+            "sd_sample": 0.1242585266681253,
+            "min": 4.285247803325909,
+            "max": 4.67634748976028,
+            "mean_first4_prior_seeds": 4.452244238250233
+          },
+          "baseline_recall": {
+            "mean": 0.8102935409655674,
+            "sd_sample": 0.0,
+            "min": 0.8102935409655674,
+            "max": 0.8102935409655674,
+            "mean_first4_prior_seeds": 0.8102935409655674
+          },
+          "detected": {
+            "mean": 513505.65,
+            "sd_sample": 833.3683885609244,
+            "min": 512079.0,
+            "max": 514702.0,
+            "mean_first4_prior_seeds": 513582.0
+          },
+          "sampled_hits": {
+            "mean": 20827.95,
+            "sd_sample": 151.07665360060733,
+            "min": 20575.0,
+            "max": 21171.0,
+            "mean_first4_prior_seeds": 20865.25
+          },
+          "evictions": {
+            "mean": 607.15,
+            "sd_sample": 17.83336612556421,
+            "min": 577.0,
+            "max": 637.0,
+            "mean_first4_prior_seeds": 614.75
+          },
+          "evictions_on_attack_tp": {
+            "mean": 605.0,
+            "sd_sample": 17.59784675823482,
+            "min": 575.0,
+            "max": 636.0,
+            "mean_first4_prior_seeds": 612.25
+          },
+          "evictions_on_benign_fp": {
+            "mean": 2.15,
+            "sd_sample": 1.348488432516786,
+            "min": 0.0,
+            "max": 5.0,
+            "mean_first4_prior_seeds": 2.5
+          },
+          "evictions_benign_entry": {
+            "mean": 2.25,
+            "sd_sample": 1.292692009559488,
+            "min": 0.0,
+            "max": 5.0,
+            "mean_first4_prior_seeds": 2.5
+          },
+          "evictions_fn_entry": {
+            "mean": 604.9,
+            "sd_sample": 17.64831884046571,
+            "min": 575.0,
+            "max": 636.0,
+            "mean_first4_prior_seeds": 612.25
+          },
+          "insertions_benign_origin": {
+            "mean": 104810.65,
+            "sd_sample": 0.8127277008872489,
+            "min": 104810.0,
+            "max": 104812.0,
+            "mean_first4_prior_seeds": 104810.75
+          },
+          "insertions_fn_origin": {
+            "mean": 619.85,
+            "sd_sample": 17.56574117872328,
+            "min": 590.0,
+            "max": 651.0,
+            "mean_first4_prior_seeds": 627.25
+          },
+          "victim_skips_benign_entry": {
+            "mean": 7.5,
+            "sd_sample": 1.8496087779795347,
+            "min": 3.0,
+            "max": 9.0,
+            "mean_first4_prior_seeds": 6.0
+          },
+          "victim_skips_fn_entry": {
+            "mean": 29928.85,
+            "sd_sample": 833.4500442832729,
+            "min": 28731.0,
+            "max": 31357.0,
+            "mean_first4_prior_seeds": 29854.0
+          }
+        },
+        "per_family_recall": {
+          "DoS attacks-Hulk": {
+            "n": 461912,
+            "cache_recall_mean": 0.8088297121529642,
+            "cache_recall_sd_sample": 0.0018043481102099073
+          },
+          "DoS attacks-SlowHTTPTest": {
+            "n": 139890,
+            "cache_recall_mean": 1.0,
+            "cache_recall_sd_sample": 0.0
+          },
+          "Infilteration": {
+            "n": 68871,
+            "cache_recall_mean": 0.00010889924641721477,
+            "cache_recall_sd_sample": 2.685613361181825e-05
+          }
+        },
+        "per_seed": [
+          {
+            "skip_rate": 0.616046748854298,
+            "benign_skip_rate": 0.8761751088829957,
+            "attack_recall": 0.7635300660679646,
+            "loss_pt": 4.67634748976028,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 512079,
+            "sampled_hits": 20764,
+            "evictions": 608,
+            "evictions_on_attack_tp": 605,
+            "evictions_on_benign_fp": 3,
+            "evictions_benign_entry": 3,
+            "evictions_fn_entry": 605,
+            "insertions_benign_origin": 104811,
+            "insertions_fn_origin": 620,
+            "victim_skips_benign_entry": 6,
+            "victim_skips_fn_entry": 31357,
+            "seed": 42
+          },
+          {
+            "skip_rate": 0.6149370051966575,
+            "benign_skip_rate": 0.8762851018999528,
+            "attack_recall": 0.7665658226885531,
+            "loss_pt": 4.372771827701428,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 514115,
+            "sampled_hits": 20575,
+            "evictions": 594,
+            "evictions_on_attack_tp": 593,
+            "evictions_on_benign_fp": 1,
+            "evictions_benign_entry": 1,
+            "evictions_fn_entry": 593,
+            "insertions_benign_origin": 104810,
+            "insertions_fn_origin": 608,
+            "victim_skips_benign_entry": 6,
+            "victim_skips_fn_entry": 29321,
+            "seed": 3
+          },
+          {
+            "skip_rate": 0.6143664862229898,
+            "benign_skip_rate": 0.8758138474144577,
+            "attack_recall": 0.7670787403101064,
+            "loss_pt": 4.321480065546101,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 514459,
+            "sampled_hits": 21171,
+            "evictions": 620,
+            "evictions_on_attack_tp": 615,
+            "evictions_on_benign_fp": 5,
+            "evictions_benign_entry": 5,
+            "evictions_fn_entry": 615,
+            "insertions_benign_origin": 104812,
+            "insertions_fn_origin": 630,
+            "victim_skips_benign_entry": 3,
+            "victim_skips_fn_entry": 28980,
+            "seed": 5
+          },
+          {
+            "skip_rate": 0.6149773266853028,
+            "benign_skip_rate": 0.8760096148024364,
+            "attack_recall": 0.7659097652656361,
+            "loss_pt": 4.438377569993124,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 513675,
+            "sampled_hits": 20951,
+            "evictions": 637,
+            "evictions_on_attack_tp": 636,
+            "evictions_on_benign_fp": 1,
+            "evictions_benign_entry": 1,
+            "evictions_fn_entry": 636,
+            "insertions_benign_origin": 104810,
+            "insertions_fn_origin": 651,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 29758,
+            "seed": 10
+          },
+          {
+            "skip_rate": 0.6153348037637402,
+            "benign_skip_rate": 0.8760641067557913,
+            "attack_recall": 0.7652730913574872,
+            "loss_pt": 4.502044960808016,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 513248,
+            "sampled_hits": 20781,
+            "evictions": 595,
+            "evictions_on_attack_tp": 593,
+            "evictions_on_benign_fp": 2,
+            "evictions_benign_entry": 2,
+            "evictions_fn_entry": 593,
+            "insertions_benign_origin": 104812,
+            "insertions_fn_origin": 608,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 30185,
+            "seed": 100
+          },
+          {
+            "skip_rate": 0.6151939794601133,
+            "benign_skip_rate": 0.876127680701372,
+            "attack_recall": 0.7657561881870897,
+            "loss_pt": 4.45373527784777,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 513572,
+            "sampled_hits": 20693,
+            "evictions": 578,
+            "evictions_on_attack_tp": 575,
+            "evictions_on_benign_fp": 3,
+            "evictions_benign_entry": 3,
+            "evictions_fn_entry": 575,
+            "insertions_benign_origin": 104811,
+            "insertions_fn_origin": 590,
+            "victim_skips_benign_entry": 6,
+            "victim_skips_fn_entry": 29864,
+            "seed": 101
+          },
+          {
+            "skip_rate": 0.6145012923939831,
+            "benign_skip_rate": 0.876092361842716,
+            "attack_recall": 0.7674395718927107,
+            "loss_pt": 4.285396907285666,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 514701,
+            "sampled_hits": 20715,
+            "evictions": 604,
+            "evictions_on_attack_tp": 602,
+            "evictions_on_benign_fp": 2,
+            "evictions_benign_entry": 2,
+            "evictions_fn_entry": 602,
+            "insertions_benign_origin": 104810,
+            "insertions_fn_origin": 617,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 28732,
+            "seed": 102
+          },
+          {
+            "skip_rate": 0.6153943832768131,
+            "benign_skip_rate": 0.8760590612045547,
+            "attack_recall": 0.765053908536649,
+            "loss_pt": 4.5239632428918375,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 513101,
+            "sampled_hits": 20832,
+            "evictions": 577,
+            "evictions_on_attack_tp": 576,
+            "evictions_on_benign_fp": 1,
+            "evictions_benign_entry": 1,
+            "evictions_fn_entry": 576,
+            "insertions_benign_origin": 104810,
+            "insertions_fn_origin": 591,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 30332,
+            "seed": 103
+          },
+          {
+            "skip_rate": 0.6142732051671687,
+            "benign_skip_rate": 0.8758622847063288,
+            "attack_recall": 0.7674410629323083,
+            "loss_pt": 4.285247803325909,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 514702,
+            "sampled_hits": 21086,
+            "evictions": 616,
+            "evictions_on_attack_tp": 612,
+            "evictions_on_benign_fp": 4,
+            "evictions_benign_entry": 4,
+            "evictions_fn_entry": 612,
+            "insertions_benign_origin": 104812,
+            "insertions_fn_origin": 627,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 28731,
+            "seed": 104
+          },
+          {
+            "skip_rate": 0.6153985959696566,
+            "benign_skip_rate": 0.8762074004109097,
+            "attack_recall": 0.7651687185856595,
+            "loss_pt": 4.512482237990789,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 513178,
+            "sampled_hits": 20748,
+            "evictions": 582,
+            "evictions_on_attack_tp": 581,
+            "evictions_on_benign_fp": 1,
+            "evictions_benign_entry": 2,
+            "evictions_fn_entry": 580,
+            "insertions_benign_origin": 104810,
+            "insertions_fn_origin": 595,
+            "victim_skips_benign_entry": 5,
+            "victim_skips_fn_entry": 30259,
+            "seed": 105
+          },
+          {
+            "skip_rate": 0.6159558750515303,
+            "benign_skip_rate": 0.8760197059049095,
+            "attack_recall": 0.7635539227015252,
+            "loss_pt": 4.673961826404216,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 512095,
+            "sampled_hits": 20899,
+            "evictions": 629,
+            "evictions_on_attack_tp": 625,
+            "evictions_on_benign_fp": 4,
+            "evictions_benign_entry": 4,
+            "evictions_fn_entry": 625,
+            "insertions_benign_origin": 104810,
+            "insertions_fn_origin": 640,
+            "victim_skips_benign_entry": 6,
+            "victim_skips_fn_entry": 31341,
+            "seed": 106
+          },
+          {
+            "skip_rate": 0.6156730228177498,
+            "benign_skip_rate": 0.8760328243381246,
+            "attack_recall": 0.7642457650747831,
+            "loss_pt": 4.604777589078424,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 512559,
+            "sampled_hits": 20910,
+            "evictions": 612,
+            "evictions_on_attack_tp": 610,
+            "evictions_on_benign_fp": 2,
+            "evictions_benign_entry": 2,
+            "evictions_fn_entry": 610,
+            "insertions_benign_origin": 104811,
+            "insertions_fn_origin": 625,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 30874,
+            "seed": 107
+          },
+          {
+            "skip_rate": 0.6146944744515225,
+            "benign_skip_rate": 0.8761650177805226,
+            "attack_recall": 0.7670012062510344,
+            "loss_pt": 4.329233471453298,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 514407,
+            "sampled_hits": 20687,
+            "evictions": 620,
+            "evictions_on_attack_tp": 618,
+            "evictions_on_benign_fp": 2,
+            "evictions_benign_entry": 2,
+            "evictions_fn_entry": 618,
+            "insertions_benign_origin": 104810,
+            "insertions_fn_origin": 633,
+            "victim_skips_benign_entry": 6,
+            "victim_skips_fn_entry": 29029,
+            "seed": 108
+          },
+          {
+            "skip_rate": 0.6144152330973223,
+            "benign_skip_rate": 0.8759298950928986,
+            "attack_recall": 0.767218898032275,
+            "loss_pt": 4.307464293329232,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 514553,
+            "sampled_hits": 21005,
+            "evictions": 634,
+            "evictions_on_attack_tp": 633,
+            "evictions_on_benign_fp": 1,
+            "evictions_benign_entry": 1,
+            "evictions_fn_entry": 633,
+            "insertions_benign_origin": 104810,
+            "insertions_fn_origin": 647,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 28880,
+            "seed": 109
+          },
+          {
+            "skip_rate": 0.6149490414619248,
+            "benign_skip_rate": 0.8761993275289311,
+            "attack_recall": 0.7662661237294479,
+            "loss_pt": 4.402741723611947,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 513914,
+            "sampled_hits": 20756,
+            "evictions": 614,
+            "evictions_on_attack_tp": 612,
+            "evictions_on_benign_fp": 2,
+            "evictions_benign_entry": 2,
+            "evictions_fn_entry": 612,
+            "insertions_benign_origin": 104811,
+            "insertions_fn_origin": 627,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 29519,
+            "seed": 110
+          },
+          {
+            "skip_rate": 0.6157488512889335,
+            "benign_skip_rate": 0.8759480590773503,
+            "attack_recall": 0.7640936790358341,
+            "loss_pt": 4.619986192973324,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 512457,
+            "sampled_hits": 20880,
+            "evictions": 615,
+            "evictions_on_attack_tp": 611,
+            "evictions_on_benign_fp": 4,
+            "evictions_benign_entry": 4,
+            "evictions_fn_entry": 611,
+            "insertions_benign_origin": 104812,
+            "insertions_fn_origin": 626,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 30976,
+            "seed": 111
+          },
+          {
+            "skip_rate": 0.6150218608667917,
+            "benign_skip_rate": 0.8761095167169204,
+            "attack_recall": 0.7661319301656694,
+            "loss_pt": 4.4161610799898,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 513824,
+            "sampled_hits": 20725,
+            "evictions": 614,
+            "evictions_on_attack_tp": 613,
+            "evictions_on_benign_fp": 1,
+            "evictions_benign_entry": 1,
+            "evictions_fn_entry": 613,
+            "insertions_benign_origin": 104811,
+            "insertions_fn_origin": 628,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 29609,
+            "seed": 112
+          },
+          {
+            "skip_rate": 0.6152078211651707,
+            "benign_skip_rate": 0.8759379679748772,
+            "attack_recall": 0.7653491343769616,
+            "loss_pt": 4.494440658860577,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 513299,
+            "sampled_hits": 20942,
+            "evictions": 588,
+            "evictions_on_attack_tp": 585,
+            "evictions_on_benign_fp": 3,
+            "evictions_benign_entry": 3,
+            "evictions_fn_entry": 585,
+            "insertions_benign_origin": 104810,
+            "insertions_fn_origin": 600,
+            "victim_skips_benign_entry": 6,
+            "victim_skips_fn_entry": 30137,
+            "seed": 113
+          },
+          {
+            "skip_rate": 0.6153005004077284,
+            "benign_skip_rate": 0.8761882273162107,
+            "attack_recall": 0.7653565895749493,
+            "loss_pt": 4.4936951390618045,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 513304,
+            "sampled_hits": 20785,
+            "evictions": 592,
+            "evictions_on_attack_tp": 592,
+            "evictions_on_benign_fp": 0,
+            "evictions_benign_entry": 0,
+            "evictions_fn_entry": 592,
+            "insertions_benign_origin": 104810,
+            "insertions_fn_origin": 607,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 30129,
+            "seed": 114
+          },
+          {
+            "skip_rate": 0.6156405249015283,
+            "benign_skip_rate": 0.8762477648208022,
+            "attack_recall": 0.7647109694292151,
+            "loss_pt": 4.558257153635226,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 512871,
+            "sampled_hits": 20654,
+            "evictions": 614,
+            "evictions_on_attack_tp": 613,
+            "evictions_on_benign_fp": 1,
+            "evictions_benign_entry": 2,
+            "evictions_fn_entry": 612,
+            "insertions_benign_origin": 104810,
+            "insertions_fn_origin": 627,
+            "victim_skips_benign_entry": 7,
+            "victim_skips_fn_entry": 30564,
+            "seed": 115
+          }
+        ]
+      },
+      "baseline_realized_same_seeds": {
+        "aggregate": {
+          "skip_rate": {
+            "mean": 0.7379115274321533,
+            "sd_sample": 0.00010080516349642978,
+            "min": 0.7377087163623999,
+            "max": 0.73812396751412,
+            "mean_first4_prior_seeds": 0.7379247673239471
+          },
+          "benign_skip_rate": {
+            "mean": 0.8760768215449074,
+            "sd_sample": 0.00012820922361996944,
+            "min": 0.8758249476271782,
+            "max": 0.8762881292306947,
+            "mean_first4_prior_seeds": 0.8760759638011972
+          },
+          "attack_recall": {
+            "mean": 0.46239553403819755,
+            "sd_sample": 9.584814582946612e-05,
+            "min": 0.4622312214745487,
+            "max": 0.46252644731486137,
+            "mean_first4_prior_seeds": 0.4623165834915078
+          },
+          "loss_pt": {
+            "mean": 34.789800692736996,
+            "sd_sample": 0.009584814582946358,
+            "min": 34.7767093650706,
+            "max": 34.80623194910187,
+            "mean_first4_prior_seeds": 34.79769574740596
+          },
+          "baseline_recall": {
+            "mean": 0.8102935409655674,
+            "sd_sample": 0.0,
+            "min": 0.8102935409655674,
+            "max": 0.8102935409655674,
+            "mean_first4_prior_seeds": 0.8102935409655674
+          },
+          "detected": {
+            "mean": 310116.2,
+            "sd_sample": 64.28276350788387,
+            "min": 310006.0,
+            "max": 310204.0,
+            "mean_first4_prior_seeds": 310063.25
+          },
+          "sampled_hits": {
+            "mean": 24985.0,
+            "sd_sample": 167.50239589802572,
+            "min": 24632.0,
+            "max": 25322.0,
+            "mean_first4_prior_seeds": 24963.0
+          },
+          "victim_skips_benign_entry": {
+            "mean": 8.85,
+            "sd_sample": 0.36634754853252327,
+            "min": 8.0,
+            "max": 9.0,
+            "mean_first4_prior_seeds": 9.0
+          },
+          "victim_skips_fn_entry": {
+            "mean": 233316.95,
+            "sd_sample": 64.32031274472278,
+            "min": 233229.0,
+            "max": 233427.0,
+            "mean_first4_prior_seeds": 233369.75
+          }
+        },
+        "per_family_recall": {
+          "DoS attacks-Hulk": {
+            "n": 461912,
+            "cache_recall_mean": 0.3685118594017909,
+            "cache_recall_sd_sample": 0.0001392479795820923
+          },
+          "DoS attacks-SlowHTTPTest": {
+            "n": 139890,
+            "cache_recall_mean": 1.0,
+            "cache_recall_sd_sample": 0.0
+          },
+          "Infilteration": {
+            "n": 68871,
+            "cache_recall_mean": 8.929738206211614e-05,
+            "cache_recall_sd_sample": 5.3193295949314385e-06
+          }
+        },
+        "per_seed": [
+          {
+            "skip_rate": 0.7380096229940811,
+            "benign_skip_rate": 0.8761811635444796,
+            "attack_recall": 0.4622386766725364,
+            "loss_pt": 34.8054864293031,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310011,
+            "sampled_hits": 24822,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 233422,
+            "seed": 42
+          },
+          {
+            "skip_rate": 0.73812396751412,
+            "benign_skip_rate": 0.8762881292306947,
+            "attack_recall": 0.4622312214745487,
+            "loss_pt": 34.80623194910187,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310006,
+            "sampled_hits": 24632,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 233427,
+            "seed": 3
+          },
+          {
+            "skip_rate": 0.7377249653205107,
+            "benign_skip_rate": 0.8758249476271782,
+            "attack_recall": 0.4623624329591321,
+            "loss_pt": 34.793110800643525,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310094,
+            "sampled_hits": 25295,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 233339,
+            "seed": 5
+          },
+          {
+            "skip_rate": 0.7378405134670764,
+            "benign_skip_rate": 0.8760096148024364,
+            "attack_recall": 0.46243400285981395,
+            "loss_pt": 34.78595381057534,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310142,
+            "sampled_hits": 25103,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 233291,
+            "seed": 10
+          },
+          {
+            "skip_rate": 0.7379121292454165,
+            "benign_skip_rate": 0.8760671340865333,
+            "attack_recall": 0.46243847597860654,
+            "loss_pt": 34.78550649869609,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310145,
+            "sampled_hits": 24984,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 233288,
+            "seed": 100
+          },
+          {
+            "skip_rate": 0.7379265727637372,
+            "benign_skip_rate": 0.8761286898116193,
+            "attack_recall": 0.46251601003767856,
+            "loss_pt": 34.777753092788885,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310197,
+            "sampled_hits": 24960,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 233236,
+            "seed": 101
+          },
+          {
+            "skip_rate": 0.7379392108422678,
+            "benign_skip_rate": 0.8760933709529634,
+            "attack_recall": 0.46248768028532533,
+            "loss_pt": 34.780586068024206,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310178,
+            "sampled_hits": 24939,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 233255,
+            "seed": 102
+          },
+          {
+            "skip_rate": 0.7379440253483747,
+            "benign_skip_rate": 0.8760590612045547,
+            "attack_recall": 0.4622699885040847,
+            "loss_pt": 34.80235524614827,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310032,
+            "sampled_hits": 24931,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 233401,
+            "seed": 103
+          },
+          {
+            "skip_rate": 0.7377087163623999,
+            "benign_skip_rate": 0.8758703575883072,
+            "attack_recall": 0.46252644731486137,
+            "loss_pt": 34.7767093650706,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310204,
+            "sampled_hits": 25322,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 233229,
+            "seed": 104
+          },
+          {
+            "skip_rate": 0.7379969849155505,
+            "benign_skip_rate": 0.876208409521157,
+            "attack_recall": 0.46227446162287733,
+            "loss_pt": 34.801907934269,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310035,
+            "sampled_hits": 24843,
+            "victim_skips_benign_entry": 8,
+            "victim_skips_fn_entry": 233399,
+            "seed": 105
+          },
+          {
+            "skip_rate": 0.7378326898946526,
+            "benign_skip_rate": 0.8760257605663934,
+            "attack_recall": 0.4625100458792884,
+            "loss_pt": 34.7783495086279,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310193,
+            "sampled_hits": 25116,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 233240,
+            "seed": 106
+          },
+          {
+            "skip_rate": 0.7379012966066759,
+            "benign_skip_rate": 0.8760338334483719,
+            "attack_recall": 0.46230726449402315,
+            "loss_pt": 34.798627647154426,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310057,
+            "sampled_hits": 25002,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 233376,
+            "seed": 107
+          },
+          {
+            "skip_rate": 0.7379644869993289,
+            "benign_skip_rate": 0.8761670360010172,
+            "attack_recall": 0.4624906623645204,
+            "loss_pt": 34.7802878601047,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310180,
+            "sampled_hits": 24897,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 233253,
+            "seed": 108
+          },
+          {
+            "skip_rate": 0.7378369025874961,
+            "benign_skip_rate": 0.8759329224236406,
+            "attack_recall": 0.4623624329591321,
+            "loss_pt": 34.793110800643525,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310094,
+            "sampled_hits": 25109,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 233339,
+            "seed": 109
+          },
+          {
+            "skip_rate": 0.7379476362279548,
+            "benign_skip_rate": 0.8762023548596731,
+            "attack_recall": 0.4624325118202164,
+            "loss_pt": 34.7861029145351,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310141,
+            "sampled_hits": 24925,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 233292,
+            "seed": 110
+          },
+          {
+            "skip_rate": 0.737903102046466,
+            "benign_skip_rate": 0.8759551228490815,
+            "attack_recall": 0.4623475225631567,
+            "loss_pt": 34.79460184024107,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310084,
+            "sampled_hits": 24999,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 233349,
+            "seed": 111
+          },
+          {
+            "skip_rate": 0.7379861522768101,
+            "benign_skip_rate": 0.8761125440476623,
+            "attack_recall": 0.4623758523155099,
+            "loss_pt": 34.79176886500574,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310103,
+            "sampled_hits": 24861,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 233330,
+            "seed": 112
+          },
+          {
+            "skip_rate": 0.7377989883519043,
+            "benign_skip_rate": 0.8759399861953718,
+            "attack_recall": 0.46248320716653274,
+            "loss_pt": 34.78103337990346,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310175,
+            "sampled_hits": 25172,
+            "victim_skips_benign_entry": 8,
+            "victim_skips_fn_entry": 233259,
+            "seed": 113
+          },
+          {
+            "skip_rate": 0.7379043056729927,
+            "benign_skip_rate": 0.8761882273162107,
+            "attack_recall": 0.4624593505329721,
+            "loss_pt": 34.78341904325953,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310159,
+            "sampled_hits": 24997,
+            "victim_skips_benign_entry": 9,
+            "victim_skips_fn_entry": 233274,
+            "seed": 114
+          },
+          {
+            "skip_rate": 0.7380282792052454,
+            "benign_skip_rate": 0.8762477648208022,
+            "attack_recall": 0.4623624329591321,
+            "loss_pt": 34.793110800643525,
+            "baseline_recall": 0.8102935409655674,
+            "detected": 310094,
+            "sampled_hits": 24791,
+            "victim_skips_benign_entry": 8,
+            "victim_skips_fn_entry": 233340,
+            "seed": 115
+          }
+        ]
+      },
+      "eviction_paired_difference_same_seeds": {
+        "loss_pt": {
+          "mean_diff_eviction_minus_baseline": -30.32617236715955,
+          "sd_sample": 0.12159934174729528,
+          "min": -30.49518916073854,
+          "max": -30.10438768222368,
+          "n_seeds_eviction_better_loss": 20
+        },
+        "skip_rate": {
+          "mean_diff_eviction_minus_baseline": -0.12275997580710682,
+          "sd_sample": 0.0004933580177896508,
+          "min": -0.12343791844828467,
+          "max": -0.1218768148431223,
+          "n_seeds_eviction_better_loss": null
+        },
+        "benign_skip_rate": {
+          "mean_diff_eviction_minus_baseline": -3.077786254307435e-06,
+          "sd_sample": 3.0795488628534873e-06,
+          "min": -1.1100212720549507e-05,
+          "max": 0.0,
+          "n_seeds_eviction_better_loss": null
+        },
+        "attack_recall": {
+          "mean_diff_eviction_minus_baseline": 0.30326172367159554,
+          "sd_sample": 0.001215993417472953,
+          "min": 0.3010438768222368,
+          "max": 0.3049518916073854,
+          "n_seeds_eviction_better_loss": null
+        }
+      },
+      "duration_stats": {
+        "all": {
+          "n": 1661645,
+          "median_s": 0.035713,
+          "mean_s": 6.134515107117344,
+          "p90_s": 5.2530852,
+          "p99_s": 117.2026544,
+          "max_s": 119.99996,
+          "frac_zero": 0.0037125860216833317,
+          "frac_gt_1s": 0.3725717587089902,
+          "frac_gt_10s": 0.05991291762079144,
+          "frac_gt_60s": 0.042990530468300994,
+          "frac_gt_300s": 0.0
+        },
+        "benign": {
+          "n": 990972,
+          "median_s": 4.059154,
+          "mean_s": 9.296952252106014,
+          "p90_s": 5.998825900000003,
+          "p99_s": 117.756816,
+          "max_s": 119.99996,
+          "frac_zero": 0.0055844161086287,
+          "frac_gt_1s": 0.594977456477075,
+          "frac_gt_10s": 0.08864629878543491,
+          "frac_gt_60s": 0.0638131047093157,
+          "frac_gt_300s": 0.0
+        },
+        "attack": {
+          "n": 670673,
+          "median_s": 0.004232,
+          "mean_s": 1.461765999215713,
+          "p90_s": 0.066065,
+          "p99_s": 64.55069264000001,
+          "max_s": 119.999928,
+          "frac_zero": 0.0009468101444370058,
+          "frac_gt_1s": 0.04394988317704753,
+          "frac_gt_10s": 0.017457091607981833,
+          "frac_gt_60s": 0.012223542620621376,
+          "frac_gt_300s": 0.0
+        },
+        "per_family": {
+          "Benign": {
+            "n": 990972,
+            "median_s": 4.059154,
+            "mean_s": 9.296952252106014,
+            "p90_s": 5.998825900000003,
+            "p99_s": 117.756816,
+            "max_s": 119.99996,
+            "frac_zero": 0.0055844161086287,
+            "frac_gt_1s": 0.594977456477075,
+            "frac_gt_10s": 0.08864629878543491,
+            "frac_gt_60s": 0.0638131047093157,
+            "frac_gt_300s": 0.0
+          },
+          "DoS attacks-Hulk": {
+            "n": 461912,
+            "median_s": 0.013085,
+            "mean_s": 0.3017556113090805,
+            "p90_s": 0.063102,
+            "p99_s": 4.358559840000001,
+            "max_s": 67.854712,
+            "frac_zero": 0.0,
+            "frac_gt_1s": 0.0249441452051473,
+            "frac_gt_10s": 0.0028815012383311108,
+            "frac_gt_60s": 0.0028815012383311108,
+            "frac_gt_300s": 0.0
+          },
+          "DoS attacks-SlowHTTPTest": {
+            "n": 139890,
+            "median_s": 3e-06,
+            "mean_s": 4.899885624419187e-06,
+            "p90_s": 1.7e-05,
+            "p99_s": 3e-05,
+            "max_s": 7e-05,
+            "frac_zero": 0.0,
+            "frac_gt_1s": 0.0,
+            "frac_gt_10s": 0.0,
+            "frac_gt_60s": 0.0,
+            "frac_gt_300s": 0.0
+          },
+          "Infilteration": {
+            "n": 68871,
+            "median_s": 0.001952,
+            "mean_s": 12.210970722306921,
+            "p90_s": 59.542488,
+            "p99_s": 118.3056704,
+            "max_s": 119.999928,
+            "frac_zero": 0.009220136196657519,
+            "frac_gt_1s": 0.2606902760232899,
+            "frac_gt_10s": 0.15067299734285838,
+            "frac_gt_60s": 0.09970815001960187,
+            "frac_gt_300s": 0.0
+          }
+        },
+        "negative_duration_rows_clipped_to_0": 0
+      },
+      "delayed_insertion": {
+        "instant_at_flow_start_baseline": {
+          "n": 1661645,
+          "n_attack": 670673,
+          "n_benign": 990972,
+          "baseline_recall": 0.8102935409655674,
+          "cache_recall_expected": 0.4624138738252472,
+          "loss_pt_expected": 34.787966714032024,
+          "skip_rate_expected": 0.7378888751809201,
+          "benign_skip_rate_expected": 0.8760339949060114,
+          "attack_skip_rate_expected": 0.5337686174931748,
+          "hit_rate": 0.7529478318172654,
+          "origin_attribution": {
+            "victim_hits_total": 238075,
+            "victim_hits_benign_entry": 9,
+            "victim_hits_fn_entry": 238066,
+            "expected_missed_detections_total": 233313.5,
+            "expected_missed_benign_entry": 8.82,
+            "expected_missed_fn_entry": 233304.68,
+            "loss_pt_benign_entry": 0.001315096925029038,
+            "loss_pt_fn_entry": 34.786651617107,
+            "share_benign_entry": 3.780321327312821e-05,
+            "share_fn_entry": 0.9999621967867268,
+            "attack_hits_benign_entry": 68865,
+            "attack_hits_fn_entry": 296425,
+            "benign_hits_benign_entry": 885842,
+            "benign_hits_fn_entry": 0,
+            "victim_loss_by_origin_family": {
+              "Benign": 9,
+              "DoS attacks-Hulk": 238066
+            }
+          },
+          "per_family": {
+            "Benign": {
+              "n": 990972,
+              "hit_rate": 0.8939122397000117,
+              "skip_rate_expected": 0.8760339949060114
+            },
+            "DoS attacks-Hulk": {
+              "n": 461912,
+              "hit_rate": 0.641734789310518,
+              "skip_rate_expected": 0.6289000935243076,
+              "baseline_recall": 0.8736231143594451,
+              "cache_recall_expected": 0.3685384229030638,
+              "loss_pt_expected": 50.508469145638124,
+              "loss_pt_benign_entry": 0.0,
+              "loss_pt_fn_entry": 50.50846914563813,
+              "victim_hits": 238066
+            },
+            "DoS attacks-SlowHTTPTest": {
+              "n": 139890,
+              "hit_rate": 0.0,
+              "skip_rate_expected": 0.0,
+              "baseline_recall": 1.0,
+              "cache_recall_expected": 1.0,
+              "loss_pt_expected": 0.0,
+              "loss_pt_benign_entry": 0.0,
+              "loss_pt_fn_entry": 0.0,
+              "victim_hits": 0
+            },
+            "Infilteration": {
+              "n": 68871,
+              "hit_rate": 0.9999128806028662,
+              "skip_rate_expected": 0.9799146229908089,
+              "baseline_recall": 0.00021779849283442957,
+              "cache_recall_expected": 8.973297904778498e-05,
+              "loss_pt_expected": 0.012806551378664459,
+              "loss_pt_benign_entry": 0.01280655137866446,
+              "loss_pt_fn_entry": 0.0,
+              "victim_hits": 9
+            }
+          },
+          "insertions": {
+            "insertions_benign_origin": 104810,
+            "insertions_fn_origin": 16,
+            "insertions_total": 104826
+          }
+        },
+        "expiry_anchor_insertion": {
+          "delay_0s": {
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall_expected": 0.4629881328158432,
+            "loss_pt_expected": 34.730540814972414,
+            "skip_rate_expected": 0.6900721152833487,
+            "benign_skip_rate_expected": 0.8135713218940596,
+            "attack_skip_rate_expected": 0.5075923438098746,
+            "hit_rate": 0.7041552196768864,
+            "origin_attribution": {
+              "victim_hits_total": 237682,
+              "victim_hits_benign_entry": 9,
+              "victim_hits_fn_entry": 237673,
+              "expected_missed_detections_total": 232928.36,
+              "expected_missed_benign_entry": 8.82,
+              "expected_missed_fn_entry": 232919.54,
+              "loss_pt_benign_entry": 0.001315096925029038,
+              "loss_pt_fn_entry": 34.729225718047395,
+              "share_benign_entry": 3.786571974318627e-05,
+              "share_fn_entry": 0.9999621342802568,
+              "attack_hits_benign_entry": 20480,
+              "attack_hits_fn_entry": 326896,
+              "benign_hits_benign_entry": 772952,
+              "benign_hits_fn_entry": 49728,
+              "victim_loss_by_origin_family": {
+                "Benign": 9,
+                "DoS attacks-Hulk": 237673
+              }
+            },
+            "per_family": {
+              "Benign": {
+                "n": 990972,
+                "hit_rate": 0.8301748182592444,
+                "skip_rate_expected": 0.8135713218940596
+              },
+              "DoS attacks-Hulk": {
+                "n": 461912,
+                "hit_rate": 0.6387125686277906,
+                "skip_rate_expected": 0.6259383172552347,
+                "baseline_recall": 0.8736231143594451,
+                "cache_recall_expected": 0.36937221808483,
+                "loss_pt_expected": 50.4250896274615,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 50.42508962746151,
+                "victim_hits": 237673
+              },
+              "DoS attacks-SlowHTTPTest": {
+                "n": 139890,
+                "hit_rate": 0.0,
+                "skip_rate_expected": 0.0,
+                "baseline_recall": 1.0,
+                "cache_recall_expected": 1.0,
+                "loss_pt_expected": 0.0,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 0
+              },
+              "Infilteration": {
+                "n": 68871,
+                "hit_rate": 0.7600731802935924,
+                "skip_rate_expected": 0.7448717166877206,
+                "baseline_recall": 0.00021779849283442957,
+                "cache_recall_expected": 8.973297904778498e-05,
+                "loss_pt_expected": 0.012806551378664459,
+                "loss_pt_benign_entry": 0.01280655137866446,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 9
+              }
+            },
+            "insertions": {
+              "insertions_scheduled_benign_origin": 167967,
+              "insertions_scheduled_fn_origin": 17537,
+              "insertions_scheduled_total": 185504,
+              "insertions_applied_before_stream_end": 185462,
+              "insertions_dropped_expired_at_visibility": 0,
+              "insertions_pending_at_stream_end": 42,
+              "insertions_suppressed_coalesce_pending": 0
+            },
+            "delay_s_after_flow_end": 0.0
+          },
+          "delay_1s": {
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall_expected": 0.464233091238204,
+            "loss_pt_expected": 34.60604497273634,
+            "skip_rate_expected": 0.6799556704350207,
+            "benign_skip_rate_expected": 0.8009644672099716,
+            "attack_skip_rate_expected": 0.5011556749712602,
+            "hit_rate": 0.6938323167704293,
+            "origin_attribution": {
+              "victim_hits_total": 236830,
+              "victim_hits_benign_entry": 6,
+              "victim_hits_fn_entry": 236824,
+              "expected_missed_detections_total": 232093.4,
+              "expected_missed_benign_entry": 5.88,
+              "expected_missed_fn_entry": 232087.52,
+              "loss_pt_benign_entry": 0.000876731283352692,
+              "loss_pt_fn_entry": 34.605168241452986,
+              "share_benign_entry": 2.5334628214330953e-05,
+              "share_fn_entry": 0.9999746653717857,
+              "attack_hits_benign_entry": 18563,
+              "attack_hits_fn_entry": 324408,
+              "benign_hits_benign_entry": 761141,
+              "benign_hits_fn_entry": 48791,
+              "victim_loss_by_origin_family": {
+                "Benign": 6,
+                "DoS attacks-Hulk": 236824
+              }
+            },
+            "per_family": {
+              "Benign": {
+                "n": 990972,
+                "hit_rate": 0.8173106808265017,
+                "skip_rate_expected": 0.8009644672099716
+              },
+              "DoS attacks-Hulk": {
+                "n": 461912,
+                "hit_rate": 0.6346403643984135,
+                "skip_rate_expected": 0.6219475571104452,
+                "baseline_recall": 0.8736231143594451,
+                "cache_recall_expected": 0.3711734702713937,
+                "loss_pt_expected": 50.24496440880514,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 50.24496440880514,
+                "victim_hits": 236824
+              },
+              "DoS attacks-SlowHTTPTest": {
+                "n": 139890,
+                "hit_rate": 0.0,
+                "skip_rate_expected": 0.0,
+                "baseline_recall": 1.0,
+                "cache_recall_expected": 1.0,
+                "loss_pt_expected": 0.0,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 0
+              },
+              "Infilteration": {
+                "n": 68871,
+                "hit_rate": 0.723424953899319,
+                "skip_rate_expected": 0.7089564548213326,
+                "baseline_recall": 0.00021779849283442957,
+                "cache_recall_expected": 0.00013242148364333317,
+                "loss_pt_expected": 0.00853770091910964,
+                "loss_pt_benign_entry": 0.00853770091910964,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 6
+              }
+            },
+            "insertions": {
+              "insertions_scheduled_benign_origin": 180698,
+              "insertions_scheduled_fn_origin": 21090,
+              "insertions_scheduled_total": 201788,
+              "insertions_applied_before_stream_end": 201750,
+              "insertions_dropped_expired_at_visibility": 0,
+              "insertions_pending_at_stream_end": 38,
+              "insertions_suppressed_coalesce_pending": 0
+            },
+            "delay_s_after_flow_end": 1.0
+          },
+          "delay_10s": {
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall_expected": 0.47815120036142794,
+            "loss_pt_expected": 33.21423406041394,
+            "skip_rate_expected": 0.6547857574873093,
+            "benign_skip_rate_expected": 0.7747954533528697,
+            "attack_skip_rate_expected": 0.47746201203865374,
+            "hit_rate": 0.6681487321299074,
+            "origin_attribution": {
+              "victim_hits_total": 227305,
+              "victim_hits_benign_entry": 1,
+              "victim_hits_fn_entry": 227304,
+              "expected_missed_detections_total": 222758.9,
+              "expected_missed_benign_entry": 0.98,
+              "expected_missed_fn_entry": 222757.91999999998,
+              "loss_pt_benign_entry": 0.000146121880558782,
+              "loss_pt_fn_entry": 33.21408793853338,
+              "share_benign_entry": 4.399375288709004e-06,
+              "share_fn_entry": 0.9999956006247113,
+              "attack_hits_benign_entry": 15371,
+              "attack_hits_fn_entry": 311385,
+              "benign_hits_benign_entry": 733840,
+              "benign_hits_fn_entry": 49630,
+              "victim_loss_by_origin_family": {
+                "Benign": 1,
+                "DoS attacks-Hulk": 227304
+              }
+            },
+            "per_family": {
+              "Benign": {
+                "n": 990972,
+                "hit_rate": 0.790607605462112,
+                "skip_rate_expected": 0.7747954533528697
+              },
+              "DoS attacks-Hulk": {
+                "n": 461912,
+                "hit_rate": 0.6038639394516705,
+                "skip_rate_expected": 0.5917866606626371,
+                "baseline_recall": 0.8736231143594451,
+                "cache_recall_expected": 0.391371256862779,
+                "loss_pt_expected": 48.22518574966661,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 48.2251857496666,
+                "victim_hits": 227304
+              },
+              "DoS attacks-SlowHTTPTest": {
+                "n": 139890,
+                "hit_rate": 0.0,
+                "skip_rate_expected": 0.0,
+                "baseline_recall": 1.0,
+                "cache_recall_expected": 1.0,
+                "loss_pt_expected": 0.0,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 0
+              },
+              "Infilteration": {
+                "n": 68871,
+                "hit_rate": 0.6943996747542507,
+                "skip_rate_expected": 0.6805116812591656,
+                "baseline_recall": 0.00021779849283442957,
+                "cache_recall_expected": 0.00020356899130258017,
+                "loss_pt_expected": 0.0014229501531849405,
+                "loss_pt_benign_entry": 0.0014229501531849399,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 1
+              }
+            },
+            "insertions": {
+              "insertions_scheduled_benign_origin": 207143,
+              "insertions_scheduled_fn_origin": 27780,
+              "insertions_scheduled_total": 234923,
+              "insertions_applied_before_stream_end": 234905,
+              "insertions_dropped_expired_at_visibility": 0,
+              "insertions_pending_at_stream_end": 18,
+              "insertions_suppressed_coalesce_pending": 0
+            },
+            "delay_s_after_flow_end": 10.0
+          },
+          "delay_60s": {
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall_expected": 0.5701159283287086,
+            "loss_pt_expected": 24.017761263685877,
+            "skip_rate_expected": 0.511688164439456,
+            "benign_skip_rate_expected": 0.6171375780546776,
+            "attack_skip_rate_expected": 0.35587837888210794,
+            "hit_rate": 0.5221307800402613,
+            "origin_attribution": {
+              "victim_hits_total": 164368,
+              "victim_hits_benign_entry": 1,
+              "victim_hits_fn_entry": 164367,
+              "expected_missed_detections_total": 161080.63999999998,
+              "expected_missed_benign_entry": 0.98,
+              "expected_missed_fn_entry": 161079.66,
+              "loss_pt_benign_entry": 0.000146121880558782,
+              "loss_pt_fn_entry": 24.017615141805322,
+              "share_benign_entry": 6.083909276744865e-06,
+              "share_fn_entry": 0.9999939160907233,
+              "attack_hits_benign_entry": 15053,
+              "attack_hits_fn_entry": 228496,
+              "benign_hits_benign_entry": 581159,
+              "benign_hits_fn_entry": 42888,
+              "victim_loss_by_origin_family": {
+                "Benign": 1,
+                "DoS attacks-Hulk": 164367
+              }
+            },
+            "per_family": {
+              "Benign": {
+                "n": 990972,
+                "hit_rate": 0.6297322225047731,
+                "skip_rate_expected": 0.6171375780546776
+              },
+              "DoS attacks-Hulk": {
+                "n": 461912,
+                "hit_rate": 0.4343879353643118,
+                "skip_rate_expected": 0.4257001766570256,
+                "baseline_recall": 0.8736231143594451,
+                "cache_recall_expected": 0.5248994180709745,
+                "loss_pt_expected": 34.87236962884705,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 34.87236962884705,
+                "victim_hits": 164367
+              },
+              "DoS attacks-SlowHTTPTest": {
+                "n": 139890,
+                "hit_rate": 0.0,
+                "skip_rate_expected": 0.0,
+                "baseline_recall": 1.0,
+                "cache_recall_expected": 1.0,
+                "loss_pt_expected": 0.0,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 0
+              },
+              "Infilteration": {
+                "n": 68871,
+                "hit_rate": 0.6229036895064686,
+                "skip_rate_expected": 0.6104456157163392,
+                "baseline_recall": 0.00021779849283442957,
+                "cache_recall_expected": 0.00020356899130258017,
+                "loss_pt_expected": 0.0014229501531849405,
+                "loss_pt_benign_entry": 0.0014229501531849399,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 1
+              }
+            },
+            "insertions": {
+              "insertions_scheduled_benign_origin": 366568,
+              "insertions_scheduled_fn_origin": 48050,
+              "insertions_scheduled_total": 414618,
+              "insertions_applied_before_stream_end": 414524,
+              "insertions_dropped_expired_at_visibility": 0,
+              "insertions_pending_at_stream_end": 94,
+              "insertions_suppressed_coalesce_pending": 0
+            },
+            "delay_s_after_flow_end": 60.0
+          }
+        },
+        "expiry_anchor_start": {
+          "delay_0s": {
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall_expected": 0.4629881328158432,
+            "loss_pt_expected": 34.730540814972414,
+            "skip_rate_expected": 0.6873703468550744,
+            "benign_skip_rate_expected": 0.8094554033817302,
+            "attack_skip_rate_expected": 0.5069800931303332,
+            "hit_rate": 0.7013983131174228,
+            "origin_attribution": {
+              "victim_hits_total": 237682,
+              "victim_hits_benign_entry": 9,
+              "victim_hits_fn_entry": 237673,
+              "expected_missed_detections_total": 232928.36,
+              "expected_missed_benign_entry": 8.82,
+              "expected_missed_fn_entry": 232919.54,
+              "loss_pt_benign_entry": 0.001315096925029038,
+              "loss_pt_fn_entry": 34.729225718047395,
+              "share_benign_entry": 3.786571974318627e-05,
+              "share_fn_entry": 0.9999621342802568,
+              "attack_hits_benign_entry": 20960,
+              "attack_hits_fn_entry": 325997,
+              "benign_hits_benign_entry": 770906,
+              "benign_hits_fn_entry": 47612,
+              "victim_loss_by_origin_family": {
+                "Benign": 9,
+                "DoS attacks-Hulk": 237673
+              }
+            },
+            "per_family": {
+              "Benign": {
+                "n": 990972,
+                "hit_rate": 0.8259749014099288,
+                "skip_rate_expected": 0.8094554033817302
+              },
+              "DoS attacks-Hulk": {
+                "n": 461912,
+                "hit_rate": 0.6387125686277906,
+                "skip_rate_expected": 0.6259383172552347,
+                "baseline_recall": 0.8736231143594451,
+                "cache_recall_expected": 0.36937221808483,
+                "loss_pt_expected": 50.4250896274615,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 50.42508962746151,
+                "victim_hits": 237673
+              },
+              "DoS attacks-SlowHTTPTest": {
+                "n": 139890,
+                "hit_rate": 0.0,
+                "skip_rate_expected": 0.0,
+                "baseline_recall": 1.0,
+                "cache_recall_expected": 1.0,
+                "loss_pt_expected": 0.0,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 0
+              },
+              "Infilteration": {
+                "n": 68871,
+                "hit_rate": 0.7539893423937506,
+                "skip_rate_expected": 0.7389095555458756,
+                "baseline_recall": 0.00021779849283442957,
+                "cache_recall_expected": 8.973297904778498e-05,
+                "loss_pt_expected": 0.012806551378664459,
+                "loss_pt_benign_entry": 0.01280655137866446,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 9
+              }
+            },
+            "insertions": {
+              "insertions_scheduled_benign_origin": 172129,
+              "insertions_scheduled_fn_origin": 17956,
+              "insertions_scheduled_total": 190085,
+              "insertions_applied_before_stream_end": 190035,
+              "insertions_dropped_expired_at_visibility": 0,
+              "insertions_pending_at_stream_end": 50,
+              "insertions_suppressed_coalesce_pending": 0
+            },
+            "delay_s_after_flow_end": 0.0
+          },
+          "delay_1s": {
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall_expected": 0.464233091238204,
+            "loss_pt_expected": 34.60604497273634,
+            "skip_rate_expected": 0.6766800489875997,
+            "benign_skip_rate_expected": 0.7960999301695709,
+            "attack_skip_rate_expected": 0.500227801029712,
+            "hit_rate": 0.6904898459057139,
+            "origin_attribution": {
+              "victim_hits_total": 236830,
+              "victim_hits_benign_entry": 6,
+              "victim_hits_fn_entry": 236824,
+              "expected_missed_detections_total": 232093.4,
+              "expected_missed_benign_entry": 5.88,
+              "expected_missed_fn_entry": 232087.52,
+              "loss_pt_benign_entry": 0.000876731283352692,
+              "loss_pt_fn_entry": 34.605168241452986,
+              "share_benign_entry": 2.5334628214330953e-05,
+              "share_fn_entry": 0.9999746653717857,
+              "attack_hits_benign_entry": 20812,
+              "attack_hits_fn_entry": 321524,
+              "benign_hits_benign_entry": 761551,
+              "benign_hits_fn_entry": 43462,
+              "victim_loss_by_origin_family": {
+                "Benign": 6,
+                "DoS attacks-Hulk": 236824
+              }
+            },
+            "per_family": {
+              "Benign": {
+                "n": 990972,
+                "hit_rate": 0.8123468675199703,
+                "skip_rate_expected": 0.7960999301695709
+              },
+              "DoS attacks-Hulk": {
+                "n": 461912,
+                "hit_rate": 0.6346403643984135,
+                "skip_rate_expected": 0.6219475571104452,
+                "baseline_recall": 0.8736231143594451,
+                "cache_recall_expected": 0.3711734702713937,
+                "loss_pt_expected": 50.24496440880514,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 50.24496440880514,
+                "victim_hits": 236824
+              },
+              "DoS attacks-SlowHTTPTest": {
+                "n": 139890,
+                "hit_rate": 0.0,
+                "skip_rate_expected": 0.0,
+                "baseline_recall": 1.0,
+                "cache_recall_expected": 1.0,
+                "loss_pt_expected": 0.0,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 0
+              },
+              "Infilteration": {
+                "n": 68871,
+                "hit_rate": 0.7142048177026615,
+                "skip_rate_expected": 0.6999207213486083,
+                "baseline_recall": 0.00021779849283442957,
+                "cache_recall_expected": 0.00013242148364333317,
+                "loss_pt_expected": 0.00853770091910964,
+                "loss_pt_benign_entry": 0.00853770091910964,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 6
+              }
+            },
+            "insertions": {
+              "insertions_scheduled_benign_origin": 185617,
+              "insertions_scheduled_fn_origin": 21725,
+              "insertions_scheduled_total": 207342,
+              "insertions_applied_before_stream_end": 207292,
+              "insertions_dropped_expired_at_visibility": 0,
+              "insertions_pending_at_stream_end": 50,
+              "insertions_suppressed_coalesce_pending": 0
+            },
+            "delay_s_after_flow_end": 1.0
+          },
+          "delay_10s": {
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall_expected": 0.4781526615802336,
+            "loss_pt_expected": 33.214087938533375,
+            "skip_rate_expected": 0.6492035182003376,
+            "benign_skip_rate_expected": 0.7656953375070132,
+            "attack_skip_rate_expected": 0.4770777114927841,
+            "hit_rate": 0.6624525695921812,
+            "origin_attribution": {
+              "victim_hits_total": 227304,
+              "victim_hits_benign_entry": 0,
+              "victim_hits_fn_entry": 227304,
+              "expected_missed_detections_total": 222757.91999999998,
+              "expected_missed_benign_entry": 0.0,
+              "expected_missed_fn_entry": 222757.91999999998,
+              "loss_pt_benign_entry": 0.0,
+              "loss_pt_fn_entry": 33.21408793853338,
+              "share_benign_entry": 0.0,
+              "share_fn_entry": 1.0,
+              "attack_hits_benign_entry": 15693,
+              "attack_hits_fn_entry": 310800,
+              "benign_hits_benign_entry": 725323,
+              "benign_hits_fn_entry": 48945,
+              "victim_loss_by_origin_family": {
+                "DoS attacks-Hulk": 227304
+              }
+            },
+            "per_family": {
+              "Benign": {
+                "n": 990972,
+                "hit_rate": 0.7813217729663401,
+                "skip_rate_expected": 0.7656953375070132
+              },
+              "DoS attacks-Hulk": {
+                "n": 461912,
+                "hit_rate": 0.6038639394516705,
+                "skip_rate_expected": 0.5917866606626371,
+                "baseline_recall": 0.8736231143594451,
+                "cache_recall_expected": 0.391371256862779,
+                "loss_pt_expected": 48.22518574966661,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 48.2251857496666,
+                "victim_hits": 227304
+              },
+              "DoS attacks-SlowHTTPTest": {
+                "n": 139890,
+                "hit_rate": 0.0,
+                "skip_rate_expected": 0.0,
+                "baseline_recall": 1.0,
+                "cache_recall_expected": 1.0,
+                "loss_pt_expected": 0.0,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 0
+              },
+              "Infilteration": {
+                "n": 68871,
+                "hit_rate": 0.690580941179887,
+                "skip_rate_expected": 0.6767693223562893,
+                "baseline_recall": 0.00021779849283442957,
+                "cache_recall_expected": 0.00021779849283442957,
+                "loss_pt_expected": 0.0,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 0
+              }
+            },
+            "insertions": {
+              "insertions_scheduled_benign_origin": 216337,
+              "insertions_scheduled_fn_origin": 28042,
+              "insertions_scheduled_total": 244379,
+              "insertions_applied_before_stream_end": 244348,
+              "insertions_dropped_expired_at_visibility": 0,
+              "insertions_pending_at_stream_end": 31,
+              "insertions_suppressed_coalesce_pending": 0
+            },
+            "delay_s_after_flow_end": 10.0
+          },
+          "delay_60s": {
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall_expected": 0.5701173895475142,
+            "loss_pt_expected": 24.017615141805315,
+            "skip_rate_expected": 0.49557250796650304,
+            "benign_skip_rate_expected": 0.5932065083574511,
+            "attack_skip_rate_expected": 0.3513106088958404,
+            "hit_rate": 0.5056862326188807,
+            "origin_attribution": {
+              "victim_hits_total": 164367,
+              "victim_hits_benign_entry": 0,
+              "victim_hits_fn_entry": 164367,
+              "expected_missed_detections_total": 161079.66,
+              "expected_missed_benign_entry": 0.0,
+              "expected_missed_fn_entry": 161079.66,
+              "loss_pt_benign_entry": 0.0,
+              "loss_pt_fn_entry": 24.017615141805322,
+              "share_benign_entry": 0.0,
+              "share_fn_entry": 1.0,
+              "attack_hits_benign_entry": 14261,
+              "attack_hits_fn_entry": 226162,
+              "benign_hits_benign_entry": 560362,
+              "benign_hits_fn_entry": 39486,
+              "victim_loss_by_origin_family": {
+                "DoS attacks-Hulk": 164367
+              }
+            },
+            "per_family": {
+              "Benign": {
+                "n": 990972,
+                "hit_rate": 0.6053127636300522,
+                "skip_rate_expected": 0.5932065083574511
+              },
+              "DoS attacks-Hulk": {
+                "n": 461912,
+                "hit_rate": 0.4343879353643118,
+                "skip_rate_expected": 0.4257001766570256,
+                "baseline_recall": 0.8736231143594451,
+                "cache_recall_expected": 0.5248994180709745,
+                "loss_pt_expected": 34.87236962884705,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 34.87236962884705,
+                "victim_hits": 164367
+              },
+              "DoS attacks-SlowHTTPTest": {
+                "n": 139890,
+                "hit_rate": 0.0,
+                "skip_rate_expected": 0.0,
+                "baseline_recall": 1.0,
+                "cache_recall_expected": 1.0,
+                "loss_pt_expected": 0.0,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 0
+              },
+              "Infilteration": {
+                "n": 68871,
+                "hit_rate": 0.5775144835997735,
+                "skip_rate_expected": 0.5659641939277781,
+                "baseline_recall": 0.00021779849283442957,
+                "cache_recall_expected": 0.00021779849283442957,
+                "loss_pt_expected": 0.0,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 0
+              }
+            },
+            "insertions": {
+              "insertions_scheduled_benign_origin": 390756,
+              "insertions_scheduled_fn_origin": 51175,
+              "insertions_scheduled_total": 441931,
+              "insertions_applied_before_stream_end": 441728,
+              "insertions_dropped_expired_at_visibility": 0,
+              "insertions_pending_at_stream_end": 203,
+              "insertions_suppressed_coalesce_pending": 0
+            },
+            "delay_s_after_flow_end": 60.0
+          }
+        },
+        "expiry_anchor_insertion_coalesce_pending_sensitivity": {
+          "delay_0s": {
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall_expected": 0.4629881328158432,
+            "loss_pt_expected": 34.730540814972414,
+            "skip_rate_expected": 0.6880621552738401,
+            "benign_skip_rate_expected": 0.8105748699256891,
+            "attack_skip_rate_expected": 0.5070400031013623,
+            "hit_rate": 0.702104240075347,
+            "origin_attribution": {
+              "victim_hits_total": 237682,
+              "victim_hits_benign_entry": 9,
+              "victim_hits_fn_entry": 237673,
+              "expected_missed_detections_total": 232928.36,
+              "expected_missed_benign_entry": 8.82,
+              "expected_missed_fn_entry": 232919.54,
+              "loss_pt_benign_entry": 0.001315096925029038,
+              "loss_pt_fn_entry": 34.729225718047395,
+              "share_benign_entry": 3.786571974318627e-05,
+              "share_fn_entry": 0.9999621342802568,
+              "attack_hits_benign_entry": 51969,
+              "attack_hits_fn_entry": 295029,
+              "benign_hits_benign_entry": 819650,
+              "benign_hits_fn_entry": 0,
+              "victim_loss_by_origin_family": {
+                "Benign": 9,
+                "DoS attacks-Hulk": 237673
+              }
+            },
+            "per_family": {
+              "Benign": {
+                "n": 990972,
+                "hit_rate": 0.8271172142098868,
+                "skip_rate_expected": 0.8105748699256891
+              },
+              "DoS attacks-Hulk": {
+                "n": 461912,
+                "hit_rate": 0.6387125686277906,
+                "skip_rate_expected": 0.6259383172552347,
+                "baseline_recall": 0.8736231143594451,
+                "cache_recall_expected": 0.36937221808483,
+                "loss_pt_expected": 50.4250896274615,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 50.42508962746151,
+                "victim_hits": 237673
+              },
+              "DoS attacks-SlowHTTPTest": {
+                "n": 139890,
+                "hit_rate": 0.0,
+                "skip_rate_expected": 0.0,
+                "baseline_recall": 1.0,
+                "cache_recall_expected": 1.0,
+                "loss_pt_expected": 0.0,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 0
+              },
+              "Infilteration": {
+                "n": 68871,
+                "hit_rate": 0.7545846582741648,
+                "skip_rate_expected": 0.7394929651086815,
+                "baseline_recall": 0.00021779849283442957,
+                "cache_recall_expected": 8.973297904778498e-05,
+                "loss_pt_expected": 0.012806551378664459,
+                "loss_pt_benign_entry": 0.01280655137866446,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 9
+              }
+            },
+            "insertions": {
+              "insertions_scheduled_benign_origin": 104161,
+              "insertions_scheduled_fn_origin": 16,
+              "insertions_scheduled_total": 104177,
+              "insertions_applied_before_stream_end": 104171,
+              "insertions_dropped_expired_at_visibility": 0,
+              "insertions_pending_at_stream_end": 6,
+              "insertions_suppressed_coalesce_pending": 84735
+            },
+            "delay_s_after_flow_end": 0.0
+          },
+          "delay_1s": {
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall_expected": 0.464233091238204,
+            "loss_pt_expected": 34.60604497273634,
+            "skip_rate_expected": 0.6779185806835997,
+            "benign_skip_rate_expected": 0.7979591148892199,
+            "attack_skip_rate_expected": 0.5005492691669412,
+            "hit_rate": 0.6917536537587752,
+            "origin_attribution": {
+              "victim_hits_total": 236830,
+              "victim_hits_benign_entry": 6,
+              "victim_hits_fn_entry": 236824,
+              "expected_missed_detections_total": 232093.4,
+              "expected_missed_benign_entry": 5.88,
+              "expected_missed_fn_entry": 232087.52,
+              "loss_pt_benign_entry": 0.000876731283352692,
+              "loss_pt_fn_entry": 34.605168241452986,
+              "share_benign_entry": 2.5334628214330953e-05,
+              "share_fn_entry": 0.9999746653717857,
+              "attack_hits_benign_entry": 49408,
+              "attack_hits_fn_entry": 293148,
+              "benign_hits_benign_entry": 806893,
+              "benign_hits_fn_entry": 0,
+              "victim_loss_by_origin_family": {
+                "Benign": 6,
+                "DoS attacks-Hulk": 236824
+              }
+            },
+            "per_family": {
+              "Benign": {
+                "n": 990972,
+                "hit_rate": 0.8142439947849183,
+                "skip_rate_expected": 0.7979591148892199
+              },
+              "DoS attacks-Hulk": {
+                "n": 461912,
+                "hit_rate": 0.6346403643984135,
+                "skip_rate_expected": 0.6219475571104452,
+                "baseline_recall": 0.8736231143594451,
+                "cache_recall_expected": 0.3711734702713937,
+                "loss_pt_expected": 50.24496440880514,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 50.24496440880514,
+                "victim_hits": 236824
+              },
+              "DoS attacks-SlowHTTPTest": {
+                "n": 139890,
+                "hit_rate": 0.0,
+                "skip_rate_expected": 0.0,
+                "baseline_recall": 1.0,
+                "cache_recall_expected": 1.0,
+                "loss_pt_expected": 0.0,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 0
+              },
+              "Infilteration": {
+                "n": 68871,
+                "hit_rate": 0.7173991955975665,
+                "skip_rate_expected": 0.7030512116856151,
+                "baseline_recall": 0.00021779849283442957,
+                "cache_recall_expected": 0.00013242148364333317,
+                "loss_pt_expected": 0.00853770091910964,
+                "loss_pt_benign_entry": 0.00853770091910964,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 6
+              }
+            },
+            "insertions": {
+              "insertions_scheduled_benign_origin": 104144,
+              "insertions_scheduled_fn_origin": 16,
+              "insertions_scheduled_total": 104160,
+              "insertions_applied_before_stream_end": 104153,
+              "insertions_dropped_expired_at_visibility": 0,
+              "insertions_pending_at_stream_end": 7,
+              "insertions_suppressed_coalesce_pending": 101082
+            },
+            "delay_s_after_flow_end": 1.0
+          },
+          "delay_10s": {
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall_expected": 0.47815120036142794,
+            "loss_pt_expected": 33.21423406041394,
+            "skip_rate_expected": 0.652988706974113,
+            "benign_skip_rate_expected": 0.7720056873453538,
+            "attack_skip_rate_expected": 0.4771317765885909,
+            "hit_rate": 0.6663150071164419,
+            "origin_attribution": {
+              "victim_hits_total": 227305,
+              "victim_hits_benign_entry": 1,
+              "victim_hits_fn_entry": 227304,
+              "expected_missed_detections_total": 222758.9,
+              "expected_missed_benign_entry": 0.98,
+              "expected_missed_fn_entry": 222757.91999999998,
+              "loss_pt_benign_entry": 0.000146121880558782,
+              "loss_pt_fn_entry": 33.21408793853338,
+              "share_benign_entry": 4.399375288709004e-06,
+              "share_fn_entry": 0.9999956006247113,
+              "attack_hits_benign_entry": 47598,
+              "attack_hits_fn_entry": 278932,
+              "benign_hits_benign_entry": 780649,
+              "benign_hits_fn_entry": 0,
+              "victim_loss_by_origin_family": {
+                "Benign": 1,
+                "DoS attacks-Hulk": 227304
+              }
+            },
+            "per_family": {
+              "Benign": {
+                "n": 990972,
+                "hit_rate": 0.7877609054544427,
+                "skip_rate_expected": 0.7720056873453538
+              },
+              "DoS attacks-Hulk": {
+                "n": 461912,
+                "hit_rate": 0.6038639394516705,
+                "skip_rate_expected": 0.5917866606626371,
+                "baseline_recall": 0.8736231143594451,
+                "cache_recall_expected": 0.391371256862779,
+                "loss_pt_expected": 48.22518574966661,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 48.2251857496666,
+                "victim_hits": 227304
+              },
+              "DoS attacks-SlowHTTPTest": {
+                "n": 139890,
+                "hit_rate": 0.0,
+                "skip_rate_expected": 0.0,
+                "baseline_recall": 1.0,
+                "cache_recall_expected": 1.0,
+                "loss_pt_expected": 0.0,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 0
+              },
+              "Infilteration": {
+                "n": 68871,
+                "hit_rate": 0.6911181774622119,
+                "skip_rate_expected": 0.6772958139129677,
+                "baseline_recall": 0.00021779849283442957,
+                "cache_recall_expected": 0.00020356899130258017,
+                "loss_pt_expected": 0.0014229501531849405,
+                "loss_pt_benign_entry": 0.0014229501531849399,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 1
+              }
+            },
+            "insertions": {
+              "insertions_scheduled_benign_origin": 102886,
+              "insertions_scheduled_fn_origin": 16,
+              "insertions_scheduled_total": 102902,
+              "insertions_applied_before_stream_end": 102889,
+              "insertions_dropped_expired_at_visibility": 0,
+              "insertions_pending_at_stream_end": 13,
+              "insertions_suppressed_coalesce_pending": 135068
+            },
+            "delay_s_after_flow_end": 10.0
+          },
+          "delay_60s": {
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall_expected": 0.5701159283287086,
+            "loss_pt_expected": 24.017761263685877,
+            "skip_rate_expected": 0.5039255195905262,
+            "benign_skip_rate_expected": 0.6055473413981424,
+            "attack_skip_rate_expected": 0.35377130136445034,
+            "hit_rate": 0.5142097138678839,
+            "origin_attribution": {
+              "victim_hits_total": 164368,
+              "victim_hits_benign_entry": 1,
+              "victim_hits_fn_entry": 164367,
+              "expected_missed_detections_total": 161080.63999999998,
+              "expected_missed_benign_entry": 0.98,
+              "expected_missed_fn_entry": 161079.66,
+              "loss_pt_benign_entry": 0.000146121880558782,
+              "loss_pt_fn_entry": 24.017615141805322,
+              "share_benign_entry": 6.083909276744865e-06,
+              "share_fn_entry": 0.9999939160907233,
+              "attack_hits_benign_entry": 41458,
+              "attack_hits_fn_entry": 200649,
+              "benign_hits_benign_entry": 612327,
+              "benign_hits_fn_entry": 0,
+              "victim_loss_by_origin_family": {
+                "Benign": 1,
+                "DoS attacks-Hulk": 164367
+              }
+            },
+            "per_family": {
+              "Benign": {
+                "n": 990972,
+                "hit_rate": 0.6179054504062678,
+                "skip_rate_expected": 0.6055473413981424
+              },
+              "DoS attacks-Hulk": {
+                "n": 461912,
+                "hit_rate": 0.4343879353643118,
+                "skip_rate_expected": 0.4257001766570256,
+                "baseline_recall": 0.8736231143594451,
+                "cache_recall_expected": 0.5248994180709745,
+                "loss_pt_expected": 34.87236962884705,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 34.87236962884705,
+                "victim_hits": 164367
+              },
+              "DoS attacks-SlowHTTPTest": {
+                "n": 139890,
+                "hit_rate": 0.0,
+                "skip_rate_expected": 0.0,
+                "baseline_recall": 1.0,
+                "cache_recall_expected": 1.0,
+                "loss_pt_expected": 0.0,
+                "loss_pt_benign_entry": 0.0,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 0
+              },
+              "Infilteration": {
+                "n": 68871,
+                "hit_rate": 0.6019659943953188,
+                "skip_rate_expected": 0.5899266745074124,
+                "baseline_recall": 0.00021779849283442957,
+                "cache_recall_expected": 0.00020356899130258017,
+                "loss_pt_expected": 0.0014229501531849405,
+                "loss_pt_benign_entry": 0.0014229501531849399,
+                "loss_pt_fn_entry": 0.0,
+                "victim_hits": 1
+              }
+            },
+            "insertions": {
+              "insertions_scheduled_benign_origin": 100611,
+              "insertions_scheduled_fn_origin": 16,
+              "insertions_scheduled_total": 100627,
+              "insertions_applied_before_stream_end": 100593,
+              "insertions_dropped_expired_at_visibility": 0,
+              "insertions_pending_at_stream_end": 34,
+              "insertions_suppressed_coalesce_pending": 327152
+            },
+            "delay_s_after_flow_end": 60.0
+          }
+        }
+      }
+    }
+  }
+}

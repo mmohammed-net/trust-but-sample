@@ -1,0 +1,597 @@
+{
+  "note": "Original stratified split seed42; RF seed varied; median all rows",
+  "sklearn_version": "1.10.0",
+  "by_rf_seed": {
+    "42": {
+      "rf_seconds": 93.3268461227417,
+      "cells": {
+        "ttl3600_p0.02": {
+          "baseline_attack_recall": 0.9999909125738717,
+          "baseline_fn_attacks": 25,
+          "skip_rate": 0.011955806487496591,
+          "benign_skip_rate": 0.11036599124509228,
+          "attack_recall": 0.9999262100998381,
+          "recall_loss": 6.470247403367324e-05,
+          "attack_hit_rate": 6.615646221411866e-05,
+          "attack_hits": 182,
+          "per_family": {
+            "Attack": {
+              "n": 1882,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "Benign": {
+              "n": 332385,
+              "kind": "benign",
+              "baseline_recall": null,
+              "baseline_pred_attack_rate": 0.0012274922153526783,
+              "cache_recall_mean": null,
+              "cache_recall_std": null,
+              "recall_loss_points_mean": null,
+              "hit_rate": 0.11264948779277043,
+              "skip_rate_mean": 0.11036599124509228,
+              "attacks_missed_by_cache_mean": null
+            },
+            "C&C": {
+              "n": 4,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "C&C-HeartBeat-Attack": {
+              "n": 598,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "C&C-HeartBeat-FileDownload": {
+              "n": 4,
+              "kind": "attack",
+              "baseline_recall": 0.0,
+              "baseline_pred_attack_rate": 0.0,
+              "cache_recall_mean": 0.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.5,
+              "skip_rate_mean": 0.5,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "C&C-PartOfAHorizontalPortScan": {
+              "n": 617,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 2747949,
+              "kind": "attack",
+              "baseline_recall": 0.999992357936774,
+              "baseline_pred_attack_rate": 0.999992357936774,
+              "cache_recall_mean": 0.9999275823532388,
+              "cache_recall_std": 4.4569417822066434e-07,
+              "recall_loss_points_mean": 0.006477558353523705,
+              "hit_rate": 6.550339908055062e-05,
+              "skip_rate_mean": 6.513949130788088e-05,
+              "attacks_missed_by_cache_mean": 178.0
+            }
+          }
+        },
+        "ttl86400_p0.02": {
+          "baseline_attack_recall": 0.9999909125738717,
+          "baseline_fn_attacks": 25,
+          "skip_rate": 0.050899255668751676,
+          "benign_skip_rate": 0.45850068444725245,
+          "attack_recall": 0.9983424534741957,
+          "recall_loss": 0.0016484590996760362,
+          "attack_hit_rate": 0.0016895342657759535,
+          "attack_hits": 4648,
+          "per_family": {
+            "Attack": {
+              "n": 1882,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "Benign": {
+              "n": 332385,
+              "kind": "benign",
+              "baseline_recall": null,
+              "baseline_pred_attack_rate": 0.0012274922153526783,
+              "cache_recall_mean": null,
+              "cache_recall_std": null,
+              "recall_loss_points_mean": null,
+              "hit_rate": 0.4678309791356409,
+              "skip_rate_mean": 0.45850068444725245,
+              "attacks_missed_by_cache_mean": null
+            },
+            "C&C": {
+              "n": 4,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "C&C-HeartBeat-Attack": {
+              "n": 598,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "C&C-HeartBeat-FileDownload": {
+              "n": 4,
+              "kind": "attack",
+              "baseline_recall": 0.0,
+              "baseline_pred_attack_rate": 0.0,
+              "cache_recall_mean": 0.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.5,
+              "skip_rate_mean": 0.5,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "C&C-PartOfAHorizontalPortScan": {
+              "n": 617,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 2747949,
+              "kind": "attack",
+              "baseline_recall": 0.999992357936774,
+              "baseline_pred_attack_rate": 0.999992357936774,
+              "cache_recall_mean": 0.9983420361877167,
+              "cache_recall_std": 1.764108379523635e-06,
+              "recall_loss_points_mean": 0.16503217490573263,
+              "hit_rate": 0.0016907155118235455,
+              "skip_rate_mean": 0.0016535969190112334,
+              "attacks_missed_by_cache_mean": 4535.0
+            }
+          }
+        }
+      }
+    },
+    "43": {
+      "rf_seconds": 96.01946115493774,
+      "cells": {
+        "ttl3600_p0.02": {
+          "baseline_attack_recall": 0.9999909125738717,
+          "baseline_fn_attacks": 25,
+          "skip_rate": 0.011954509234656498,
+          "benign_skip_rate": 0.11035395700768687,
+          "attack_recall": 0.9999262100998381,
+          "recall_loss": 6.470247403367324e-05,
+          "attack_hit_rate": 6.615646221411866e-05,
+          "attack_hits": 182,
+          "per_family": {
+            "Attack": {
+              "n": 1882,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "Benign": {
+              "n": 332385,
+              "kind": "benign",
+              "baseline_recall": null,
+              "baseline_pred_attack_rate": 0.0012545692495148698,
+              "cache_recall_mean": null,
+              "cache_recall_std": null,
+              "recall_loss_points_mean": null,
+              "hit_rate": 0.11263745355536502,
+              "skip_rate_mean": 0.11035395700768687,
+              "attacks_missed_by_cache_mean": null
+            },
+            "C&C": {
+              "n": 4,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "C&C-HeartBeat-Attack": {
+              "n": 598,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "C&C-HeartBeat-FileDownload": {
+              "n": 4,
+              "kind": "attack",
+              "baseline_recall": 0.0,
+              "baseline_pred_attack_rate": 0.0,
+              "cache_recall_mean": 0.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.5,
+              "skip_rate_mean": 0.5,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "C&C-PartOfAHorizontalPortScan": {
+              "n": 617,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 2747949,
+              "kind": "attack",
+              "baseline_recall": 0.999992357936774,
+              "baseline_pred_attack_rate": 0.999992357936774,
+              "cache_recall_mean": 0.9999275823532388,
+              "cache_recall_std": 4.4569417822066434e-07,
+              "recall_loss_points_mean": 0.006477558353523705,
+              "hit_rate": 6.550339908055062e-05,
+              "skip_rate_mean": 6.513949130788088e-05,
+              "attacks_missed_by_cache_mean": 178.0
+            }
+          }
+        },
+        "ttl86400_p0.02": {
+          "baseline_attack_recall": 0.9999909125738717,
+          "baseline_fn_attacks": 25,
+          "skip_rate": 0.05089795841591158,
+          "benign_skip_rate": 0.45848865020984697,
+          "attack_recall": 0.9983424534741957,
+          "recall_loss": 0.0016484590996760362,
+          "attack_hit_rate": 0.0016895342657759535,
+          "attack_hits": 4648,
+          "per_family": {
+            "Attack": {
+              "n": 1882,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "Benign": {
+              "n": 332385,
+              "kind": "benign",
+              "baseline_recall": null,
+              "baseline_pred_attack_rate": 0.0012545692495148698,
+              "cache_recall_mean": null,
+              "cache_recall_std": null,
+              "recall_loss_points_mean": null,
+              "hit_rate": 0.4678189448982355,
+              "skip_rate_mean": 0.45848865020984697,
+              "attacks_missed_by_cache_mean": null
+            },
+            "C&C": {
+              "n": 4,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "C&C-HeartBeat-Attack": {
+              "n": 598,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "C&C-HeartBeat-FileDownload": {
+              "n": 4,
+              "kind": "attack",
+              "baseline_recall": 0.0,
+              "baseline_pred_attack_rate": 0.0,
+              "cache_recall_mean": 0.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.5,
+              "skip_rate_mean": 0.5,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "C&C-PartOfAHorizontalPortScan": {
+              "n": 617,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 2747949,
+              "kind": "attack",
+              "baseline_recall": 0.999992357936774,
+              "baseline_pred_attack_rate": 0.999992357936774,
+              "cache_recall_mean": 0.9983420361877167,
+              "cache_recall_std": 1.764108379523635e-06,
+              "recall_loss_points_mean": 0.16503217490573263,
+              "hit_rate": 0.0016907155118235455,
+              "skip_rate_mean": 0.0016535969190112334,
+              "attacks_missed_by_cache_mean": 4535.0
+            }
+          }
+        }
+      }
+    },
+    "7": {
+      "rf_seconds": 87.05359506607056,
+      "cells": {
+        "ttl3600_p0.02": {
+          "baseline_attack_recall": 0.9999909125738717,
+          "baseline_fn_attacks": 25,
+          "skip_rate": 0.01195637403561413,
+          "benign_skip_rate": 0.11037125622395716,
+          "attack_recall": 0.9999262100998381,
+          "recall_loss": 6.470247403367324e-05,
+          "attack_hit_rate": 6.615646221411866e-05,
+          "attack_hits": 182,
+          "per_family": {
+            "Attack": {
+              "n": 1882,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "Benign": {
+              "n": 332385,
+              "kind": "benign",
+              "baseline_recall": null,
+              "baseline_pred_attack_rate": 0.0010800728071363027,
+              "cache_recall_mean": null,
+              "cache_recall_std": null,
+              "recall_loss_points_mean": null,
+              "hit_rate": 0.11265550491147314,
+              "skip_rate_mean": 0.11037125622395716,
+              "attacks_missed_by_cache_mean": null
+            },
+            "C&C": {
+              "n": 4,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "C&C-HeartBeat-Attack": {
+              "n": 598,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "C&C-HeartBeat-FileDownload": {
+              "n": 4,
+              "kind": "attack",
+              "baseline_recall": 0.0,
+              "baseline_pred_attack_rate": 0.0,
+              "cache_recall_mean": 0.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.5,
+              "skip_rate_mean": 0.5,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "C&C-PartOfAHorizontalPortScan": {
+              "n": 617,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 2747949,
+              "kind": "attack",
+              "baseline_recall": 0.999992357936774,
+              "baseline_pred_attack_rate": 0.999992357936774,
+              "cache_recall_mean": 0.9999275823532388,
+              "cache_recall_std": 4.4569417822066434e-07,
+              "recall_loss_points_mean": 0.006477558353523705,
+              "hit_rate": 6.550339908055062e-05,
+              "skip_rate_mean": 6.513949130788088e-05,
+              "attacks_missed_by_cache_mean": 178.0
+            }
+          }
+        },
+        "ttl86400_p0.02": {
+          "baseline_attack_recall": 0.9999909125738717,
+          "baseline_fn_attacks": 25,
+          "skip_rate": 0.05090014753007924,
+          "benign_skip_rate": 0.45850895798546865,
+          "attack_recall": 0.9983424534741957,
+          "recall_loss": 0.0016484590996760362,
+          "attack_hit_rate": 0.0016895342657759535,
+          "attack_hits": 4648,
+          "per_family": {
+            "Attack": {
+              "n": 1882,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "Benign": {
+              "n": 332385,
+              "kind": "benign",
+              "baseline_recall": null,
+              "baseline_pred_attack_rate": 0.0010800728071363027,
+              "cache_recall_mean": null,
+              "cache_recall_std": null,
+              "recall_loss_points_mean": null,
+              "hit_rate": 0.467840004813695,
+              "skip_rate_mean": 0.45850895798546865,
+              "attacks_missed_by_cache_mean": null
+            },
+            "C&C": {
+              "n": 4,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "C&C-HeartBeat-Attack": {
+              "n": 598,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "C&C-HeartBeat-FileDownload": {
+              "n": 4,
+              "kind": "attack",
+              "baseline_recall": 0.0,
+              "baseline_pred_attack_rate": 0.0,
+              "cache_recall_mean": 0.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.5,
+              "skip_rate_mean": 0.5,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "C&C-PartOfAHorizontalPortScan": {
+              "n": 617,
+              "kind": "attack",
+              "baseline_recall": 1.0,
+              "baseline_pred_attack_rate": 1.0,
+              "cache_recall_mean": 1.0,
+              "cache_recall_std": 0.0,
+              "recall_loss_points_mean": 0.0,
+              "hit_rate": 0.0,
+              "skip_rate_mean": 0.0,
+              "attacks_missed_by_cache_mean": 0.0
+            },
+            "PartOfAHorizontalPortScan": {
+              "n": 2747949,
+              "kind": "attack",
+              "baseline_recall": 0.999992357936774,
+              "baseline_pred_attack_rate": 0.999992357936774,
+              "cache_recall_mean": 0.9983420361877167,
+              "cache_recall_std": 1.764108379523635e-06,
+              "recall_loss_points_mean": 0.16503217490573263,
+              "hit_rate": 0.0016907155118235455,
+              "skip_rate_mean": 0.0016535969190112334,
+              "attacks_missed_by_cache_mean": 4535.0
+            }
+          }
+        }
+      }
+    }
+  }
+}

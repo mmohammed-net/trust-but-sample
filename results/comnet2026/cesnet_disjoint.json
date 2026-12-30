@@ -1,0 +1,1446 @@
+{
+  "dataset": "CESNET-TLS-Year22 sample shards0-3, benign-only",
+  "n": 3608908,
+  "distinct_ts_buckets": 97,
+  "ts_min_utc": "2021-12-31 22:00:00+00:00",
+  "ts_max_utc": "2022-01-04 22:00:00+00:00",
+  "unique_fp_ja3_sni_port": 63266,
+  "unique_fp_ja3_only": 2586,
+  "validation_full_period_cold": {
+    "ja3_sni_port_ttl3600": {
+      "skip_rate": 0.8511871180977736,
+      "n_skip": 3071856
+    },
+    "ja3_sni_port_ttl86400": {
+      "skip_rate": 0.9686982876814815,
+      "n_skip": 3495943
+    },
+    "ja3_only_ttl3600": {
+      "skip_rate": 0.9820776811157281,
+      "n_skip": 3544228
+    },
+    "ja3_only_ttl86400": {
+      "skip_rate": 0.998123809196577,
+      "n_skip": 3602137
+    }
+  },
+  "disjoint": {
+    "warmup48h_eval_rest": {
+      "split_ts_utc": "2022-01-02 22:00:00+00:00",
+      "n_warmup": 1047052,
+      "n_eval": 2561856,
+      "eval_buckets": 49,
+      "warmup_buckets": 48,
+      "cells": {
+        "ja3_sni_port_ttl3600_p0": {
+          "skip_rate_warmed": 0.864757816208249,
+          "skip_rate_cold_same_eval_window": 0.864757816208249,
+          "n_skip_warmed": 2215385,
+          "cache_entries_after_warmup": 28953,
+          "cache_entries_unexpired_at_eval_start": 0
+        },
+        "ja3_sni_port_ttl86400_p0": {
+          "skip_rate_warmed": 0.9715323577906018,
+          "skip_rate_cold_same_eval_window": 0.969361275575208,
+          "n_skip_warmed": 2488926,
+          "cache_entries_after_warmup": 28953,
+          "cache_entries_unexpired_at_eval_start": 19782
+        },
+        "ja3_only_ttl3600_p0": {
+          "skip_rate_warmed": 0.985783353943391,
+          "skip_rate_cold_same_eval_window": 0.985783353943391,
+          "n_skip_warmed": 2525435,
+          "cache_entries_after_warmup": 1830,
+          "cache_entries_unexpired_at_eval_start": 0
+        },
+        "ja3_only_ttl86400_p0": {
+          "skip_rate_warmed": 0.998511235604187,
+          "skip_rate_cold_same_eval_window": 0.9983301169152364,
+          "n_skip_warmed": 2558042,
+          "cache_entries_after_warmup": 1830,
+          "cache_entries_unexpired_at_eval_start": 1309
+        }
+      }
+    },
+    "warmup_until_last24h_eval_last24h": {
+      "split_ts_utc": "2022-01-03 23:00:00+00:00",
+      "n_warmup": 2297235,
+      "n_eval": 1311673,
+      "eval_buckets": 24,
+      "warmup_buckets": 73,
+      "cells": {
+        "ja3_sni_port_ttl3600_p0": {
+          "skip_rate_warmed": 0.8666634138234148,
+          "skip_rate_cold_same_eval_window": 0.8666634138234148,
+          "n_skip_warmed": 1136779,
+          "cache_entries_after_warmup": 48530,
+          "cache_entries_unexpired_at_eval_start": 0
+        },
+        "ja3_sni_port_ttl86400_p0": {
+          "skip_rate_warmed": 0.9719244049393408,
+          "skip_rate_cold_same_eval_window": 0.9689007854854068,
+          "n_skip_warmed": 1274847,
+          "cache_entries_after_warmup": 48530,
+          "cache_entries_unexpired_at_eval_start": 33374
+        },
+        "ja3_only_ttl3600_p0": {
+          "skip_rate_warmed": 0.9861230657336089,
+          "skip_rate_cold_same_eval_window": 0.9861230657336089,
+          "n_skip_warmed": 1293471,
+          "cache_entries_after_warmup": 2309,
+          "cache_entries_unexpired_at_eval_start": 0
+        },
+        "ja3_only_ttl86400_p0": {
+          "skip_rate_warmed": 0.998605597584154,
+          "skip_rate_cold_same_eval_window": 0.9984645563337814,
+          "n_skip_warmed": 1309844,
+          "cache_entries_after_warmup": 2309,
+          "cache_entries_unexpired_at_eval_start": 1550
+        }
+      }
+    }
+  },
+  "per_service_eval_warmup48h_ja3_sni_port_n>=1000": {
+    "ttl3600": {
+      "appnexus": {
+        "n_eval": 93295,
+        "skip_rate_warmed": 0.8907015381317327
+      },
+      "facebook-graph": {
+        "n_eval": 93075,
+        "skip_rate_warmed": 0.9701423583131883
+      },
+      "office365": {
+        "n_eval": 81929,
+        "skip_rate_warmed": 0.7482942547815792
+      },
+      "rubiconproject": {
+        "n_eval": 80113,
+        "skip_rate_warmed": 0.8994670028584624
+      },
+      "teams": {
+        "n_eval": 70900,
+        "skip_rate_warmed": 0.8921579689703808
+      },
+      "microsoft-update": {
+        "n_eval": 67426,
+        "skip_rate_warmed": 0.9305609112211907
+      },
+      "outlook": {
+        "n_eval": 64996,
+        "skip_rate_warmed": 0.9023478367899563
+      },
+      "seznam-media": {
+        "n_eval": 63892,
+        "skip_rate_warmed": 0.8076441495022851
+      },
+      "skype": {
+        "n_eval": 61627,
+        "skip_rate_warmed": 0.9123436156230224
+      },
+      "tiktok": {
+        "n_eval": 61224,
+        "skip_rate_warmed": 0.8825133934404809
+      },
+      "microsoft-diagnostic": {
+        "n_eval": 58973,
+        "skip_rate_warmed": 0.9862140301493904
+      },
+      "pubmatic": {
+        "n_eval": 58859,
+        "skip_rate_warmed": 0.8628756859613653
+      },
+      "google-ads": {
+        "n_eval": 56816,
+        "skip_rate_warmed": 0.6467720360461842
+      },
+      "instagram": {
+        "n_eval": 56671,
+        "skip_rate_warmed": 0.9257115632333998
+      },
+      "apple-itunes": {
+        "n_eval": 48780,
+        "skip_rate_warmed": 0.9190651906519065
+      },
+      "microsoft-authentication": {
+        "n_eval": 48583,
+        "skip_rate_warmed": 0.8797315933557005
+      },
+      "twitter": {
+        "n_eval": 47873,
+        "skip_rate_warmed": 0.7863304994464521
+      },
+      "facebook-media": {
+        "n_eval": 45138,
+        "skip_rate_warmed": 0.8182241127209889
+      },
+      "seznam-authentication": {
+        "n_eval": 42606,
+        "skip_rate_warmed": 0.9052011453785852
+      },
+      "spotify": {
+        "n_eval": 41576,
+        "skip_rate_warmed": 0.8333172984414084
+      },
+      "microsoft-settings": {
+        "n_eval": 39495,
+        "skip_rate_warmed": 0.9738447904798075
+      },
+      "microsoft-onedrive": {
+        "n_eval": 38876,
+        "skip_rate_warmed": 0.9106132318139726
+      },
+      "dropbox": {
+        "n_eval": 35019,
+        "skip_rate_warmed": 0.8597618435706331
+      },
+      "microsoft-defender": {
+        "n_eval": 31634,
+        "skip_rate_warmed": 0.9318138711512929
+      },
+      "google-www": {
+        "n_eval": 31549,
+        "skip_rate_warmed": 0.8390440267520365
+      },
+      "facebook-messenger": {
+        "n_eval": 30181,
+        "skip_rate_warmed": 0.9630562274278519
+      },
+      "maps-cz": {
+        "n_eval": 29742,
+        "skip_rate_warmed": 0.8139667809831215
+      },
+      "bing": {
+        "n_eval": 29211,
+        "skip_rate_warmed": 0.8743623977268837
+      },
+      "microsoft-push": {
+        "n_eval": 28901,
+        "skip_rate_warmed": 0.981903740355005
+      },
+      "seznam-email": {
+        "n_eval": 27557,
+        "skip_rate_warmed": 0.8949087346227819
+      },
+      "seznam-ssp": {
+        "n_eval": 26551,
+        "skip_rate_warmed": 0.9146171518963504
+      },
+      "facebook-web": {
+        "n_eval": 26141,
+        "skip_rate_warmed": 0.8734937454573276
+      },
+      "o2tv": {
+        "n_eval": 24767,
+        "skip_rate_warmed": 0.6996002745588888
+      },
+      "youtube": {
+        "n_eval": 24416,
+        "skip_rate_warmed": 0.6223787680209698
+      },
+      "avast": {
+        "n_eval": 24042,
+        "skip_rate_warmed": 0.7633724315780717
+      },
+      "google-play": {
+        "n_eval": 22881,
+        "skip_rate_warmed": 0.6819632009090512
+      },
+      "mcafee-gti": {
+        "n_eval": 22782,
+        "skip_rate_warmed": 0.9755069791941006
+      },
+      "github": {
+        "n_eval": 21018,
+        "skip_rate_warmed": 0.88352840422495
+      },
+      "kaspersky": {
+        "n_eval": 20816,
+        "skip_rate_warmed": 0.9314950038431975
+      },
+      "snapchat": {
+        "n_eval": 20233,
+        "skip_rate_warmed": 0.8986309494390352
+      },
+      "grammarly": {
+        "n_eval": 19786,
+        "skip_rate_warmed": 0.7686242797937936
+      },
+      "apple-location": {
+        "n_eval": 18505,
+        "skip_rate_warmed": 0.8873817887057552
+      },
+      "bitdefender-gravityzone": {
+        "n_eval": 18303,
+        "skip_rate_warmed": 0.9886903786264547
+      },
+      "twitch": {
+        "n_eval": 18055,
+        "skip_rate_warmed": 0.6971476045416782
+      },
+      "apple-updates": {
+        "n_eval": 16931,
+        "skip_rate_warmed": 0.9450121079676334
+      },
+      "accuweather": {
+        "n_eval": 15762,
+        "skip_rate_warmed": 0.9675168125872351
+      },
+      "king-games": {
+        "n_eval": 15718,
+        "skip_rate_warmed": 0.8948339483394834
+      },
+      "autodesk": {
+        "n_eval": 15451,
+        "skip_rate_warmed": 0.9883502685910297
+      },
+      "seznam-notifications": {
+        "n_eval": 13416,
+        "skip_rate_warmed": 0.83840190816935
+      },
+      "adobe-ads": {
+        "n_eval": 13108,
+        "skip_rate_warmed": 0.7773115654562099
+      },
+      "amazon-advertising": {
+        "n_eval": 13008,
+        "skip_rate_warmed": 0.7355473554735548
+      },
+      "doh": {
+        "n_eval": 12633,
+        "skip_rate_warmed": 0.8831631441462835
+      },
+      "google-safebrowsing": {
+        "n_eval": 12445,
+        "skip_rate_warmed": 0.8766572920851747
+      },
+      "whatsapp": {
+        "n_eval": 12438,
+        "skip_rate_warmed": 0.8230422897571957
+      },
+      "salesforce": {
+        "n_eval": 12136,
+        "skip_rate_warmed": 0.6675181278839816
+      },
+      "vse-insis": {
+        "n_eval": 12107,
+        "skip_rate_warmed": 0.9207896258362931
+      },
+      "ea-games": {
+        "n_eval": 11948,
+        "skip_rate_warmed": 0.8485102109139605
+      },
+      "sumava-camdata": {
+        "n_eval": 11751,
+        "skip_rate_warmed": 0.9961705386775593
+      },
+      "apple-weather": {
+        "n_eval": 10651,
+        "skip_rate_warmed": 0.9662003567740118
+      },
+      "eset-ts": {
+        "n_eval": 10402,
+        "skip_rate_warmed": 0.9722168813689676
+      },
+      "google-fonts": {
+        "n_eval": 10261,
+        "skip_rate_warmed": 0.8583958678491375
+      },
+      "eset-edf": {
+        "n_eval": 10237,
+        "skip_rate_warmed": 0.9661033505909935
+      },
+      "discord": {
+        "n_eval": 10017,
+        "skip_rate_warmed": 0.6938205051412598
+      },
+      "chmi": {
+        "n_eval": 9305,
+        "skip_rate_warmed": 0.8975819451907576
+      },
+      "super-media": {
+        "n_eval": 9195,
+        "skip_rate_warmed": 0.8272974442631865
+      },
+      "ndk": {
+        "n_eval": 8878,
+        "skip_rate_warmed": 0.9381617481414734
+      },
+      "cesnet-login": {
+        "n_eval": 8605,
+        "skip_rate_warmed": 0.9640906449738524
+      },
+      "thunderbird-telemetry": {
+        "n_eval": 8199,
+        "skip_rate_warmed": 0.9635321380656178
+      },
+      "eset-edtd": {
+        "n_eval": 8003,
+        "skip_rate_warmed": 0.9805073097588405
+      },
+      "adobe-cloud": {
+        "n_eval": 7914,
+        "skip_rate_warmed": 0.86947182208744
+      },
+      "google-services": {
+        "n_eval": 7779,
+        "skip_rate_warmed": 0.760894716544543
+      },
+      "loggly": {
+        "n_eval": 7327,
+        "skip_rate_warmed": 0.8717073836495155
+      },
+      "xiaomi-tracking": {
+        "n_eval": 7021,
+        "skip_rate_warmed": 0.9491525423728814
+      },
+      "mcafee-ccs": {
+        "n_eval": 6982,
+        "skip_rate_warmed": 0.8725293612145517
+      },
+      "vmware-vcsa": {
+        "n_eval": 6885,
+        "skip_rate_warmed": 0.9215686274509803
+      },
+      "firefox-settings": {
+        "n_eval": 6858,
+        "skip_rate_warmed": 0.8829104695246428
+      },
+      "malwarebytes-telemetry": {
+        "n_eval": 6611,
+        "skip_rate_warmed": 0.9818484344274694
+      },
+      "moodle": {
+        "n_eval": 6539,
+        "skip_rate_warmed": 0.8100627007187643
+      },
+      "docker-registry": {
+        "n_eval": 6106,
+        "skip_rate_warmed": 0.9485751719620046
+      },
+      "google-conncheck": {
+        "n_eval": 6052,
+        "skip_rate_warmed": 0.8929279576999339
+      },
+      "sukl-erecept": {
+        "n_eval": 5974,
+        "skip_rate_warmed": 0.8640776699029126
+      },
+      "booking-com": {
+        "n_eval": 5953,
+        "skip_rate_warmed": 0.7728876196875525
+      },
+      "edge-ntp": {
+        "n_eval": 5941,
+        "skip_rate_warmed": 0.9336811984514392
+      },
+      "apple-icloud": {
+        "n_eval": 5823,
+        "skip_rate_warmed": 0.8304997424008244
+      },
+      "opera-sitecheck": {
+        "n_eval": 5728,
+        "skip_rate_warmed": 0.9455307262569832
+      },
+      "r2d2": {
+        "n_eval": 5718,
+        "skip_rate_warmed": 0.8499475341028332
+      },
+      "xbox-live": {
+        "n_eval": 5526,
+        "skip_rate_warmed": 0.6056822294607311
+      },
+      "google-authentication": {
+        "n_eval": 5524,
+        "skip_rate_warmed": 0.692070963070239
+      },
+      "opera-autoupdate": {
+        "n_eval": 5466,
+        "skip_rate_warmed": 0.9061470911086718
+      },
+      "nvidiagfe-events": {
+        "n_eval": 5458,
+        "skip_rate_warmed": 0.9327592524734335
+      },
+      "nvidiagfe-services": {
+        "n_eval": 5269,
+        "skip_rate_warmed": 0.9440121465173658
+      },
+      "steam": {
+        "n_eval": 5183,
+        "skip_rate_warmed": 0.6529037237121358
+      },
+      "mozilla-push": {
+        "n_eval": 5111,
+        "skip_rate_warmed": 0.8990412835061632
+      },
+      "mozilla-location": {
+        "n_eval": 5110,
+        "skip_rate_warmed": 0.9289628180039139
+      },
+      "firefox-accounts": {
+        "n_eval": 5095,
+        "skip_rate_warmed": 0.9099116781157998
+      },
+      "rozhlas-api": {
+        "n_eval": 4972,
+        "skip_rate_warmed": 0.8946098149637972
+      },
+      "opera-speeddial": {
+        "n_eval": 4962,
+        "skip_rate_warmed": 0.9383313180169287
+      },
+      "vsb-sso": {
+        "n_eval": 4899,
+        "skip_rate_warmed": 0.7187181057358645
+      },
+      "font-awesome": {
+        "n_eval": 4797,
+        "skip_rate_warmed": 0.8253074838440692
+      },
+      "mozilla-telemetry": {
+        "n_eval": 4755,
+        "skip_rate_warmed": 0.8630914826498423
+      },
+      "adobe-authentication": {
+        "n_eval": 4751,
+        "skip_rate_warmed": 0.9438013049884235
+      },
+      "zoom": {
+        "n_eval": 4691,
+        "skip_rate_warmed": 0.5715199317842677
+      },
+      "ulozto": {
+        "n_eval": 4617,
+        "skip_rate_warmed": 0.46805284816980725
+      },
+      "hicloud-logservice": {
+        "n_eval": 4615,
+        "skip_rate_warmed": 0.942795232936078
+      },
+      "opera-weather": {
+        "n_eval": 4524,
+        "skip_rate_warmed": 0.9436339522546419
+      },
+      "adobe-notifications": {
+        "n_eval": 4448,
+        "skip_rate_warmed": 0.8536420863309353
+      },
+      "xiaomi-accounts": {
+        "n_eval": 4394,
+        "skip_rate_warmed": 0.9670004551661356
+      },
+      "riot-games": {
+        "n_eval": 4296,
+        "skip_rate_warmed": 0.7865456238361266
+      },
+      "google-hangouts": {
+        "n_eval": 4196,
+        "skip_rate_warmed": 0.7621544327931363
+      },
+      "seznam-search": {
+        "n_eval": 4184,
+        "skip_rate_warmed": 0.7088910133843213
+      },
+      "microsoft-weather": {
+        "n_eval": 4169,
+        "skip_rate_warmed": 0.889901655073159
+      },
+      "unpkg": {
+        "n_eval": 4116,
+        "skip_rate_warmed": 0.7774538386783285
+      },
+      "apple-siri": {
+        "n_eval": 4030,
+        "skip_rate_warmed": 0.8972704714640198
+      },
+      "slack": {
+        "n_eval": 4024,
+        "skip_rate_warmed": 0.5959244532803181
+      },
+      "apple-ocsp": {
+        "n_eval": 3966,
+        "skip_rate_warmed": 0.9573877962682804
+      },
+      "sukl-api": {
+        "n_eval": 3945,
+        "skip_rate_warmed": 0.9363751584283904
+      },
+      "obalky-knih": {
+        "n_eval": 3903,
+        "skip_rate_warmed": 0.6948501152959262
+      },
+      "webex": {
+        "n_eval": 3889,
+        "skip_rate_warmed": 0.4088454615582412
+      },
+      "mozilla-token": {
+        "n_eval": 3885,
+        "skip_rate_warmed": 0.8895752895752895
+      },
+      "eset-epns": {
+        "n_eval": 3871,
+        "skip_rate_warmed": 0.9506587445104624
+      },
+      "ctu-idp2": {
+        "n_eval": 3808,
+        "skip_rate_warmed": 0.8130252100840336
+      },
+      "tinder": {
+        "n_eval": 3779,
+        "skip_rate_warmed": 0.7197671341624768
+      },
+      "alza-webapi": {
+        "n_eval": 3721,
+        "skip_rate_warmed": 0.8247782854071486
+      },
+      "ctu-felmail": {
+        "n_eval": 3692,
+        "skip_rate_warmed": 0.8182556879739978
+      },
+      "soundcloud": {
+        "n_eval": 3655,
+        "skip_rate_warmed": 0.719562243502052
+      },
+      "google-drive": {
+        "n_eval": 3617,
+        "skip_rate_warmed": 0.6245507326513685
+      },
+      "the-weather-channel": {
+        "n_eval": 3563,
+        "skip_rate_warmed": 0.7429132753297782
+      },
+      "uzis-api": {
+        "n_eval": 3500,
+        "skip_rate_warmed": 0.9197142857142857
+      },
+      "eset-esa": {
+        "n_eval": 3447,
+        "skip_rate_warmed": 0.9431389614157238
+      },
+      "uzis-ocko": {
+        "n_eval": 3348,
+        "skip_rate_warmed": 0.7789725209080047
+      },
+      "vimeo": {
+        "n_eval": 3329,
+        "skip_rate_warmed": 0.7173325322919796
+      },
+      "docker-authentication": {
+        "n_eval": 3328,
+        "skip_rate_warmed": 0.9020432692307693
+      },
+      "signageos": {
+        "n_eval": 3217,
+        "skip_rate_warmed": 0.8448865402548958
+      },
+      "adobe-updater": {
+        "n_eval": 3165,
+        "skip_rate_warmed": 0.8391785150078989
+      },
+      "bitdefender-nimbus": {
+        "n_eval": 3147,
+        "skip_rate_warmed": 0.7959961868446139
+      },
+      "datova-schranka": {
+        "n_eval": 3139,
+        "skip_rate_warmed": 0.859827970691303
+      },
+      "dopravni-info": {
+        "n_eval": 3068,
+        "skip_rate_warmed": 0.6779661016949152
+      },
+      "ctu-kos": {
+        "n_eval": 3008,
+        "skip_rate_warmed": 0.7406914893617021
+      },
+      "visualstudio-insights": {
+        "n_eval": 2704,
+        "skip_rate_warmed": 0.6823224852071006
+      },
+      "duckduckgo": {
+        "n_eval": 2660,
+        "skip_rate_warmed": 0.4075187969924812
+      },
+      "hicloud-conncheck": {
+        "n_eval": 2642,
+        "skip_rate_warmed": 0.9227857683573051
+      },
+      "vzp-api": {
+        "n_eval": 2564,
+        "skip_rate_warmed": 0.891185647425897
+      },
+      "fio-ib": {
+        "n_eval": 2553,
+        "skip_rate_warmed": 0.8488053270661966
+      },
+      "adobe-analytics": {
+        "n_eval": 2535,
+        "skip_rate_warmed": 0.8958579881656805
+      },
+      "apple-pancake": {
+        "n_eval": 2482,
+        "skip_rate_warmed": 0.9319097502014504
+      },
+      "aukro-backend": {
+        "n_eval": 2452,
+        "skip_rate_warmed": 0.7687601957585645
+      },
+      "unity-games": {
+        "n_eval": 2451,
+        "skip_rate_warmed": 0.41003671970624234
+      },
+      "alza-logapi": {
+        "n_eval": 2343,
+        "skip_rate_warmed": 0.8015364916773368
+      },
+      "google-translate": {
+        "n_eval": 2333,
+        "skip_rate_warmed": 0.6510930132876125
+      },
+      "zotero": {
+        "n_eval": 2237,
+        "skip_rate_warmed": 0.9266875279392043
+      },
+      "ctu-matrix": {
+        "n_eval": 2130,
+        "skip_rate_warmed": 0.9671361502347418
+      },
+      "alza-cdn": {
+        "n_eval": 2129,
+        "skip_rate_warmed": 0.6937529356505402
+      },
+      "rb-ib": {
+        "n_eval": 2024,
+        "skip_rate_warmed": 0.7658102766798419
+      },
+      "netflix": {
+        "n_eval": 2002,
+        "skip_rate_warmed": 0.34415584415584416
+      },
+      "npm-registry": {
+        "n_eval": 1935,
+        "skip_rate_warmed": 0.8930232558139535
+      },
+      "google-userlocation": {
+        "n_eval": 1924,
+        "skip_rate_warmed": 0.9235966735966736
+      },
+      "cesnet-nerd": {
+        "n_eval": 1849,
+        "skip_rate_warmed": 0.9540292049756626
+      },
+      "owncloud": {
+        "n_eval": 1836,
+        "skip_rate_warmed": 0.7494553376906318
+      },
+      "chrome-remotedesktop": {
+        "n_eval": 1753,
+        "skip_rate_warmed": 0.8847689674843126
+      },
+      "sukl-authentication": {
+        "n_eval": 1695,
+        "skip_rate_warmed": 0.9699115044247788
+      },
+      "uschovna": {
+        "n_eval": 1584,
+        "skip_rate_warmed": 0.6805555555555556
+      },
+      "mlp-search": {
+        "n_eval": 1512,
+        "skip_rate_warmed": 0.7103174603174603
+      },
+      "airbank-ib": {
+        "n_eval": 1434,
+        "skip_rate_warmed": 0.7343096234309623
+      },
+      "gitlab": {
+        "n_eval": 1390,
+        "skip_rate_warmed": 0.6949640287769784
+      },
+      "teamviewer-client": {
+        "n_eval": 1378,
+        "skip_rate_warmed": 0.7677793904208998
+      },
+      "alza-bnr": {
+        "n_eval": 1271,
+        "skip_rate_warmed": 0.7269866247049567
+      },
+      "amazon-prime": {
+        "n_eval": 1206,
+        "skip_rate_warmed": 0.45688225538971805
+      }
+    },
+    "ttl86400": {
+      "appnexus": {
+        "n_eval": 93295,
+        "skip_rate_warmed": 0.9793236507851439
+      },
+      "facebook-graph": {
+        "n_eval": 93075,
+        "skip_rate_warmed": 0.9968734891216761
+      },
+      "office365": {
+        "n_eval": 81929,
+        "skip_rate_warmed": 0.9354929268024753
+      },
+      "rubiconproject": {
+        "n_eval": 80113,
+        "skip_rate_warmed": 0.9803652341068241
+      },
+      "teams": {
+        "n_eval": 70900,
+        "skip_rate_warmed": 0.9799576868829337
+      },
+      "microsoft-update": {
+        "n_eval": 67426,
+        "skip_rate_warmed": 0.9926141251149408
+      },
+      "outlook": {
+        "n_eval": 64996,
+        "skip_rate_warmed": 0.9826758569758139
+      },
+      "seznam-media": {
+        "n_eval": 63892,
+        "skip_rate_warmed": 0.9670850810743129
+      },
+      "skype": {
+        "n_eval": 61627,
+        "skip_rate_warmed": 0.9839193859834163
+      },
+      "tiktok": {
+        "n_eval": 61224,
+        "skip_rate_warmed": 0.9817555207108324
+      },
+      "microsoft-diagnostic": {
+        "n_eval": 58973,
+        "skip_rate_warmed": 0.9982364811015211
+      },
+      "pubmatic": {
+        "n_eval": 58859,
+        "skip_rate_warmed": 0.9733940433918348
+      },
+      "google-ads": {
+        "n_eval": 56816,
+        "skip_rate_warmed": 0.8478069557871022
+      },
+      "instagram": {
+        "n_eval": 56671,
+        "skip_rate_warmed": 0.9829189532565157
+      },
+      "apple-itunes": {
+        "n_eval": 48780,
+        "skip_rate_warmed": 0.9882123821238212
+      },
+      "microsoft-authentication": {
+        "n_eval": 48583,
+        "skip_rate_warmed": 0.9791285017392916
+      },
+      "twitter": {
+        "n_eval": 47873,
+        "skip_rate_warmed": 0.9611680905729744
+      },
+      "facebook-media": {
+        "n_eval": 45138,
+        "skip_rate_warmed": 0.9656165536798264
+      },
+      "seznam-authentication": {
+        "n_eval": 42606,
+        "skip_rate_warmed": 0.9863399521194198
+      },
+      "spotify": {
+        "n_eval": 41576,
+        "skip_rate_warmed": 0.9695256878968636
+      },
+      "microsoft-settings": {
+        "n_eval": 39495,
+        "skip_rate_warmed": 0.996151411571085
+      },
+      "microsoft-onedrive": {
+        "n_eval": 38876,
+        "skip_rate_warmed": 0.979550365263916
+      },
+      "dropbox": {
+        "n_eval": 35019,
+        "skip_rate_warmed": 0.973271652531483
+      },
+      "microsoft-defender": {
+        "n_eval": 31634,
+        "skip_rate_warmed": 0.9899475248150724
+      },
+      "google-www": {
+        "n_eval": 31549,
+        "skip_rate_warmed": 0.9717582173761451
+      },
+      "facebook-messenger": {
+        "n_eval": 30181,
+        "skip_rate_warmed": 0.9952287863225208
+      },
+      "maps-cz": {
+        "n_eval": 29742,
+        "skip_rate_warmed": 0.9614350077331719
+      },
+      "bing": {
+        "n_eval": 29211,
+        "skip_rate_warmed": 0.9744959090753483
+      },
+      "microsoft-push": {
+        "n_eval": 28901,
+        "skip_rate_warmed": 0.9971627279332895
+      },
+      "seznam-email": {
+        "n_eval": 27557,
+        "skip_rate_warmed": 0.9842145371411982
+      },
+      "seznam-ssp": {
+        "n_eval": 26551,
+        "skip_rate_warmed": 0.9883996836277353
+      },
+      "facebook-web": {
+        "n_eval": 26141,
+        "skip_rate_warmed": 0.9810259745227803
+      },
+      "o2tv": {
+        "n_eval": 24767,
+        "skip_rate_warmed": 0.9313199014818104
+      },
+      "youtube": {
+        "n_eval": 24416,
+        "skip_rate_warmed": 0.877375491480996
+      },
+      "avast": {
+        "n_eval": 24042,
+        "skip_rate_warmed": 0.9532068879460943
+      },
+      "google-play": {
+        "n_eval": 22881,
+        "skip_rate_warmed": 0.9342249027577466
+      },
+      "mcafee-gti": {
+        "n_eval": 22782,
+        "skip_rate_warmed": 0.9963128785883593
+      },
+      "github": {
+        "n_eval": 21018,
+        "skip_rate_warmed": 0.9664573222951756
+      },
+      "kaspersky": {
+        "n_eval": 20816,
+        "skip_rate_warmed": 0.9896233666410453
+      },
+      "snapchat": {
+        "n_eval": 20233,
+        "skip_rate_warmed": 0.9837888597835219
+      },
+      "grammarly": {
+        "n_eval": 19786,
+        "skip_rate_warmed": 0.961336298392803
+      },
+      "apple-location": {
+        "n_eval": 18505,
+        "skip_rate_warmed": 0.9870305322885706
+      },
+      "bitdefender-gravityzone": {
+        "n_eval": 18303,
+        "skip_rate_warmed": 0.9989072829590777
+      },
+      "twitch": {
+        "n_eval": 18055,
+        "skip_rate_warmed": 0.92899473829964
+      },
+      "apple-updates": {
+        "n_eval": 16931,
+        "skip_rate_warmed": 0.9934439785009745
+      },
+      "accuweather": {
+        "n_eval": 15762,
+        "skip_rate_warmed": 0.993274965105951
+      },
+      "king-games": {
+        "n_eval": 15718,
+        "skip_rate_warmed": 0.9819315434533655
+      },
+      "autodesk": {
+        "n_eval": 15451,
+        "skip_rate_warmed": 0.9978642159083555
+      },
+      "seznam-notifications": {
+        "n_eval": 13416,
+        "skip_rate_warmed": 0.9739862850327966
+      },
+      "adobe-ads": {
+        "n_eval": 13108,
+        "skip_rate_warmed": 0.9401129081476961
+      },
+      "amazon-advertising": {
+        "n_eval": 13008,
+        "skip_rate_warmed": 0.9318111931119312
+      },
+      "doh": {
+        "n_eval": 12633,
+        "skip_rate_warmed": 0.9854349718989946
+      },
+      "google-safebrowsing": {
+        "n_eval": 12445,
+        "skip_rate_warmed": 0.983206106870229
+      },
+      "whatsapp": {
+        "n_eval": 12438,
+        "skip_rate_warmed": 0.9675188937128155
+      },
+      "salesforce": {
+        "n_eval": 12136,
+        "skip_rate_warmed": 0.905323005932762
+      },
+      "vse-insis": {
+        "n_eval": 12107,
+        "skip_rate_warmed": 0.9875278764351202
+      },
+      "ea-games": {
+        "n_eval": 11948,
+        "skip_rate_warmed": 0.9709574824238366
+      },
+      "sumava-camdata": {
+        "n_eval": 11751,
+        "skip_rate_warmed": 0.9993192068760105
+      },
+      "apple-weather": {
+        "n_eval": 10651,
+        "skip_rate_warmed": 0.997277250962351
+      },
+      "eset-ts": {
+        "n_eval": 10402,
+        "skip_rate_warmed": 0.9968275331666987
+      },
+      "google-fonts": {
+        "n_eval": 10261,
+        "skip_rate_warmed": 0.9750511646038398
+      },
+      "eset-edf": {
+        "n_eval": 10237,
+        "skip_rate_warmed": 0.9946273322262381
+      },
+      "discord": {
+        "n_eval": 10017,
+        "skip_rate_warmed": 0.9369072576619747
+      },
+      "chmi": {
+        "n_eval": 9305,
+        "skip_rate_warmed": 0.9830198817839871
+      },
+      "super-media": {
+        "n_eval": 9195,
+        "skip_rate_warmed": 0.9754214246873301
+      },
+      "ndk": {
+        "n_eval": 8878,
+        "skip_rate_warmed": 0.9898625816625366
+      },
+      "cesnet-login": {
+        "n_eval": 8605,
+        "skip_rate_warmed": 0.9924462521789658
+      },
+      "thunderbird-telemetry": {
+        "n_eval": 8199,
+        "skip_rate_warmed": 0.9968288815709233
+      },
+      "eset-edtd": {
+        "n_eval": 8003,
+        "skip_rate_warmed": 0.9983756091465701
+      },
+      "adobe-cloud": {
+        "n_eval": 7914,
+        "skip_rate_warmed": 0.978013646702047
+      },
+      "google-services": {
+        "n_eval": 7779,
+        "skip_rate_warmed": 0.9550070703175215
+      },
+      "loggly": {
+        "n_eval": 7327,
+        "skip_rate_warmed": 0.9780264774123106
+      },
+      "xiaomi-tracking": {
+        "n_eval": 7021,
+        "skip_rate_warmed": 0.9958695342543797
+      },
+      "mcafee-ccs": {
+        "n_eval": 6982,
+        "skip_rate_warmed": 0.9819535949584646
+      },
+      "vmware-vcsa": {
+        "n_eval": 6885,
+        "skip_rate_warmed": 0.9917211328976034
+      },
+      "firefox-settings": {
+        "n_eval": 6858,
+        "skip_rate_warmed": 0.9829396325459318
+      },
+      "malwarebytes-telemetry": {
+        "n_eval": 6611,
+        "skip_rate_warmed": 0.9972772651641204
+      },
+      "moodle": {
+        "n_eval": 6539,
+        "skip_rate_warmed": 0.9677320691237192
+      },
+      "docker-registry": {
+        "n_eval": 6106,
+        "skip_rate_warmed": 0.9955781198820832
+      },
+      "google-conncheck": {
+        "n_eval": 6052,
+        "skip_rate_warmed": 0.9894249834765367
+      },
+      "sukl-erecept": {
+        "n_eval": 5974,
+        "skip_rate_warmed": 0.9715433545363241
+      },
+      "booking-com": {
+        "n_eval": 5953,
+        "skip_rate_warmed": 0.9366705862590291
+      },
+      "edge-ntp": {
+        "n_eval": 5941,
+        "skip_rate_warmed": 0.9915839084329238
+      },
+      "apple-icloud": {
+        "n_eval": 5823,
+        "skip_rate_warmed": 0.9335394126738794
+      },
+      "opera-sitecheck": {
+        "n_eval": 5728,
+        "skip_rate_warmed": 0.9926675977653632
+      },
+      "r2d2": {
+        "n_eval": 5718,
+        "skip_rate_warmed": 0.975166142007695
+      },
+      "xbox-live": {
+        "n_eval": 5526,
+        "skip_rate_warmed": 0.9191096634093376
+      },
+      "google-authentication": {
+        "n_eval": 5524,
+        "skip_rate_warmed": 0.9337436640115858
+      },
+      "opera-autoupdate": {
+        "n_eval": 5466,
+        "skip_rate_warmed": 0.9846322722283205
+      },
+      "nvidiagfe-events": {
+        "n_eval": 5458,
+        "skip_rate_warmed": 0.9902894833272261
+      },
+      "nvidiagfe-services": {
+        "n_eval": 5269,
+        "skip_rate_warmed": 0.9925982159802619
+      },
+      "steam": {
+        "n_eval": 5183,
+        "skip_rate_warmed": 0.9372950028940767
+      },
+      "mozilla-push": {
+        "n_eval": 5111,
+        "skip_rate_warmed": 0.9878693015065545
+      },
+      "mozilla-location": {
+        "n_eval": 5110,
+        "skip_rate_warmed": 0.989041095890411
+      },
+      "firefox-accounts": {
+        "n_eval": 5095,
+        "skip_rate_warmed": 0.9848871442590775
+      },
+      "rozhlas-api": {
+        "n_eval": 4972,
+        "skip_rate_warmed": 0.9867256637168141
+      },
+      "opera-speeddial": {
+        "n_eval": 4962,
+        "skip_rate_warmed": 0.9913341394598952
+      },
+      "vsb-sso": {
+        "n_eval": 4899,
+        "skip_rate_warmed": 0.943253725250051
+      },
+      "font-awesome": {
+        "n_eval": 4797,
+        "skip_rate_warmed": 0.9666458203043569
+      },
+      "mozilla-telemetry": {
+        "n_eval": 4755,
+        "skip_rate_warmed": 0.9741324921135647
+      },
+      "adobe-authentication": {
+        "n_eval": 4751,
+        "skip_rate_warmed": 0.9867396337613135
+      },
+      "zoom": {
+        "n_eval": 4691,
+        "skip_rate_warmed": 0.8729481986783202
+      },
+      "ulozto": {
+        "n_eval": 4617,
+        "skip_rate_warmed": 0.8096166341780376
+      },
+      "hicloud-logservice": {
+        "n_eval": 4615,
+        "skip_rate_warmed": 0.9950162513542795
+      },
+      "opera-weather": {
+        "n_eval": 4524,
+        "skip_rate_warmed": 0.9918213969938108
+      },
+      "adobe-notifications": {
+        "n_eval": 4448,
+        "skip_rate_warmed": 0.9799910071942446
+      },
+      "xiaomi-accounts": {
+        "n_eval": 4394,
+        "skip_rate_warmed": 0.9949931725079654
+      },
+      "riot-games": {
+        "n_eval": 4296,
+        "skip_rate_warmed": 0.9655493482309124
+      },
+      "google-hangouts": {
+        "n_eval": 4196,
+        "skip_rate_warmed": 0.9585319351763585
+      },
+      "seznam-search": {
+        "n_eval": 4184,
+        "skip_rate_warmed": 0.9526768642447419
+      },
+      "microsoft-weather": {
+        "n_eval": 4169,
+        "skip_rate_warmed": 0.9834492684096906
+      },
+      "unpkg": {
+        "n_eval": 4116,
+        "skip_rate_warmed": 0.9603984450923226
+      },
+      "apple-siri": {
+        "n_eval": 4030,
+        "skip_rate_warmed": 0.9910669975186104
+      },
+      "slack": {
+        "n_eval": 4024,
+        "skip_rate_warmed": 0.8754970178926441
+      },
+      "apple-ocsp": {
+        "n_eval": 3966,
+        "skip_rate_warmed": 0.997226424609178
+      },
+      "sukl-api": {
+        "n_eval": 3945,
+        "skip_rate_warmed": 0.9931558935361217
+      },
+      "obalky-knih": {
+        "n_eval": 3903,
+        "skip_rate_warmed": 0.9415833973866257
+      },
+      "webex": {
+        "n_eval": 3889,
+        "skip_rate_warmed": 0.8081769092311648
+      },
+      "mozilla-token": {
+        "n_eval": 3885,
+        "skip_rate_warmed": 0.9837837837837838
+      },
+      "eset-epns": {
+        "n_eval": 3871,
+        "skip_rate_warmed": 0.9953500387496771
+      },
+      "ctu-idp2": {
+        "n_eval": 3808,
+        "skip_rate_warmed": 0.9705882352941176
+      },
+      "tinder": {
+        "n_eval": 3779,
+        "skip_rate_warmed": 0.9558084149245832
+      },
+      "alza-webapi": {
+        "n_eval": 3721,
+        "skip_rate_warmed": 0.9650631550658425
+      },
+      "ctu-felmail": {
+        "n_eval": 3692,
+        "skip_rate_warmed": 0.9764355362946913
+      },
+      "soundcloud": {
+        "n_eval": 3655,
+        "skip_rate_warmed": 0.9302325581395349
+      },
+      "google-drive": {
+        "n_eval": 3617,
+        "skip_rate_warmed": 0.9021288360519768
+      },
+      "the-weather-channel": {
+        "n_eval": 3563,
+        "skip_rate_warmed": 0.9508840864440079
+      },
+      "uzis-api": {
+        "n_eval": 3500,
+        "skip_rate_warmed": 0.9917142857142857
+      },
+      "eset-esa": {
+        "n_eval": 3447,
+        "skip_rate_warmed": 0.9973890339425587
+      },
+      "uzis-ocko": {
+        "n_eval": 3348,
+        "skip_rate_warmed": 0.955794504181601
+      },
+      "vimeo": {
+        "n_eval": 3329,
+        "skip_rate_warmed": 0.9372183838990688
+      },
+      "docker-authentication": {
+        "n_eval": 3328,
+        "skip_rate_warmed": 0.9906850961538461
+      },
+      "signageos": {
+        "n_eval": 3217,
+        "skip_rate_warmed": 0.9813490829965806
+      },
+      "adobe-updater": {
+        "n_eval": 3165,
+        "skip_rate_warmed": 0.9696682464454977
+      },
+      "bitdefender-nimbus": {
+        "n_eval": 3147,
+        "skip_rate_warmed": 0.9796631712742294
+      },
+      "datova-schranka": {
+        "n_eval": 3139,
+        "skip_rate_warmed": 0.9703727301688436
+      },
+      "dopravni-info": {
+        "n_eval": 3068,
+        "skip_rate_warmed": 0.9299217731421121
+      },
+      "ctu-kos": {
+        "n_eval": 3008,
+        "skip_rate_warmed": 0.9521276595744681
+      },
+      "visualstudio-insights": {
+        "n_eval": 2704,
+        "skip_rate_warmed": 0.9519230769230769
+      },
+      "duckduckgo": {
+        "n_eval": 2660,
+        "skip_rate_warmed": 0.8796992481203008
+      },
+      "hicloud-conncheck": {
+        "n_eval": 2642,
+        "skip_rate_warmed": 0.9947009841029523
+      },
+      "vzp-api": {
+        "n_eval": 2564,
+        "skip_rate_warmed": 0.9890795631825273
+      },
+      "fio-ib": {
+        "n_eval": 2553,
+        "skip_rate_warmed": 0.9710144927536232
+      },
+      "adobe-analytics": {
+        "n_eval": 2535,
+        "skip_rate_warmed": 0.9755424063116371
+      },
+      "apple-pancake": {
+        "n_eval": 2482,
+        "skip_rate_warmed": 0.9931506849315068
+      },
+      "aukro-backend": {
+        "n_eval": 2452,
+        "skip_rate_warmed": 0.966557911908646
+      },
+      "unity-games": {
+        "n_eval": 2451,
+        "skip_rate_warmed": 0.8678090575275398
+      },
+      "alza-logapi": {
+        "n_eval": 2343,
+        "skip_rate_warmed": 0.9667093469910372
+      },
+      "google-translate": {
+        "n_eval": 2333,
+        "skip_rate_warmed": 0.9404200600085727
+      },
+      "zotero": {
+        "n_eval": 2237,
+        "skip_rate_warmed": 0.9870362092087618
+      },
+      "ctu-matrix": {
+        "n_eval": 2130,
+        "skip_rate_warmed": 0.9953051643192489
+      },
+      "alza-cdn": {
+        "n_eval": 2129,
+        "skip_rate_warmed": 0.9398778769375293
+      },
+      "rb-ib": {
+        "n_eval": 2024,
+        "skip_rate_warmed": 0.9624505928853755
+      },
+      "netflix": {
+        "n_eval": 2002,
+        "skip_rate_warmed": 0.7962037962037962
+      },
+      "npm-registry": {
+        "n_eval": 1935,
+        "skip_rate_warmed": 0.9881136950904392
+      },
+      "google-userlocation": {
+        "n_eval": 1924,
+        "skip_rate_warmed": 0.9932432432432432
+      },
+      "cesnet-nerd": {
+        "n_eval": 1849,
+        "skip_rate_warmed": 0.989724175229854
+      },
+      "owncloud": {
+        "n_eval": 1836,
+        "skip_rate_warmed": 0.9613289760348583
+      },
+      "chrome-remotedesktop": {
+        "n_eval": 1753,
+        "skip_rate_warmed": 0.9880205362236166
+      },
+      "sukl-authentication": {
+        "n_eval": 1695,
+        "skip_rate_warmed": 0.9976401179941002
+      },
+      "uschovna": {
+        "n_eval": 1584,
+        "skip_rate_warmed": 0.9109848484848485
+      },
+      "mlp-search": {
+        "n_eval": 1512,
+        "skip_rate_warmed": 0.9318783068783069
+      },
+      "airbank-ib": {
+        "n_eval": 1434,
+        "skip_rate_warmed": 0.9490934449093444
+      },
+      "gitlab": {
+        "n_eval": 1390,
+        "skip_rate_warmed": 0.9489208633093525
+      },
+      "teamviewer-client": {
+        "n_eval": 1378,
+        "skip_rate_warmed": 0.9528301886792453
+      },
+      "alza-bnr": {
+        "n_eval": 1271,
+        "skip_rate_warmed": 0.9441384736428009
+      },
+      "amazon-prime": {
+        "n_eval": 1206,
+        "skip_rate_warmed": 0.818407960199005
+      }
+    }
+  },
+  "runtime_seconds": 385.01244020462036
+}

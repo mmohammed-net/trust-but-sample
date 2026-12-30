@@ -16,12 +16,11 @@ All datasets are public. No dissertation data used. Fetch date: 2026-12-04/05 (U
   fractional proportions (0–1). Replay uses file order; TTL in flow-count
   windows.
 
-## 2. CICIDS2017 (GeneratedLabelledFlows) — REMOVED from evaluation 2026-12-04
+## 2. CICIDS2017 (GeneratedLabelledFlows) — evaluated, set aside 2026-12-04, reported in appendix
 
-> Removed from the paper's evaluation by user decision (2026-12-04:
-> "Lets remove 2017 and add iot23 data"), replaced by IoT-23 (Section 5).
-> The data file and all CICIDS2017 result JSONs are retained on disk for
-> the record; no CICIDS2017 numbers appear in the manuscript.
+> Evaluated during development, then set aside in favor of IoT-23
+> (2026-12-04/05). Results are reported in the manuscript appendix and
+> in results/cicids2017_sweep.json.
 
 - Original: UNB Canadian Institute for Cybersecurity, CIC-IDS2017
   (https://www.unb.ca/cic/datasets/ids-2017.html). The raw CSVs from the

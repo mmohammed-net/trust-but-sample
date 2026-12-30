@@ -1,0 +1,2225 @@
+{
+  "dataset": "ids2018",
+  "protocol": "CALIBRATION-FREEZE-PROTOCOL-2026-12-27.md",
+  "meta": {
+    "train_n": 499999,
+    "calib_pool_n": 1597151,
+    "prob_n": 199999,
+    "tau_stream_n": 1397152,
+    "test_n": 1661645,
+    "train_labels": {
+      "Benign": 396658,
+      "DoS attacks-GoldenEye": 10010,
+      "DoS attacks-Slowloris": 2685,
+      "FTP-BruteForce": 45813,
+      "SSH-Bruteforce": 44833
+    },
+    "prob_labels": {
+      "Benign": 158663,
+      "DoS attacks-GoldenEye": 3944,
+      "DoS attacks-Slowloris": 1040,
+      "FTP-BruteForce": 18476,
+      "SSH-Bruteforce": 17876
+    },
+    "tau_labels": {
+      "Benign": 1108382,
+      "DoS attacks-GoldenEye": 27554,
+      "DoS attacks-Slowloris": 7265,
+      "FTP-BruteForce": 129071,
+      "SSH-Bruteforce": 124880
+    },
+    "test_labels": {
+      "Benign": 990972,
+      "DoS attacks-Hulk": 461912,
+      "DoS attacks-SlowHTTPTest": 139890,
+      "Infilteration": 68871
+    }
+  },
+  "ttl": 300.0,
+  "p": 0.02,
+  "tau_grid": [
+    0.0,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "seeds": {
+    "42": {
+      "platt_coef_logit": 1.4482775188905042,
+      "platt_intercept": -0.07480111901730643,
+      "calibrated": {
+        "calibration_grid": [
+          {
+            "tau": 0.0,
+            "benign_skip": 0.8415413638980063,
+            "skip": 0.6848044879869906,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9167908716279393,
+            "loss_pt": 8.309485057312038,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 1,
+            "insertions": 156592,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.5,
+            "benign_skip": 0.8415413638980063,
+            "skip": 0.6848044879869906,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9167908716279393,
+            "loss_pt": 8.309485057312038,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156591,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.55,
+            "benign_skip": 0.8415404797263037,
+            "skip": 0.6848037865600879,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9167908716279393,
+            "loss_pt": 8.309485057312038,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156588,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.6,
+            "benign_skip": 0.8415404797263037,
+            "skip": 0.6848037865600879,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9167908716279393,
+            "loss_pt": 8.309485057312038,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156586,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.65,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6848030851331852,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9167908716279393,
+            "loss_pt": 8.309485057312038,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156585,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.7,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6848030851331852,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9167908716279393,
+            "loss_pt": 8.309485057312038,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156582,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.75,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6848030851331852,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9167908716279393,
+            "loss_pt": 8.309485057312038,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156580,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.8,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6848030851331852,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9167908716279393,
+            "loss_pt": 8.309485057312038,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156575,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.85,
+            "benign_skip": 0.8415378272111961,
+            "skip": 0.6801961132360688,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9390739342729508,
+            "loss_pt": 6.081178792810881,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156570,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.9,
+            "benign_skip": 0.841536058867791,
+            "skip": 0.6801947103822634,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9390739342729508,
+            "loss_pt": 6.081178792810881,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156568,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.95,
+            "benign_skip": 0.8415174912620378,
+            "skip": 0.680179980417306,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9390739342729508,
+            "loss_pt": 6.081178792810881,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156535,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.99,
+            "benign_skip": 0.8415015761713921,
+            "skip": 0.6801673547330569,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9390739342729508,
+            "loss_pt": 6.081178792810881,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156388,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          }
+        ],
+        "frozen_tau": 0.85,
+        "calibration_tau_le3pt": 0.85,
+        "calibration_tau_le0p1pt": 0.85,
+        "prob_scores_tau_stream": {
+          "brier": 1.995236392993378e-05,
+          "ece10": 3.55875810665034e-05
+        },
+        "prob_scores_test": {
+          "brier": 0.08284327480739004,
+          "ece10": 0.16722080545820034
+        },
+        "test": {
+          "baseline_tau0": {
+            "tau": 0.0,
+            "benign_skip": 0.8760339949060114,
+            "skip": 0.7378888751809201,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall": 0.4624138738252472,
+            "loss_pt": 34.787966714032024,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 50.508469145638124,
+              "baseline_recall": 0.8736231143594451,
+              "cache_recall": 0.3685384229030638
+            },
+            "fn_insertions": 16,
+            "insertions": 104826,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          },
+          "frozen": {
+            "tau": 0.85,
+            "benign_skip": 0.7306328937649096,
+            "skip": 0.48123738825079965,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall": 0.8101897944303708,
+            "loss_pt": 0.010374653519662491,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 0.013154020679262413,
+              "baseline_recall": 0.8736231143594451,
+              "cache_recall": 0.8734915741526524
+            },
+            "fn_insertions": 6,
+            "insertions": 96139,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          },
+          "fixed_tau0.6": {
+            "tau": 0.6,
+            "benign_skip": 0.8759974045684439,
+            "skip": 0.6091193245247932,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall": 0.7806731745574967,
+            "loss_pt": 2.962036640807064,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 4.29860666100903,
+              "baseline_recall": 0.8736231143594451,
+              "cache_recall": 0.8306370477493548
+            },
+            "fn_insertions": 14,
+            "insertions": 104161,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          },
+          "fixed_tau0.8": {
+            "tau": 0.8,
+            "benign_skip": 0.849072849686974,
+            "skip": 0.5909642191924268,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall": 0.7809624958810032,
+            "loss_pt": 2.933104508456419,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 4.25681082110877,
+              "baseline_recall": 0.8736231143594451,
+              "cache_recall": 0.8310550061483574
+            },
+            "fn_insertions": 7,
+            "insertions": 99537,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          }
+        }
+      },
+      "raw": {
+        "calibration_grid": [
+          {
+            "tau": 0.0,
+            "benign_skip": 0.8415413638980063,
+            "skip": 0.6848044879869906,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9167908716279393,
+            "loss_pt": 8.309485057312038,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 1,
+            "insertions": 156592,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.5,
+            "benign_skip": 0.8415413638980063,
+            "skip": 0.6848044879869906,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9167908716279393,
+            "loss_pt": 8.309485057312038,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 1,
+            "insertions": 156592,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.55,
+            "benign_skip": 0.8415404797263037,
+            "skip": 0.6848037865600879,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9167908716279393,
+            "loss_pt": 8.309485057312038,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156588,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.6,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6848030851331852,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9167908716279393,
+            "loss_pt": 8.309485057312038,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156585,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.65,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6848030851331852,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9167908716279393,
+            "loss_pt": 8.309485057312038,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156583,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.7,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6848030851331852,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9167908716279393,
+            "loss_pt": 8.309485057312038,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156579,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.75,
+            "benign_skip": 0.8415387113828987,
+            "skip": 0.6801968146629715,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9390739342729508,
+            "loss_pt": 6.081178792810881,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156572,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.8,
+            "benign_skip": 0.8415378272111961,
+            "skip": 0.6801961132360688,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9390739342729508,
+            "loss_pt": 6.081178792810881,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156569,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.85,
+            "benign_skip": 0.8415325221809808,
+            "skip": 0.6801919046746524,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9390739342729508,
+            "loss_pt": 6.081178792810881,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156562,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.9,
+            "benign_skip": 0.8415166070903353,
+            "skip": 0.6801792789904033,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9390739342729508,
+            "loss_pt": 6.081178792810881,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156527,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.95,
+            "benign_skip": 0.84150776537331,
+            "skip": 0.680172264721376,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9390739342729508,
+            "loss_pt": 6.081178792810881,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 156443,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.99,
+            "benign_skip": 0.841387518021765,
+            "skip": 0.6801189562767687,
+            "baseline_recall": 0.9998857222010596,
+            "cache_recall": 0.9388703120130208,
+            "loss_pt": 6.10154101880388,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.09415003441156,
+              "baseline_recall": 0.995732966276669,
+              "cache_recall": 0.31479146593255336
+            },
+            "fn_insertions": 0,
+            "insertions": 155996,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          }
+        ],
+        "frozen_tau": 0.75,
+        "calibration_tau_le3pt": 0.75,
+        "calibration_tau_le0p1pt": 0.75,
+        "prob_scores_tau_stream": {
+          "brier": 2.4835907756954462e-05,
+          "ece10": 0.00010175759926858793
+        },
+        "prob_scores_test": {
+          "brier": 0.099725804241513,
+          "ece10": 0.2070642024419576
+        },
+        "test": {
+          "baseline_tau0": {
+            "tau": 0.0,
+            "benign_skip": 0.8760339949060114,
+            "skip": 0.7378888751809201,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall": 0.4624138738252472,
+            "loss_pt": 34.787966714032024,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 50.508469145638124,
+              "baseline_recall": 0.8736231143594451,
+              "cache_recall": 0.3685384229030638
+            },
+            "fn_insertions": 16,
+            "insertions": 104826,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          },
+          "frozen": {
+            "tau": 0.75,
+            "benign_skip": 0.8055402372620014,
+            "skip": 0.5259118163025195,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall": 0.8101897944303708,
+            "loss_pt": 0.010374653519662491,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 0.013154020679262413,
+              "baseline_recall": 0.8736231143594451,
+              "cache_recall": 0.8734915741526524
+            },
+            "fn_insertions": 6,
+            "insertions": 97647,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          },
+          "fixed_tau0.6": {
+            "tau": 0.6,
+            "benign_skip": 0.8759954267123592,
+            "skip": 0.6091045800998408,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall": 0.7806746357763024,
+            "loss_pt": 2.961890518926502,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 4.298394499385161,
+              "baseline_recall": 0.8736231143594451,
+              "cache_recall": 0.8306391693655935
+            },
+            "fn_insertions": 13,
+            "insertions": 104079,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          },
+          "fixed_tau0.8": {
+            "tau": 0.8,
+            "benign_skip": 0.6408115264608889,
+            "skip": 0.42766499462881663,
+            "baseline_recall": 0.8102935409655674,
+            "cache_recall": 0.8101897944303708,
+            "loss_pt": 0.010374653519662491,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 0.013154020679262413,
+              "baseline_recall": 0.8736231143594451,
+              "cache_recall": 0.8734915741526524
+            },
+            "fn_insertions": 6,
+            "insertions": 91333,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          }
+        }
+      },
+      "runtime_seconds": 280.5737826824188
+    },
+    "3": {
+      "platt_coef_logit": 1.4616748855629205,
+      "platt_intercept": -0.07103473916644737,
+      "calibrated": {
+        "calibration_grid": [
+          {
+            "tau": 0.0,
+            "benign_skip": 0.8415413638980063,
+            "skip": 0.6848044879869906,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9167905253315787,
+            "loss_pt": 8.307788205145972,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 1,
+            "insertions": 156590,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.5,
+            "benign_skip": 0.8415413638980063,
+            "skip": 0.6848044879869906,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9167905253315787,
+            "loss_pt": 8.307788205145972,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 1,
+            "insertions": 156590,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.55,
+            "benign_skip": 0.8415413638980063,
+            "skip": 0.6848044879869906,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9167905253315787,
+            "loss_pt": 8.307788205145972,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 156588,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.6,
+            "benign_skip": 0.8415404797263037,
+            "skip": 0.6848037865600879,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9167905253315787,
+            "loss_pt": 8.307788205145972,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 156586,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.65,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6848030851331852,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9167905253315787,
+            "loss_pt": 8.307788205145972,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 156584,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.7,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6848030851331852,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9167905253315787,
+            "loss_pt": 8.307788205145972,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 156582,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.75,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6848030851331852,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9167905253315787,
+            "loss_pt": 8.307788205145972,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 156580,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.8,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6848030851331852,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9167905253315787,
+            "loss_pt": 8.307788205145972,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 156574,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.85,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6801975160898742,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9390735879765905,
+            "loss_pt": 6.0794819406447935,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 156571,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.9,
+            "benign_skip": 0.841536058867791,
+            "skip": 0.6801947103822634,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9390735879765905,
+            "loss_pt": 6.0794819406447935,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 156565,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.95,
+            "benign_skip": 0.8415245646356581,
+            "skip": 0.6801855918325279,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9390735879765905,
+            "loss_pt": 6.0794819406447935,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 156538,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.99,
+            "benign_skip": 0.841496271141177,
+            "skip": 0.6801631461716405,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9390735879765905,
+            "loss_pt": 6.0794819406447935,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 156387,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          }
+        ],
+        "frozen_tau": 0.85,
+        "calibration_tau_le3pt": 0.85,
+        "calibration_tau_le0p1pt": 0.85,
+        "prob_scores_tau_stream": {
+          "brier": 1.9044850779749916e-05,
+          "ece10": 3.549586301509015e-05
+        },
+        "prob_scores_test": {
+          "brier": 0.08672453689902972,
+          "ece10": 0.17891654053981187
+        },
+        "test": {
+          "baseline_tau0": {
+            "tau": 0.0,
+            "benign_skip": 0.8760359727620962,
+            "skip": 0.7401093855787487,
+            "baseline_recall": 0.722068727979209,
+            "cache_recall": 0.45515227241889866,
+            "loss_pt": 26.69164555603103,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 38.75301789085366,
+              "baseline_recall": 0.7455251216681965,
+              "cache_recall": 0.3579949427596599
+            },
+            "fn_insertions": 15,
+            "insertions": 105031,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          },
+          "frozen": {
+            "tau": 0.85,
+            "benign_skip": 0.7378758027472017,
+            "skip": 0.4855569149848493,
+            "baseline_recall": 0.722068727979209,
+            "cache_recall": 0.7217078069342288,
+            "loss_pt": 0.03609210449802003,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 0.05049446647845679,
+              "baseline_recall": 0.7455251216681965,
+              "cache_recall": 0.7450201770034119
+            },
+            "fn_insertions": 6,
+            "insertions": 95733,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          },
+          "fixed_tau0.6": {
+            "tau": 0.6,
+            "benign_skip": 0.8760191609853759,
+            "skip": 0.7147790532875553,
+            "baseline_recall": 0.722068727979209,
+            "cache_recall": 0.5053027630454782,
+            "loss_pt": 21.67659649337308,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 31.471206636761977,
+              "baseline_recall": 0.7455251216681965,
+              "cache_recall": 0.43081305530057673
+            },
+            "fn_insertions": 10,
+            "insertions": 104789,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          },
+          "fixed_tau0.8": {
+            "tau": 0.8,
+            "benign_skip": 0.8508608315875726,
+            "skip": 0.5529466041182082,
+            "baseline_recall": 0.722068727979209,
+            "cache_recall": 0.7217078069342288,
+            "loss_pt": 0.03609210449802003,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 0.05049446647845679,
+              "baseline_recall": 0.7455251216681965,
+              "cache_recall": 0.7450201770034119
+            },
+            "fn_insertions": 6,
+            "insertions": 98937,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          }
+        }
+      },
+      "raw": {
+        "calibration_grid": [
+          {
+            "tau": 0.0,
+            "benign_skip": 0.8415413638980063,
+            "skip": 0.6848044879869906,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9167905253315787,
+            "loss_pt": 8.307788205145972,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 1,
+            "insertions": 156590,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.5,
+            "benign_skip": 0.8415413638980063,
+            "skip": 0.6848044879869906,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9167905253315787,
+            "loss_pt": 8.307788205145972,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 1,
+            "insertions": 156590,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.55,
+            "benign_skip": 0.8415413638980063,
+            "skip": 0.6848044879869906,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9167905253315787,
+            "loss_pt": 8.307788205145972,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 156588,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.6,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6848030851331852,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9167905253315787,
+            "loss_pt": 8.307788205145972,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 156584,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.65,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6848030851331852,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9167905253315787,
+            "loss_pt": 8.307788205145972,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 156582,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.7,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6848030851331852,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9167905253315787,
+            "loss_pt": 8.307788205145972,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 156580,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.75,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6801975160898742,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9390735879765905,
+            "loss_pt": 6.0794819406447935,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 156572,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.8,
+            "benign_skip": 0.841536058867791,
+            "skip": 0.6801947103822634,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9390735879765905,
+            "loss_pt": 6.0794819406447935,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 156569,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.85,
+            "benign_skip": 0.8415334063526834,
+            "skip": 0.6801926061015551,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9390735879765905,
+            "loss_pt": 6.0794819406447935,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 156556,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.9,
+            "benign_skip": 0.8415219121205505,
+            "skip": 0.6801834875518197,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9390735879765905,
+            "loss_pt": 6.0794819406447935,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 156530,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.95,
+            "benign_skip": 0.8415051128582023,
+            "skip": 0.6801701604406679,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9390735879765905,
+            "loss_pt": 6.0794819406447935,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 156442,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.99,
+            "benign_skip": 0.8414060856275183,
+            "skip": 0.6800298750601222,
+            "baseline_recall": 0.9998684073830384,
+            "cache_recall": 0.9393722339578212,
+            "loss_pt": 6.049617342521718,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0267033723331,
+              "baseline_recall": 0.9950447350309704,
+              "cache_recall": 0.3147777013076394
+            },
+            "fn_insertions": 0,
+            "insertions": 155995,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          }
+        ],
+        "frozen_tau": 0.99,
+        "calibration_tau_le3pt": 0.99,
+        "calibration_tau_le0p1pt": 0.99,
+        "prob_scores_tau_stream": {
+          "brier": 2.3616395229123597e-05,
+          "ece10": 9.677782613019562e-05
+        },
+        "prob_scores_test": {
+          "brier": 0.1030985487874967,
+          "ece10": 0.21209331515857277
+        },
+        "test": {
+          "baseline_tau0": {
+            "tau": 0.0,
+            "benign_skip": 0.8760359727620962,
+            "skip": 0.7401093855787487,
+            "baseline_recall": 0.722068727979209,
+            "cache_recall": 0.45515227241889866,
+            "loss_pt": 26.69164555603103,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 38.75301789085366,
+              "baseline_recall": 0.7455251216681965,
+              "cache_recall": 0.3579949427596599
+            },
+            "fn_insertions": 15,
+            "insertions": 105031,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          },
+          "frozen": {
+            "tau": 0.99,
+            "benign_skip": 0.4619441114380628,
+            "skip": 0.31511490119730745,
+            "baseline_recall": 0.722068727979209,
+            "cache_recall": 0.722068727979209,
+            "loss_pt": 0.0,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 0.0,
+              "baseline_recall": 0.7455251216681965,
+              "cache_recall": 0.7455251216681965
+            },
+            "fn_insertions": 0,
+            "insertions": 67465,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          },
+          "fixed_tau0.6": {
+            "tau": 0.6,
+            "benign_skip": 0.8760132274171217,
+            "skip": 0.7142287913483325,
+            "baseline_recall": 0.722068727979209,
+            "cache_recall": 0.5054518073636481,
+            "loss_pt": 21.66169206155608,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 31.44956615112835,
+              "baseline_recall": 0.7455251216681965,
+              "cache_recall": 0.431029460156913
+            },
+            "fn_insertions": 9,
+            "insertions": 104609,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          },
+          "fixed_tau0.8": {
+            "tau": 0.8,
+            "benign_skip": 0.6220080486633326,
+            "skip": 0.4164409485780657,
+            "baseline_recall": 0.722068727979209,
+            "cache_recall": 0.7217078069342288,
+            "loss_pt": 0.03609210449802003,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 0.05049446647845679,
+              "baseline_recall": 0.7455251216681965,
+              "cache_recall": 0.7450201770034119
+            },
+            "fn_insertions": 6,
+            "insertions": 88903,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          }
+        }
+      },
+      "runtime_seconds": 257.21561670303345
+    },
+    "5": {
+      "platt_coef_logit": 1.4576669488912581,
+      "platt_intercept": -0.07599511085796487,
+      "calibrated": {
+        "calibration_grid": [
+          {
+            "tau": 0.0,
+            "benign_skip": 0.8415413638980063,
+            "skip": 0.6848044879869906,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9167904560723067,
+            "loss_pt": 8.30744883471275,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 1,
+            "insertions": 156591,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.5,
+            "benign_skip": 0.8415413638980063,
+            "skip": 0.6848044879869906,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9167904560723067,
+            "loss_pt": 8.30744883471275,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 1,
+            "insertions": 156589,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.55,
+            "benign_skip": 0.8415413638980063,
+            "skip": 0.6848044879869906,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9167904560723067,
+            "loss_pt": 8.30744883471275,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 156588,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.6,
+            "benign_skip": 0.8415413638980063,
+            "skip": 0.6848044879869906,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9167904560723067,
+            "loss_pt": 8.30744883471275,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 156586,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.65,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6848030851331852,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9167904560723067,
+            "loss_pt": 8.30744883471275,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 156585,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.7,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6848030851331852,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9167904560723067,
+            "loss_pt": 8.30744883471275,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 156583,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.75,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6848030851331852,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9167904560723067,
+            "loss_pt": 8.30744883471275,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 156580,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.8,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6801975160898742,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9390735187173184,
+            "loss_pt": 6.079142570211582,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 156576,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.85,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6801975160898742,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9390735187173184,
+            "loss_pt": 6.079142570211582,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 156571,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.9,
+            "benign_skip": 0.8415351746960885,
+            "skip": 0.6801940089553605,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9390735187173184,
+            "loss_pt": 6.079142570211582,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 156561,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.95,
+            "benign_skip": 0.841521027948848,
+            "skip": 0.680182786124917,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9390735187173184,
+            "loss_pt": 6.079142570211582,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 156528,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.99,
+            "benign_skip": 0.841498039484582,
+            "skip": 0.6801645490254461,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9390735187173184,
+            "loss_pt": 6.079142570211582,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 156402,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          }
+        ],
+        "frozen_tau": 0.8,
+        "calibration_tau_le3pt": 0.8,
+        "calibration_tau_le0p1pt": 0.8,
+        "prob_scores_tau_stream": {
+          "brier": 1.8768325497760266e-05,
+          "ece10": 3.789726677363955e-05
+        },
+        "prob_scores_test": {
+          "brier": 0.08663544005753203,
+          "ece10": 0.18107474263294324
+        },
+        "test": {
+          "baseline_tau0": {
+            "tau": 0.0,
+            "benign_skip": 0.8760389395462232,
+            "skip": 0.7411774717222992,
+            "baseline_recall": 0.8529074526632203,
+            "cache_recall": 0.45512424087446485,
+            "loss_pt": 39.77832117887555,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 57.75421292367378,
+              "baseline_recall": 0.935496371603249,
+              "cache_recall": 0.35795424236651135
+            },
+            "fn_insertions": 17,
+            "insertions": 105034,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          },
+          "frozen": {
+            "tau": 0.8,
+            "benign_skip": 0.8276951921951378,
+            "skip": 0.539200671623602,
+            "baseline_recall": 0.8529074526632203,
+            "cache_recall": 0.8528475426921912,
+            "loss_pt": 0.0059909971029115106,
+            "worst_family": {
+              "family": "Infilteration",
+              "n": 68871,
+              "loss_pt": 0.012806551378664459,
+              "baseline_recall": 0.00021779849283442957,
+              "cache_recall": 8.973297904778498e-05
+            },
+            "fn_insertions": 6,
+            "insertions": 97418,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          },
+          "fixed_tau0.6": {
+            "tau": 0.6,
+            "benign_skip": 0.8760221277695031,
+            "skip": 0.6091092983158256,
+            "baseline_recall": 0.8529074526632203,
+            "cache_recall": 0.7617522399142354,
+            "loss_pt": 9.115521274898498,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 13.233156964963012,
+              "baseline_recall": 0.935496371603249,
+              "cache_recall": 0.803164801953619
+            },
+            "fn_insertions": 14,
+            "insertions": 104798,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          },
+          "fixed_tau0.8": {
+            "tau": 0.8,
+            "benign_skip": 0.8276951921951378,
+            "skip": 0.539200671623602,
+            "baseline_recall": 0.8529074526632203,
+            "cache_recall": 0.8528475426921912,
+            "loss_pt": 0.0059909971029115106,
+            "worst_family": {
+              "family": "Infilteration",
+              "n": 68871,
+              "loss_pt": 0.012806551378664459,
+              "baseline_recall": 0.00021779849283442957,
+              "cache_recall": 8.973297904778498e-05
+            },
+            "fn_insertions": 6,
+            "insertions": 97418,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          }
+        }
+      },
+      "raw": {
+        "calibration_grid": [
+          {
+            "tau": 0.0,
+            "benign_skip": 0.8415413638980063,
+            "skip": 0.6848044879869906,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9167904560723067,
+            "loss_pt": 8.30744883471275,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 1,
+            "insertions": 156591,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.5,
+            "benign_skip": 0.8415413638980063,
+            "skip": 0.6848044879869906,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9167904560723067,
+            "loss_pt": 8.30744883471275,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 1,
+            "insertions": 156591,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.55,
+            "benign_skip": 0.8415413638980063,
+            "skip": 0.6848044879869906,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9167904560723067,
+            "loss_pt": 8.30744883471275,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 156588,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.6,
+            "benign_skip": 0.8415404797263037,
+            "skip": 0.6848037865600879,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9167904560723067,
+            "loss_pt": 8.30744883471275,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 156586,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.65,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6848030851331852,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9167904560723067,
+            "loss_pt": 8.30744883471275,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 156583,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.7,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6848030851331852,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9167904560723067,
+            "loss_pt": 8.30744883471275,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 156580,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.75,
+            "benign_skip": 0.8415395955546012,
+            "skip": 0.6801975160898742,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9390735187173184,
+            "loss_pt": 6.079142570211582,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 156576,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.8,
+            "benign_skip": 0.8415387113828987,
+            "skip": 0.6801968146629715,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9390735187173184,
+            "loss_pt": 6.079142570211582,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 156570,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.85,
+            "benign_skip": 0.8415351746960885,
+            "skip": 0.6801940089553605,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9390735187173184,
+            "loss_pt": 6.079142570211582,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 156555,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.9,
+            "benign_skip": 0.8415192596054428,
+            "skip": 0.6801813832711114,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9390735187173184,
+            "loss_pt": 6.079142570211582,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 156526,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.95,
+            "benign_skip": 0.8415033445147972,
+            "skip": 0.6801687575868623,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9390735187173184,
+            "loss_pt": 6.079142570211582,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 156451,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          },
+          {
+            "tau": 0.99,
+            "benign_skip": 0.8414158115162462,
+            "skip": 0.6801708618675706,
+            "baseline_recall": 0.9998649444194342,
+            "cache_recall": 0.9387273608754372,
+            "loss_pt": 6.113758354399701,
+            "worst_family": {
+              "family": "DoS attacks-Slowloris",
+              "n": 7265,
+              "loss_pt": 68.0132140399174,
+              "baseline_recall": 0.9949070887818307,
+              "cache_recall": 0.31477494838265657
+            },
+            "fn_insertions": 0,
+            "insertions": 155985,
+            "n": 1397152,
+            "n_attack": 288770,
+            "n_benign": 1108382
+          }
+        ],
+        "frozen_tau": 0.75,
+        "calibration_tau_le3pt": 0.75,
+        "calibration_tau_le0p1pt": 0.75,
+        "prob_scores_tau_stream": {
+          "brier": 2.348611079300368e-05,
+          "ece10": 0.00010122973973712136
+        },
+        "prob_scores_test": {
+          "brier": 0.1046354316756387,
+          "ece10": 0.21407336705493663
+        },
+        "test": {
+          "baseline_tau0": {
+            "tau": 0.0,
+            "benign_skip": 0.8760389395462232,
+            "skip": 0.7411774717222992,
+            "baseline_recall": 0.8529074526632203,
+            "cache_recall": 0.45512424087446485,
+            "loss_pt": 39.77832117887555,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 57.75421292367378,
+              "baseline_recall": 0.935496371603249,
+              "cache_recall": 0.35795424236651135
+            },
+            "fn_insertions": 17,
+            "insertions": 105034,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          },
+          "frozen": {
+            "tau": 0.75,
+            "benign_skip": 0.7790082868133509,
+            "skip": 0.5101075620845608,
+            "baseline_recall": 0.8529074526632203,
+            "cache_recall": 0.8528475426921912,
+            "loss_pt": 0.0059909971029115106,
+            "worst_family": {
+              "family": "Infilteration",
+              "n": 68871,
+              "loss_pt": 0.012806551378664459,
+              "baseline_recall": 0.00021779849283442957,
+              "cache_recall": 8.973297904778498e-05
+            },
+            "fn_insertions": 6,
+            "insertions": 96828,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          },
+          "fixed_tau0.6": {
+            "tau": 0.6,
+            "benign_skip": 0.8760152052732065,
+            "skip": 0.609093374336877,
+            "baseline_recall": 0.8529074526632203,
+            "cache_recall": 0.7617522399142354,
+            "loss_pt": 9.115521274898498,
+            "worst_family": {
+              "family": "DoS attacks-Hulk",
+              "n": 461912,
+              "loss_pt": 13.233156964963012,
+              "baseline_recall": 0.935496371603249,
+              "cache_recall": 0.803164801953619
+            },
+            "fn_insertions": 13,
+            "insertions": 104728,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          },
+          "fixed_tau0.8": {
+            "tau": 0.8,
+            "benign_skip": 0.5947344021829072,
+            "skip": 0.4001866945105603,
+            "baseline_recall": 0.8529074526632203,
+            "cache_recall": 0.8528475426921912,
+            "loss_pt": 0.0059909971029115106,
+            "worst_family": {
+              "family": "Infilteration",
+              "n": 68871,
+              "loss_pt": 0.012806551378664459,
+              "baseline_recall": 0.00021779849283442957,
+              "cache_recall": 8.973297904778498e-05
+            },
+            "fn_insertions": 6,
+            "insertions": 88372,
+            "n": 1661645,
+            "n_attack": 670673,
+            "n_benign": 990972
+          }
+        }
+      },
+      "runtime_seconds": 257.34461736679077
+    }
+  },
+  "median_frozen_tau": {
+    "calibrated": {
+      "tau": 0.85,
+      "per_seed": {
+        "42": {
+          "tau": 0.85,
+          "benign_skip": 0.7306328937649096,
+          "skip": 0.48123738825079965,
+          "baseline_recall": 0.8102935409655674,
+          "cache_recall": 0.8101897944303708,
+          "loss_pt": 0.010374653519662491,
+          "worst_family": {
+            "family": "DoS attacks-Hulk",
+            "n": 461912,
+            "loss_pt": 0.013154020679262413,
+            "baseline_recall": 0.8736231143594451,
+            "cache_recall": 0.8734915741526524
+          },
+          "fn_insertions": 6,
+          "insertions": 96139,
+          "n": 1661645,
+          "n_attack": 670673,
+          "n_benign": 990972
+        },
+        "3": {
+          "tau": 0.85,
+          "benign_skip": 0.7378758027472017,
+          "skip": 0.4855569149848493,
+          "baseline_recall": 0.722068727979209,
+          "cache_recall": 0.7217078069342288,
+          "loss_pt": 0.03609210449802003,
+          "worst_family": {
+            "family": "DoS attacks-Hulk",
+            "n": 461912,
+            "loss_pt": 0.05049446647845679,
+            "baseline_recall": 0.7455251216681965,
+            "cache_recall": 0.7450201770034119
+          },
+          "fn_insertions": 6,
+          "insertions": 95733,
+          "n": 1661645,
+          "n_attack": 670673,
+          "n_benign": 990972
+        },
+        "5": {
+          "tau": 0.85,
+          "benign_skip": 0.6596100596182334,
+          "skip": 0.4388819633555904,
+          "baseline_recall": 0.8529074526632203,
+          "cache_recall": 0.8528475426921912,
+          "loss_pt": 0.0059909971029115106,
+          "worst_family": {
+            "family": "Infilteration",
+            "n": 68871,
+            "loss_pt": 0.012806551378664459,
+            "baseline_recall": 0.00021779849283442957,
+            "cache_recall": 8.973297904778498e-05
+          },
+          "fn_insertions": 6,
+          "insertions": 92335,
+          "n": 1661645,
+          "n_attack": 670673,
+          "n_benign": 990972
+        }
+      }
+    },
+    "raw": {
+      "tau": 0.75,
+      "per_seed": {
+        "42": {
+          "tau": 0.75,
+          "benign_skip": 0.8055402372620014,
+          "skip": 0.5259118163025195,
+          "baseline_recall": 0.8102935409655674,
+          "cache_recall": 0.8101897944303708,
+          "loss_pt": 0.010374653519662491,
+          "worst_family": {
+            "family": "DoS attacks-Hulk",
+            "n": 461912,
+            "loss_pt": 0.013154020679262413,
+            "baseline_recall": 0.8736231143594451,
+            "cache_recall": 0.8734915741526524
+          },
+          "fn_insertions": 6,
+          "insertions": 97647,
+          "n": 1661645,
+          "n_attack": 670673,
+          "n_benign": 990972
+        },
+        "3": {
+          "tau": 0.75,
+          "benign_skip": 0.8158320113989094,
+          "skip": 0.5320496255216968,
+          "baseline_recall": 0.722068727979209,
+          "cache_recall": 0.7217078069342288,
+          "loss_pt": 0.03609210449802003,
+          "worst_family": {
+            "family": "DoS attacks-Hulk",
+            "n": 461912,
+            "loss_pt": 0.05049446647845679,
+            "baseline_recall": 0.7455251216681965,
+            "cache_recall": 0.7450201770034119
+          },
+          "fn_insertions": 6,
+          "insertions": 97724,
+          "n": 1661645,
+          "n_attack": 670673,
+          "n_benign": 990972
+        },
+        "5": {
+          "tau": 0.75,
+          "benign_skip": 0.7790082868133509,
+          "skip": 0.5101075620845608,
+          "baseline_recall": 0.8529074526632203,
+          "cache_recall": 0.8528475426921912,
+          "loss_pt": 0.0059909971029115106,
+          "worst_family": {
+            "family": "Infilteration",
+            "n": 68871,
+            "loss_pt": 0.012806551378664459,
+            "baseline_recall": 0.00021779849283442957,
+            "cache_recall": 8.973297904778498e-05
+          },
+          "fn_insertions": 6,
+          "insertions": 96828,
+          "n": 1661645,
+          "n_attack": 670673,
+          "n_benign": 990972
+        }
+      }
+    }
+  }
+}

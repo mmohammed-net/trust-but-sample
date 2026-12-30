@@ -1,0 +1,3479 @@
+{
+  "dataset": "ciciomt2024",
+  "protocol": "CALIBRATION-FREEZE-PROTOCOL-2026-12-27.md",
+  "meta": {
+    "orig_train_n": 182913,
+    "train_n": 127173,
+    "calib_pool_n": 55740,
+    "prob_n": 20000,
+    "tau_stream_n": 35740,
+    "test_n": 100000,
+    "calib_sources": [
+      "MQTT-DDoS-Publish_Flood_train.pcap.csv",
+      "Recon-Ping_Sweep_train.pcap.csv",
+      "TCP_IP-DDoS-ICMP2_train.pcap.csv",
+      "TCP_IP-DDoS-ICMP7_train.pcap.csv",
+      "TCP_IP-DDoS-SYN3_train.pcap.csv",
+      "TCP_IP-DDoS-TCP4_train.pcap.csv",
+      "TCP_IP-DDoS-UDP4_train.pcap.csv",
+      "TCP_IP-DoS-ICMP2_train.pcap.csv",
+      "TCP_IP-DoS-SYN3_train.pcap.csv",
+      "TCP_IP-DoS-TCP3_train.pcap.csv",
+      "TCP_IP-DoS-UDP4_train.pcap.csv"
+    ],
+    "train_labels": {
+      "Benign": 15000,
+      "DDoS": 55000,
+      "DoS": 35000,
+      "MQTT": 15000,
+      "Recon": 7173
+    },
+    "prob_labels": {
+      "Benign": 1794,
+      "DDoS": 8970,
+      "DoS": 7176,
+      "MQTT": 1794,
+      "Recon": 266
+    },
+    "tau_labels": {
+      "Benign": 3206,
+      "DDoS": 16030,
+      "DoS": 12824,
+      "MQTT": 3206,
+      "Recon": 474
+    },
+    "test_labels": {
+      "Benign": 20000,
+      "DDoS": 40000,
+      "DoS": 25000,
+      "MQTT": 5000,
+      "Recon": 5000,
+      "Spoofing": 5000
+    }
+  },
+  "ttl": 1000.0,
+  "p": 0.02,
+  "tau_grid": [
+    0.0,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "seeds": {
+    "42": {
+      "platt_coef_logit": 1.5742410589123363,
+      "platt_intercept": -1.3758249208228261,
+      "calibrated": {
+        "calibration_grid": [
+          {
+            "tau": 0.0,
+            "benign_skip": 0.9158078602620087,
+            "skip": 0.09325629546726356,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9870172742361837,
+            "loss_pt": 0.39460256961947326,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 19.84810126582278,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.18970464135021098
+            },
+            "fn_insertions": 20,
+            "insertions": 218,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.5,
+            "benign_skip": 0.9127510917030568,
+            "skip": 0.08843033016228315,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9896077949222353,
+            "loss_pt": 0.13555050101431432,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.274261603375527,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.3654430379746835
+            },
+            "fn_insertions": 11,
+            "insertions": 190,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.55,
+            "benign_skip": 0.9115283842794759,
+            "skip": 0.08796418578623391,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9897584065900289,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.3757805907172996
+            },
+            "fn_insertions": 10,
+            "insertions": 186,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.6,
+            "benign_skip": 0.9115283842794759,
+            "skip": 0.08785450475657526,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9897584065900289,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.3757805907172996
+            },
+            "fn_insertions": 9,
+            "insertions": 184,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.65,
+            "benign_skip": 0.9112227074235808,
+            "skip": 0.087552881925014,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9897584065900289,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.3757805907172996
+            },
+            "fn_insertions": 7,
+            "insertions": 181,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.7,
+            "benign_skip": 0.91,
+            "skip": 0.08681253497481813,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9897584065900289,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.3757805907172996
+            },
+            "fn_insertions": 7,
+            "insertions": 177,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.75,
+            "benign_skip": 0.91,
+            "skip": 0.08464633463905988,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9897584065900289,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.3757805907172996
+            },
+            "fn_insertions": 5,
+            "insertions": 170,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.8,
+            "benign_skip": 0.9087772925764191,
+            "skip": 0.08360436485730273,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9897584065900289,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.3757805907172996
+            },
+            "fn_insertions": 3,
+            "insertions": 164,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.85,
+            "benign_skip": 0.9072489082969433,
+            "skip": 0.08333016228315612,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9897584065900289,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.3757805907172996
+            },
+            "fn_insertions": 2,
+            "insertions": 156,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.9,
+            "benign_skip": 0.9044978165938864,
+            "skip": 0.08308337996642418,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9897584065900289,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.3757805907172996
+            },
+            "fn_insertions": 2,
+            "insertions": 144,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.95,
+            "benign_skip": 0.8989956331877729,
+            "skip": 0.08409792949076665,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9881016782442983,
+            "loss_pt": 0.28616216880801293,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 3206,
+              "loss_pt": 2.6899563318777187,
+              "baseline_recall": 0.9993761696818465,
+              "cache_recall": 0.9724766063630693
+            },
+            "fn_insertions": 2,
+            "insertions": 132,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.99,
+            "benign_skip": 0.885240174672489,
+            "skip": 0.0801494124230554,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9903006085940862,
+            "loss_pt": 0.06626913382922206,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 3206,
+              "loss_pt": 0.6724890829694297,
+              "baseline_recall": 0.9993761696818465,
+              "cache_recall": 0.9926512788521522
+            },
+            "fn_insertions": 1,
+            "insertions": 101,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          }
+        ],
+        "frozen_tau": 0.0,
+        "calibration_tau_le3pt": 0.0,
+        "calibration_tau_le0p1pt": 0.99,
+        "prob_scores_tau_stream": {
+          "brier": 0.0051414219672041165,
+          "ece10": 0.004535842712643584
+        },
+        "prob_scores_test": {
+          "brier": 0.01349211319891004,
+          "ece10": 0.006168279043373076
+        },
+        "test": {
+          "baseline_tau0": {
+            "tau": 0.0,
+            "benign_skip": 0.920514,
+            "skip": 0.20817159999999998,
+            "baseline_recall": 0.978125,
+            "cache_recall": 0.9673205,
+            "loss_pt": 1.0804499999999995,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 11.368,
+              "baseline_recall": 0.6698,
+              "cache_recall": 0.55612
+            },
+            "fn_insertions": 176,
+            "insertions": 1336,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "frozen": {
+            "tau": 0.0,
+            "benign_skip": 0.920514,
+            "skip": 0.20817159999999998,
+            "baseline_recall": 0.978125,
+            "cache_recall": 0.9673205,
+            "loss_pt": 1.0804499999999995,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 11.368,
+              "baseline_recall": 0.6698,
+              "cache_recall": 0.55612
+            },
+            "fn_insertions": 176,
+            "insertions": 1336,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "fixed_tau0.9": {
+            "tau": 0.9,
+            "benign_skip": 0.906353,
+            "skip": 0.1991066,
+            "baseline_recall": 0.978125,
+            "cache_recall": 0.97005225,
+            "loss_pt": 0.8072750000000073,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 5000,
+              "loss_pt": 9.741200000000006,
+              "baseline_recall": 1.0,
+              "cache_recall": 0.902588
+            },
+            "fn_insertions": 48,
+            "insertions": 929,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          }
+        }
+      },
+      "raw": {
+        "calibration_grid": [
+          {
+            "tau": 0.0,
+            "benign_skip": 0.9158078602620087,
+            "skip": 0.09325629546726356,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9870172742361837,
+            "loss_pt": 0.39460256961947326,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 19.84810126582278,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.18970464135021098
+            },
+            "fn_insertions": 20,
+            "insertions": 218,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.5,
+            "benign_skip": 0.9158078602620087,
+            "skip": 0.09325629546726356,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9870172742361837,
+            "loss_pt": 0.39460256961947326,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 19.84810126582278,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.18970464135021098
+            },
+            "fn_insertions": 20,
+            "insertions": 218,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.55,
+            "benign_skip": 0.9158078602620087,
+            "skip": 0.08949972020145495,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9891559599188542,
+            "loss_pt": 0.1807340013524228,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 5.168776371308015,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.33649789029535865
+            },
+            "fn_insertions": 16,
+            "insertions": 212,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.6,
+            "benign_skip": 0.9145851528384279,
+            "skip": 0.08881421376608842,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9895776725886765,
+            "loss_pt": 0.13856273437019562,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.274261603375527,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.3654430379746835
+            },
+            "fn_insertions": 13,
+            "insertions": 207,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.65,
+            "benign_skip": 0.9142794759825328,
+            "skip": 0.08870453273642978,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9895776725886765,
+            "loss_pt": 0.13856273437019562,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.274261603375527,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.3654430379746835
+            },
+            "fn_insertions": 12,
+            "insertions": 201,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.7,
+            "benign_skip": 0.9130567685589519,
+            "skip": 0.08845775041969782,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9896077949222353,
+            "loss_pt": 0.13555050101431432,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.274261603375527,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.3654430379746835
+            },
+            "fn_insertions": 11,
+            "insertions": 191,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.75,
+            "benign_skip": 0.9115283842794759,
+            "skip": 0.08785450475657526,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9897584065900289,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.3757805907172996
+            },
+            "fn_insertions": 9,
+            "insertions": 185,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.8,
+            "benign_skip": 0.9103056768558951,
+            "skip": 0.08700447677672075,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9897584065900289,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.3757805907172996
+            },
+            "fn_insertions": 7,
+            "insertions": 179,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.85,
+            "benign_skip": 0.9087772925764191,
+            "skip": 0.08407050923335198,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9897584065900289,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.3757805907172996
+            },
+            "fn_insertions": 4,
+            "insertions": 165,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.9,
+            "benign_skip": 0.905414847161572,
+            "skip": 0.08316564073866817,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9897584065900289,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3881856540084388,
+              "cache_recall": 0.3757805907172996
+            },
+            "fn_insertions": 2,
+            "insertions": 147,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.95,
+            "benign_skip": 0.8965502183406113,
+            "skip": 0.0830011191941802,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9882824122456507,
+            "loss_pt": 0.26808876867276954,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 3206,
+              "loss_pt": 2.6899563318777187,
+              "baseline_recall": 0.9993761696818465,
+              "cache_recall": 0.9724766063630693
+            },
+            "fn_insertions": 2,
+            "insertions": 124,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.99,
+            "benign_skip": 0.8760698689956332,
+            "skip": 0.07918970341354224,
+            "baseline_recall": 0.9909632999323784,
+            "cache_recall": 0.9903006085940862,
+            "loss_pt": 0.06626913382922206,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 3206,
+              "loss_pt": 0.6724890829694297,
+              "baseline_recall": 0.9993761696818465,
+              "cache_recall": 0.9926512788521522
+            },
+            "fn_insertions": 0,
+            "insertions": 87,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          }
+        ],
+        "frozen_tau": 0.0,
+        "calibration_tau_le3pt": 0.0,
+        "calibration_tau_le0p1pt": 0.99,
+        "prob_scores_tau_stream": {
+          "brier": 0.006475835354100603,
+          "ece10": 0.011087297146054838
+        },
+        "prob_scores_test": {
+          "brier": 0.015595268777777779,
+          "ece10": 0.014388366666666645
+        },
+        "test": {
+          "baseline_tau0": {
+            "tau": 0.0,
+            "benign_skip": 0.920514,
+            "skip": 0.20817159999999998,
+            "baseline_recall": 0.978125,
+            "cache_recall": 0.9673205,
+            "loss_pt": 1.0804499999999995,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 11.368,
+              "baseline_recall": 0.6698,
+              "cache_recall": 0.55612
+            },
+            "fn_insertions": 176,
+            "insertions": 1336,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "frozen": {
+            "tau": 0.0,
+            "benign_skip": 0.920514,
+            "skip": 0.20817159999999998,
+            "baseline_recall": 0.978125,
+            "cache_recall": 0.9673205,
+            "loss_pt": 1.0804499999999995,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 11.368,
+              "baseline_recall": 0.6698,
+              "cache_recall": 0.55612
+            },
+            "fn_insertions": 176,
+            "insertions": 1336,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "fixed_tau0.9": {
+            "tau": 0.9,
+            "benign_skip": 0.906941,
+            "skip": 0.1994398,
+            "baseline_recall": 0.978125,
+            "cache_recall": 0.96997875,
+            "loss_pt": 0.8146250000000022,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 5000,
+              "loss_pt": 9.741200000000006,
+              "baseline_recall": 1.0,
+              "cache_recall": 0.902588
+            },
+            "fn_insertions": 50,
+            "insertions": 949,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          }
+        }
+      },
+      "runtime_seconds": 38.94279193878174
+    },
+    "3": {
+      "platt_coef_logit": 1.6431187682189612,
+      "platt_intercept": -1.3534504439710482,
+      "calibrated": {
+        "calibration_grid": [
+          {
+            "tau": 0.0,
+            "benign_skip": 0.9158078602620087,
+            "skip": 0.09336597649692222,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9868838753304235,
+            "loss_pt": 0.3433946025696244,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 16.333333333333336,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.18054852320675105
+            },
+            "fn_insertions": 20,
+            "insertions": 217,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.5,
+            "benign_skip": 0.9133624454148472,
+            "skip": 0.08851259093452714,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9888719493453003,
+            "loss_pt": 0.14458720108194711,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.6877637130801713,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.3170042194092827
+            },
+            "fn_insertions": 11,
+            "insertions": 193,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.55,
+            "benign_skip": 0.9127510917030568,
+            "skip": 0.08799160604364857,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9891129280137702,
+            "loss_pt": 0.12048933423496333,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.4472573839662495,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.3294092827004219
+            },
+            "fn_insertions": 10,
+            "insertions": 186,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.6,
+            "benign_skip": 0.9121397379912664,
+            "skip": 0.0869770565193061,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9891129280137702,
+            "loss_pt": 0.12048933423496333,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.4472573839662495,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.3294092827004219
+            },
+            "fn_insertions": 7,
+            "insertions": 182,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.65,
+            "benign_skip": 0.9112227074235808,
+            "skip": 0.08492053721320648,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9890828056802115,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.4472573839662495,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.3294092827004219
+            },
+            "fn_insertions": 6,
+            "insertions": 179,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.7,
+            "benign_skip": 0.9109170305676856,
+            "skip": 0.08489311695579183,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9890828056802115,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.4472573839662495,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.3294092827004219
+            },
+            "fn_insertions": 4,
+            "insertions": 174,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.75,
+            "benign_skip": 0.9109170305676856,
+            "skip": 0.0843447118074986,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9890828056802115,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.4472573839662495,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.3294092827004219
+            },
+            "fn_insertions": 3,
+            "insertions": 172,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.8,
+            "benign_skip": 0.9109170305676856,
+            "skip": 0.08365920537213206,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9890828056802115,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.4472573839662495,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.3294092827004219
+            },
+            "fn_insertions": 2,
+            "insertions": 166,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.85,
+            "benign_skip": 0.9081659388646288,
+            "skip": 0.08341242305540011,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9890828056802115,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.4472573839662495,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.3294092827004219
+            },
+            "fn_insertions": 2,
+            "insertions": 157,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.9,
+            "benign_skip": 0.9063318777292577,
+            "skip": 0.08324790151091215,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9890828056802115,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.4472573839662495,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.3294092827004219
+            },
+            "fn_insertions": 2,
+            "insertions": 150,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.95,
+            "benign_skip": 0.9011353711790393,
+            "skip": 0.0827817571348629,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9890828056802115,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.4472573839662495,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.3294092827004219
+            },
+            "fn_insertions": 2,
+            "insertions": 137,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.99,
+            "benign_skip": 0.8879912663755458,
+            "skip": 0.08056071628427532,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9893237843486814,
+            "loss_pt": 0.09940370074383864,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 3206,
+              "loss_pt": 1.00873362445415,
+              "baseline_recall": 0.9993761696818465,
+              "cache_recall": 0.989288833437305
+            },
+            "fn_insertions": 0,
+            "insertions": 101,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          }
+        ],
+        "frozen_tau": 0.0,
+        "calibration_tau_le3pt": 0.0,
+        "calibration_tau_le0p1pt": 0.99,
+        "prob_scores_tau_stream": {
+          "brier": 0.004764344807999302,
+          "ece10": 0.003722757750008641
+        },
+        "prob_scores_test": {
+          "brier": 0.013136131996747945,
+          "ece10": 0.005922544496308731
+        },
+        "test": {
+          "baseline_tau0": {
+            "tau": 0.0,
+            "benign_skip": 0.920465,
+            "skip": 0.20969059999999998,
+            "baseline_recall": 0.9780875,
+            "cache_recall": 0.9653229999999999,
+            "loss_pt": 1.2764500000000067,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 13.916000000000006,
+              "baseline_recall": 0.6696,
+              "cache_recall": 0.5304399999999999
+            },
+            "fn_insertions": 183,
+            "insertions": 1345,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "frozen": {
+            "tau": 0.0,
+            "benign_skip": 0.920465,
+            "skip": 0.20969059999999998,
+            "baseline_recall": 0.9780875,
+            "cache_recall": 0.9653229999999999,
+            "loss_pt": 1.2764500000000067,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 13.916000000000006,
+              "baseline_recall": 0.6696,
+              "cache_recall": 0.5304399999999999
+            },
+            "fn_insertions": 183,
+            "insertions": 1345,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "fixed_tau0.9": {
+            "tau": 0.9,
+            "benign_skip": 0.907088,
+            "skip": 0.199528,
+            "baseline_recall": 0.9780875,
+            "cache_recall": 0.96976975,
+            "loss_pt": 0.8317750000000013,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 5000,
+              "loss_pt": 9.741200000000006,
+              "baseline_recall": 1.0,
+              "cache_recall": 0.902588
+            },
+            "fn_insertions": 48,
+            "insertions": 947,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          }
+        }
+      },
+      "raw": {
+        "calibration_grid": [
+          {
+            "tau": 0.0,
+            "benign_skip": 0.9158078602620087,
+            "skip": 0.09336597649692222,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9868838753304235,
+            "loss_pt": 0.3433946025696244,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 16.333333333333336,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.18054852320675105
+            },
+            "fn_insertions": 20,
+            "insertions": 217,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.5,
+            "benign_skip": 0.9158078602620087,
+            "skip": 0.09336597649692222,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9868838753304235,
+            "loss_pt": 0.3433946025696244,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 16.333333333333336,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.18054852320675105
+            },
+            "fn_insertions": 20,
+            "insertions": 217,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.55,
+            "benign_skip": 0.9155021834061136,
+            "skip": 0.08900615556799105,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9888418270117415,
+            "loss_pt": 0.14759943443782841,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.8945147679324936,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.3149367088607595
+            },
+            "fn_insertions": 16,
+            "insertions": 212,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.6,
+            "benign_skip": 0.9145851528384279,
+            "skip": 0.08881421376608842,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9888418270117415,
+            "loss_pt": 0.14759943443782841,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.8945147679324936,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.3149367088607595
+            },
+            "fn_insertions": 15,
+            "insertions": 209,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.65,
+            "benign_skip": 0.9145851528384279,
+            "skip": 0.08873195299384444,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9888418270117415,
+            "loss_pt": 0.14759943443782841,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.8945147679324936,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.3149367088607595
+            },
+            "fn_insertions": 12,
+            "insertions": 204,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.7,
+            "benign_skip": 0.9133624454148472,
+            "skip": 0.08851259093452714,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9888719493453003,
+            "loss_pt": 0.14458720108194711,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.6877637130801713,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.3170042194092827
+            },
+            "fn_insertions": 11,
+            "insertions": 192,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.75,
+            "benign_skip": 0.9121397379912664,
+            "skip": 0.0869770565193061,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9891129280137702,
+            "loss_pt": 0.12048933423496333,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.4472573839662495,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.3294092827004219
+            },
+            "fn_insertions": 7,
+            "insertions": 182,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.8,
+            "benign_skip": 0.9109170305676856,
+            "skip": 0.08489311695579183,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9890828056802115,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.4472573839662495,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.3294092827004219
+            },
+            "fn_insertions": 4,
+            "insertions": 173,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.85,
+            "benign_skip": 0.9087772925764191,
+            "skip": 0.08346726357022943,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9890828056802115,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.4472573839662495,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.3294092827004219
+            },
+            "fn_insertions": 2,
+            "insertions": 163,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.9,
+            "benign_skip": 0.9063318777292577,
+            "skip": 0.08324790151091215,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9890828056802115,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.4472573839662495,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.3294092827004219
+            },
+            "fn_insertions": 2,
+            "insertions": 150,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.95,
+            "benign_skip": 0.8953275109170306,
+            "skip": 0.08226077224398434,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9890828056802115,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.4472573839662495,
+              "baseline_recall": 0.3438818565400844,
+              "cache_recall": 0.3294092827004219
+            },
+            "fn_insertions": 2,
+            "insertions": 126,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.99,
+            "benign_skip": 0.8785152838427948,
+            "skip": 0.07940906547285953,
+            "baseline_recall": 0.9903178213561198,
+            "cache_recall": 0.9896551300178275,
+            "loss_pt": 0.06626913382923316,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 3206,
+              "loss_pt": 0.6724890829694297,
+              "baseline_recall": 0.9993761696818465,
+              "cache_recall": 0.9926512788521522
+            },
+            "fn_insertions": 0,
+            "insertions": 91,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          }
+        ],
+        "frozen_tau": 0.0,
+        "calibration_tau_le3pt": 0.0,
+        "calibration_tau_le0p1pt": 0.99,
+        "prob_scores_tau_stream": {
+          "brier": 0.006245767269787975,
+          "ece10": 0.011065006528632727
+        },
+        "prob_scores_test": {
+          "brier": 0.015408999111111111,
+          "ece10": 0.014253399999999998
+        },
+        "test": {
+          "baseline_tau0": {
+            "tau": 0.0,
+            "benign_skip": 0.920465,
+            "skip": 0.20969059999999998,
+            "baseline_recall": 0.9780875,
+            "cache_recall": 0.9653229999999999,
+            "loss_pt": 1.2764500000000067,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 13.916000000000006,
+              "baseline_recall": 0.6696,
+              "cache_recall": 0.5304399999999999
+            },
+            "fn_insertions": 183,
+            "insertions": 1345,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "frozen": {
+            "tau": 0.0,
+            "benign_skip": 0.920465,
+            "skip": 0.20969059999999998,
+            "baseline_recall": 0.9780875,
+            "cache_recall": 0.9653229999999999,
+            "loss_pt": 1.2764500000000067,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 13.916000000000006,
+              "baseline_recall": 0.6696,
+              "cache_recall": 0.5304399999999999
+            },
+            "fn_insertions": 183,
+            "insertions": 1345,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "fixed_tau0.9": {
+            "tau": 0.9,
+            "benign_skip": 0.907088,
+            "skip": 0.199528,
+            "baseline_recall": 0.9780875,
+            "cache_recall": 0.96976975,
+            "loss_pt": 0.8317750000000013,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 5000,
+              "loss_pt": 9.741200000000006,
+              "baseline_recall": 1.0,
+              "cache_recall": 0.902588
+            },
+            "fn_insertions": 48,
+            "insertions": 947,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          }
+        }
+      },
+      "runtime_seconds": 38.22114562988281
+    },
+    "5": {
+      "platt_coef_logit": 1.5189560815979357,
+      "platt_intercept": -1.3959201751246286,
+      "calibrated": {
+        "calibration_grid": [
+          {
+            "tau": 0.0,
+            "benign_skip": 0.9164192139737991,
+            "skip": 0.09457246782316732,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9855492715313211,
+            "loss_pt": 0.43074936988996004,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 21.70886075949367,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.09725738396624473
+            },
+            "fn_insertions": 22,
+            "insertions": 220,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.5,
+            "benign_skip": 0.9124454148471616,
+            "skip": 0.08845775041969782,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9884711378865186,
+            "loss_pt": 0.13856273437020672,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.274261603375527,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.29160337552742616
+            },
+            "fn_insertions": 11,
+            "insertions": 190,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.55,
+            "benign_skip": 0.9124454148471616,
+            "skip": 0.0880464465584779,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9886819942214299,
+            "loss_pt": 0.11747710087908203,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.3019409282700422
+            },
+            "fn_insertions": 11,
+            "insertions": 188,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.6,
+            "benign_skip": 0.9115283842794759,
+            "skip": 0.08793676552881924,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9886819942214299,
+            "loss_pt": 0.11747710087908203,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.3019409282700422
+            },
+            "fn_insertions": 10,
+            "insertions": 183,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.65,
+            "benign_skip": 0.9112227074235808,
+            "skip": 0.08779966424174594,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9886518718878712,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.3019409282700422
+            },
+            "fn_insertions": 7,
+            "insertions": 178,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.7,
+            "benign_skip": 0.9106113537117904,
+            "skip": 0.08475601566871852,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9886518718878712,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.3019409282700422
+            },
+            "fn_insertions": 5,
+            "insertions": 172,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.75,
+            "benign_skip": 0.91,
+            "skip": 0.08464633463905988,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9886518718878712,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.3019409282700422
+            },
+            "fn_insertions": 5,
+            "insertions": 171,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.8,
+            "benign_skip": 0.9078602620087336,
+            "skip": 0.08445439283715725,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9886518718878712,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.3019409282700422
+            },
+            "fn_insertions": 4,
+            "insertions": 165,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.85,
+            "benign_skip": 0.9066375545851528,
+            "skip": 0.08341242305540011,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9886518718878712,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.3019409282700422
+            },
+            "fn_insertions": 3,
+            "insertions": 156,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.9,
+            "benign_skip": 0.9023580786026201,
+            "skip": 0.08289143816452153,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9886518718878712,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.3019409282700422
+            },
+            "fn_insertions": 2,
+            "insertions": 140,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.95,
+            "benign_skip": 0.8986899563318778,
+            "skip": 0.08256239507554561,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9886518718878712,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.3019409282700422
+            },
+            "fn_insertions": 2,
+            "insertions": 127,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.99,
+            "benign_skip": 0.886768558951965,
+            "skip": 0.08028651371012871,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9891940738919284,
+            "loss_pt": 0.06626913382923316,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 3206,
+              "loss_pt": 0.6724890829694297,
+              "baseline_recall": 0.9993761696818465,
+              "cache_recall": 0.9926512788521522
+            },
+            "fn_insertions": 1,
+            "insertions": 101,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          }
+        ],
+        "frozen_tau": 0.0,
+        "calibration_tau_le3pt": 0.0,
+        "calibration_tau_le0p1pt": 0.99,
+        "prob_scores_tau_stream": {
+          "brier": 0.005456388188387957,
+          "ece10": 0.004309543736358645
+        },
+        "prob_scores_test": {
+          "brier": 0.013136881728252893,
+          "ece10": 0.004896871818649868
+        },
+        "test": {
+          "baseline_tau0": {
+            "tau": 0.0,
+            "benign_skip": 0.920465,
+            "skip": 0.20887719999999999,
+            "baseline_recall": 0.9776875,
+            "cache_recall": 0.96635625,
+            "loss_pt": 1.1331250000000015,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 12.347999999999992,
+              "baseline_recall": 0.6628,
+              "cache_recall": 0.53932
+            },
+            "fn_insertions": 181,
+            "insertions": 1341,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "frozen": {
+            "tau": 0.0,
+            "benign_skip": 0.920465,
+            "skip": 0.20887719999999999,
+            "baseline_recall": 0.9776875,
+            "cache_recall": 0.96635625,
+            "loss_pt": 1.1331250000000015,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 12.347999999999992,
+              "baseline_recall": 0.6628,
+              "cache_recall": 0.53932
+            },
+            "fn_insertions": 181,
+            "insertions": 1341,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "fixed_tau0.9": {
+            "tau": 0.9,
+            "benign_skip": 0.904834,
+            "skip": 0.19843039999999998,
+            "baseline_recall": 0.9776875,
+            "cache_recall": 0.96976175,
+            "loss_pt": 0.7925750000000065,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 5000,
+              "loss_pt": 9.741200000000006,
+              "baseline_recall": 1.0,
+              "cache_recall": 0.902588
+            },
+            "fn_insertions": 43,
+            "insertions": 886,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          }
+        }
+      },
+      "raw": {
+        "calibration_grid": [
+          {
+            "tau": 0.0,
+            "benign_skip": 0.9164192139737991,
+            "skip": 0.09457246782316732,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9855492715313211,
+            "loss_pt": 0.43074936988996004,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 21.70886075949367,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.09725738396624473
+            },
+            "fn_insertions": 22,
+            "insertions": 220,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.5,
+            "benign_skip": 0.9164192139737991,
+            "skip": 0.09457246782316732,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9855492715313211,
+            "loss_pt": 0.43074936988996004,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 21.70886075949367,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.09725738396624473
+            },
+            "fn_insertions": 22,
+            "insertions": 220,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.55,
+            "benign_skip": 0.9151965065502183,
+            "skip": 0.0933111359820929,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9867541648736706,
+            "loss_pt": 0.3102600356550078,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 14.059071729957806,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.17375527426160337
+            },
+            "fn_insertions": 19,
+            "insertions": 215,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.6,
+            "benign_skip": 0.9145851528384279,
+            "skip": 0.08939003917179632,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9882904038851663,
+            "loss_pt": 0.156636134505439,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 3.5147679324894487,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.27919831223628694
+            },
+            "fn_insertions": 16,
+            "insertions": 209,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.65,
+            "benign_skip": 0.9145851528384279,
+            "skip": 0.0887593732512591,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9884711378865186,
+            "loss_pt": 0.13856273437020672,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.274261603375527,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.29160337552742616
+            },
+            "fn_insertions": 12,
+            "insertions": 199,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.7,
+            "benign_skip": 0.9130567685589519,
+            "skip": 0.08851259093452714,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9884711378865186,
+            "loss_pt": 0.13856273437020672,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.274261603375527,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.29160337552742616
+            },
+            "fn_insertions": 11,
+            "insertions": 191,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.75,
+            "benign_skip": 0.9121397379912664,
+            "skip": 0.08799160604364857,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9886819942214299,
+            "loss_pt": 0.11747710087908203,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.3019409282700422
+            },
+            "fn_insertions": 11,
+            "insertions": 187,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.8,
+            "benign_skip": 0.9112227074235808,
+            "skip": 0.087552881925014,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9886518718878712,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.3019409282700422
+            },
+            "fn_insertions": 6,
+            "insertions": 177,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.85,
+            "benign_skip": 0.9090829694323145,
+            "skip": 0.0845640738668159,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9886518718878712,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.3019409282700422
+            },
+            "fn_insertions": 4,
+            "insertions": 168,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.9,
+            "benign_skip": 0.9060262008733624,
+            "skip": 0.08322048125349749,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9886518718878712,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.3019409282700422
+            },
+            "fn_insertions": 2,
+            "insertions": 149,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.95,
+            "benign_skip": 0.8974672489082969,
+            "skip": 0.08245271404588696,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9886518718878712,
+            "loss_pt": 0.12048933423495223,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.2405063291139218,
+              "baseline_recall": 0.3143459915611814,
+              "cache_recall": 0.3019409282700422
+            },
+            "fn_insertions": 2,
+            "insertions": 125,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.99,
+            "benign_skip": 0.8797379912663755,
+            "skip": 0.07965584778959149,
+            "baseline_recall": 0.9898567652302207,
+            "cache_recall": 0.9891940738919284,
+            "loss_pt": 0.06626913382923316,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 3206,
+              "loss_pt": 0.6724890829694297,
+              "baseline_recall": 0.9993761696818465,
+              "cache_recall": 0.9926512788521522
+            },
+            "fn_insertions": 1,
+            "insertions": 90,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          }
+        ],
+        "frozen_tau": 0.0,
+        "calibration_tau_le3pt": 0.0,
+        "calibration_tau_le0p1pt": 0.99,
+        "prob_scores_tau_stream": {
+          "brier": 0.006775623328980911,
+          "ece10": 0.010903562768140269
+        },
+        "prob_scores_test": {
+          "brier": 0.015528111888888887,
+          "ece10": 0.014392033333333318
+        },
+        "test": {
+          "baseline_tau0": {
+            "tau": 0.0,
+            "benign_skip": 0.920465,
+            "skip": 0.20887719999999999,
+            "baseline_recall": 0.9776875,
+            "cache_recall": 0.96635625,
+            "loss_pt": 1.1331250000000015,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 12.347999999999992,
+              "baseline_recall": 0.6628,
+              "cache_recall": 0.53932
+            },
+            "fn_insertions": 181,
+            "insertions": 1341,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "frozen": {
+            "tau": 0.0,
+            "benign_skip": 0.920465,
+            "skip": 0.20887719999999999,
+            "baseline_recall": 0.9776875,
+            "cache_recall": 0.96635625,
+            "loss_pt": 1.1331250000000015,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 12.347999999999992,
+              "baseline_recall": 0.6628,
+              "cache_recall": 0.53932
+            },
+            "fn_insertions": 181,
+            "insertions": 1341,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "fixed_tau0.9": {
+            "tau": 0.9,
+            "benign_skip": 0.906794,
+            "skip": 0.1990282,
+            "baseline_recall": 0.9776875,
+            "cache_recall": 0.96976175,
+            "loss_pt": 0.7925750000000065,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 5000,
+              "loss_pt": 9.741200000000006,
+              "baseline_recall": 1.0,
+              "cache_recall": 0.902588
+            },
+            "fn_insertions": 48,
+            "insertions": 936,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          }
+        }
+      },
+      "runtime_seconds": 37.68720078468323
+    },
+    "10": {
+      "platt_coef_logit": 1.5392611570887826,
+      "platt_intercept": -1.3451691387843476,
+      "calibrated": {
+        "calibration_grid": [
+          {
+            "tau": 0.0,
+            "benign_skip": 0.9164192139737991,
+            "skip": 0.09361275881365416,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.9866803958935267,
+            "loss_pt": 0.40062703633122476,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 20.261603375527425,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.16658227848101265
+            },
+            "fn_insertions": 20,
+            "insertions": 219,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.5,
+            "benign_skip": 0.9130567685589519,
+            "skip": 0.08843033016228315,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.9892709165795782,
+            "loss_pt": 0.14157496772607692,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.894514767932488,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.34025316455696203
+            },
+            "fn_insertions": 11,
+            "insertions": 190,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.55,
+            "benign_skip": 0.9124454148471616,
+            "skip": 0.08832064913262451,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.9892709165795782,
+            "loss_pt": 0.14157496772607692,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.894514767932488,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.34025316455696203
+            },
+            "fn_insertions": 11,
+            "insertions": 187,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.6,
+            "benign_skip": 0.9115283842794759,
+            "skip": 0.0878270844991606,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.989421528247372,
+            "loss_pt": 0.12651380094670373,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.654008438818566,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.35265822784810125
+            },
+            "fn_insertions": 9,
+            "insertions": 183,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.65,
+            "benign_skip": 0.9112227074235808,
+            "skip": 0.08752546166759932,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.989421528247372,
+            "loss_pt": 0.12651380094670373,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.654008438818566,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.35265822784810125
+            },
+            "fn_insertions": 7,
+            "insertions": 180,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.7,
+            "benign_skip": 0.9109170305676856,
+            "skip": 0.08557862339115836,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.989421528247372,
+            "loss_pt": 0.12651380094670373,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.654008438818566,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.35265822784810125
+            },
+            "fn_insertions": 7,
+            "insertions": 176,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.75,
+            "benign_skip": 0.9106113537117904,
+            "skip": 0.08486569669837717,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.989421528247372,
+            "loss_pt": 0.12651380094670373,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.654008438818566,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.35265822784810125
+            },
+            "fn_insertions": 4,
+            "insertions": 169,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.8,
+            "benign_skip": 0.9096943231441047,
+            "skip": 0.08387856743144936,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.989421528247372,
+            "loss_pt": 0.12651380094670373,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.654008438818566,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.35265822784810125
+            },
+            "fn_insertions": 3,
+            "insertions": 165,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.85,
+            "benign_skip": 0.906943231441048,
+            "skip": 0.08330274202574146,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.989421528247372,
+            "loss_pt": 0.12651380094670373,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.654008438818566,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.35265822784810125
+            },
+            "fn_insertions": 2,
+            "insertions": 157,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.9,
+            "benign_skip": 0.9038864628820961,
+            "skip": 0.08302853945159486,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.989421528247372,
+            "loss_pt": 0.12651380094670373,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.654008438818566,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.35265822784810125
+            },
+            "fn_insertions": 2,
+            "insertions": 145,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.95,
+            "benign_skip": 0.8983842794759824,
+            "skip": 0.08253497481813095,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.989421528247372,
+            "loss_pt": 0.12651380094670373,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.654008438818566,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.35265822784810125
+            },
+            "fn_insertions": 2,
+            "insertions": 131,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.99,
+            "benign_skip": 0.8843231441048034,
+            "skip": 0.0799300503637381,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.9900239749185467,
+            "loss_pt": 0.06626913382923316,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 3206,
+              "loss_pt": 0.6724890829694297,
+              "baseline_recall": 0.9993761696818465,
+              "cache_recall": 0.9926512788521522
+            },
+            "fn_insertions": 0,
+            "insertions": 97,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          }
+        ],
+        "frozen_tau": 0.0,
+        "calibration_tau_le3pt": 0.0,
+        "calibration_tau_le0p1pt": 0.99,
+        "prob_scores_tau_stream": {
+          "brier": 0.005211939308551816,
+          "ece10": 0.003925756077027175
+        },
+        "prob_scores_test": {
+          "brier": 0.01279518901202589,
+          "ece10": 0.004655328525880746
+        },
+        "test": {
+          "baseline_tau0": {
+            "tau": 0.0,
+            "benign_skip": 0.920269,
+            "skip": 0.20791679999999998,
+            "baseline_recall": 0.9785625,
+            "cache_recall": 0.96762325,
+            "loss_pt": 1.0939249999999956,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 10.858400000000001,
+              "baseline_recall": 0.6762,
+              "cache_recall": 0.567616
+            },
+            "fn_insertions": 173,
+            "insertions": 1339,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "frozen": {
+            "tau": 0.0,
+            "benign_skip": 0.920269,
+            "skip": 0.20791679999999998,
+            "baseline_recall": 0.9785625,
+            "cache_recall": 0.96762325,
+            "loss_pt": 1.0939249999999956,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 10.858400000000001,
+              "baseline_recall": 0.6762,
+              "cache_recall": 0.567616
+            },
+            "fn_insertions": 173,
+            "insertions": 1339,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "fixed_tau0.9": {
+            "tau": 0.9,
+            "benign_skip": 0.9053239999999999,
+            "skip": 0.1981364,
+            "baseline_recall": 0.9785625,
+            "cache_recall": 0.9704285,
+            "loss_pt": 0.8133999999999975,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 5000,
+              "loss_pt": 9.741200000000006,
+              "baseline_recall": 1.0,
+              "cache_recall": 0.902588
+            },
+            "fn_insertions": 45,
+            "insertions": 911,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          }
+        }
+      },
+      "raw": {
+        "calibration_grid": [
+          {
+            "tau": 0.0,
+            "benign_skip": 0.9164192139737991,
+            "skip": 0.09361275881365416,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.9866803958935267,
+            "loss_pt": 0.40062703633122476,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 20.261603375527425,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.16658227848101265
+            },
+            "fn_insertions": 20,
+            "insertions": 219,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.5,
+            "benign_skip": 0.9164192139737991,
+            "skip": 0.09361275881365416,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.9866803958935267,
+            "loss_pt": 0.40062703633122476,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 20.261603375527425,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.16658227848101265
+            },
+            "fn_insertions": 20,
+            "insertions": 219,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.55,
+            "benign_skip": 0.9155021834061136,
+            "skip": 0.08985618354784555,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.9885479805741685,
+            "loss_pt": 0.21386856826705047,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 7.443037974683541,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.2947679324894515
+            },
+            "fn_insertions": 17,
+            "insertions": 213,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.6,
+            "benign_skip": 0.9145851528384279,
+            "skip": 0.08881421376608842,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.9892106719124608,
+            "loss_pt": 0.1475994344378173,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.894514767932488,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.34025316455696203
+            },
+            "fn_insertions": 14,
+            "insertions": 207,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.65,
+            "benign_skip": 0.9136681222707423,
+            "skip": 0.08870453273642978,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.9891504272453433,
+            "loss_pt": 0.1536239011495688,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.894514767932488,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.34025316455696203
+            },
+            "fn_insertions": 12,
+            "insertions": 202,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.7,
+            "benign_skip": 0.9133624454148472,
+            "skip": 0.08851259093452714,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.9892106719124608,
+            "loss_pt": 0.1475994344378173,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.894514767932488,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.34025316455696203
+            },
+            "fn_insertions": 11,
+            "insertions": 191,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.75,
+            "benign_skip": 0.9121397379912664,
+            "skip": 0.08793676552881924,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.9894516505809308,
+            "loss_pt": 0.12350156759082243,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.654008438818566,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.35265822784810125
+            },
+            "fn_insertions": 11,
+            "insertions": 186,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.8,
+            "benign_skip": 0.9109170305676856,
+            "skip": 0.08703189703413541,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.989421528247372,
+            "loss_pt": 0.12651380094670373,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.654008438818566,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.35265822784810125
+            },
+            "fn_insertions": 7,
+            "insertions": 177,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.85,
+            "benign_skip": 0.9096943231441047,
+            "skip": 0.08401566871852266,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.989421528247372,
+            "loss_pt": 0.12651380094670373,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.654008438818566,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.35265822784810125
+            },
+            "fn_insertions": 3,
+            "insertions": 166,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.9,
+            "benign_skip": 0.9048034934497816,
+            "skip": 0.08311080022383883,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.989421528247372,
+            "loss_pt": 0.12651380094670373,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.654008438818566,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.35265822784810125
+            },
+            "fn_insertions": 2,
+            "insertions": 149,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.95,
+            "benign_skip": 0.8965502183406113,
+            "skip": 0.08237045327364298,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.989421528247372,
+            "loss_pt": 0.12651380094670373,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.654008438818566,
+              "baseline_recall": 0.3691983122362869,
+              "cache_recall": 0.35265822784810125
+            },
+            "fn_insertions": 2,
+            "insertions": 127,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.99,
+            "benign_skip": 0.8800436681222706,
+            "skip": 0.07954616675993285,
+            "baseline_recall": 0.990686666256839,
+            "cache_recall": 0.9900239749185467,
+            "loss_pt": 0.06626913382923316,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 3206,
+              "loss_pt": 0.6724890829694297,
+              "baseline_recall": 0.9993761696818465,
+              "cache_recall": 0.9926512788521522
+            },
+            "fn_insertions": 0,
+            "insertions": 92,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          }
+        ],
+        "frozen_tau": 0.0,
+        "calibration_tau_le3pt": 0.0,
+        "calibration_tau_le0p1pt": 0.99,
+        "prob_scores_tau_stream": {
+          "brier": 0.006431761798171984,
+          "ece10": 0.010320369334079465
+        },
+        "prob_scores_test": {
+          "brier": 0.015090569333333335,
+          "ece10": 0.014022400000000008
+        },
+        "test": {
+          "baseline_tau0": {
+            "tau": 0.0,
+            "benign_skip": 0.920269,
+            "skip": 0.20791679999999998,
+            "baseline_recall": 0.9785625,
+            "cache_recall": 0.96762325,
+            "loss_pt": 1.0939249999999956,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 10.858400000000001,
+              "baseline_recall": 0.6762,
+              "cache_recall": 0.567616
+            },
+            "fn_insertions": 173,
+            "insertions": 1339,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "frozen": {
+            "tau": 0.0,
+            "benign_skip": 0.920269,
+            "skip": 0.20791679999999998,
+            "baseline_recall": 0.9785625,
+            "cache_recall": 0.96762325,
+            "loss_pt": 1.0939249999999956,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 10.858400000000001,
+              "baseline_recall": 0.6762,
+              "cache_recall": 0.567616
+            },
+            "fn_insertions": 173,
+            "insertions": 1339,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "fixed_tau0.9": {
+            "tau": 0.9,
+            "benign_skip": 0.9066960000000001,
+            "skip": 0.1988224,
+            "baseline_recall": 0.9785625,
+            "cache_recall": 0.970404,
+            "loss_pt": 0.8158499999999957,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 5000,
+              "loss_pt": 9.741200000000006,
+              "baseline_recall": 1.0,
+              "cache_recall": 0.902588
+            },
+            "fn_insertions": 48,
+            "insertions": 943,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          }
+        }
+      },
+      "runtime_seconds": 38.730345487594604
+    },
+    "11": {
+      "platt_coef_logit": 1.5884740975809541,
+      "platt_intercept": -1.4190636263222889,
+      "calibrated": {
+        "calibration_grid": [
+          {
+            "tau": 0.0,
+            "benign_skip": 0.9164192139737991,
+            "skip": 0.09369501958589815,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9865500706952726,
+            "loss_pt": 0.3644802360607491,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 17.160337552742615,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.16594936708860758
+            },
+            "fn_insertions": 21,
+            "insertions": 219,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.5,
+            "benign_skip": 0.9124454148471616,
+            "skip": 0.08840290990486849,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9887791233786193,
+            "loss_pt": 0.14157496772607692,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.894514767932488,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.30860759493670886
+            },
+            "fn_insertions": 11,
+            "insertions": 188,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.55,
+            "benign_skip": 0.9121397379912664,
+            "skip": 0.08834806939003917,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9887791233786193,
+            "loss_pt": 0.14157496772607692,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.894514767932488,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.30860759493670886
+            },
+            "fn_insertions": 11,
+            "insertions": 188,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.6,
+            "benign_skip": 0.9121397379912664,
+            "skip": 0.08788192501398992,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9889899797135304,
+            "loss_pt": 0.12048933423496333,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.447257383966244,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.3230801687763713
+            },
+            "fn_insertions": 9,
+            "insertions": 185,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.65,
+            "benign_skip": 0.9109170305676856,
+            "skip": 0.08708673754896475,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9889598573799717,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.447257383966244,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.3230801687763713
+            },
+            "fn_insertions": 7,
+            "insertions": 178,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.7,
+            "benign_skip": 0.9106113537117904,
+            "skip": 0.08486569669837717,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9889598573799717,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.447257383966244,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.3230801687763713
+            },
+            "fn_insertions": 4,
+            "insertions": 173,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.75,
+            "benign_skip": 0.9106113537117904,
+            "skip": 0.08486569669837717,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9889598573799717,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.447257383966244,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.3230801687763713
+            },
+            "fn_insertions": 4,
+            "insertions": 170,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.8,
+            "benign_skip": 0.908471615720524,
+            "skip": 0.08365920537213206,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9889598573799717,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.447257383966244,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.3230801687763713
+            },
+            "fn_insertions": 3,
+            "insertions": 165,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.85,
+            "benign_skip": 0.9066375545851528,
+            "skip": 0.0832753217683268,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9889598573799717,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.447257383966244,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.3230801687763713
+            },
+            "fn_insertions": 2,
+            "insertions": 154,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.9,
+            "benign_skip": 0.9041921397379913,
+            "skip": 0.08305595970900952,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9889598573799717,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.447257383966244,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.3230801687763713
+            },
+            "fn_insertions": 2,
+            "insertions": 144,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.95,
+            "benign_skip": 0.8996069868995633,
+            "skip": 0.08264465584778959,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9889598573799717,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.447257383966244,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.3230801687763713
+            },
+            "fn_insertions": 2,
+            "insertions": 129,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.99,
+            "benign_skip": 0.8831004366812227,
+            "skip": 0.07982036933407946,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9895321817175877,
+            "loss_pt": 0.06626913382923316,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 3206,
+              "loss_pt": 0.6724890829694297,
+              "baseline_recall": 0.9993761696818465,
+              "cache_recall": 0.9926512788521522
+            },
+            "fn_insertions": 0,
+            "insertions": 100,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          }
+        ],
+        "frozen_tau": 0.0,
+        "calibration_tau_le3pt": 0.0,
+        "calibration_tau_le0p1pt": 0.99,
+        "prob_scores_tau_stream": {
+          "brier": 0.005229338760253108,
+          "ece10": 0.0038564978868461594
+        },
+        "prob_scores_test": {
+          "brier": 0.013144008022192958,
+          "ece10": 0.005696331072726605
+        },
+        "test": {
+          "baseline_tau0": {
+            "tau": 0.0,
+            "benign_skip": 0.9202199999999999,
+            "skip": 0.208397,
+            "baseline_recall": 0.9781,
+            "cache_recall": 0.96691575,
+            "loss_pt": 1.1184250000000007,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 11.368,
+              "baseline_recall": 0.669,
+              "cache_recall": 0.55532
+            },
+            "fn_insertions": 180,
+            "insertions": 1339,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "frozen": {
+            "tau": 0.0,
+            "benign_skip": 0.9202199999999999,
+            "skip": 0.208397,
+            "baseline_recall": 0.9781,
+            "cache_recall": 0.96691575,
+            "loss_pt": 1.1184250000000007,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 11.368,
+              "baseline_recall": 0.669,
+              "cache_recall": 0.55532
+            },
+            "fn_insertions": 180,
+            "insertions": 1339,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "fixed_tau0.9": {
+            "tau": 0.9,
+            "benign_skip": 0.905765,
+            "skip": 0.1988322,
+            "baseline_recall": 0.9781,
+            "cache_recall": 0.9701129999999999,
+            "loss_pt": 0.7987000000000077,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 5000,
+              "loss_pt": 9.741200000000006,
+              "baseline_recall": 1.0,
+              "cache_recall": 0.902588
+            },
+            "fn_insertions": 44,
+            "insertions": 912,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          }
+        }
+      },
+      "raw": {
+        "calibration_grid": [
+          {
+            "tau": 0.0,
+            "benign_skip": 0.9164192139737991,
+            "skip": 0.09369501958589815,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9865500706952726,
+            "loss_pt": 0.3644802360607491,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 17.160337552742615,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.16594936708860758
+            },
+            "fn_insertions": 21,
+            "insertions": 219,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.5,
+            "benign_skip": 0.9164192139737991,
+            "skip": 0.09369501958589815,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9865500706952726,
+            "loss_pt": 0.3644802360607491,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 17.160337552742615,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.16594936708860758
+            },
+            "fn_insertions": 21,
+            "insertions": 219,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.55,
+            "benign_skip": 0.9155021834061136,
+            "skip": 0.09279015109121432,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9872428843671236,
+            "loss_pt": 0.2951988688756457,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 13.025316455696201,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.20729957805907173
+            },
+            "fn_insertions": 20,
+            "insertions": 215,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.6,
+            "benign_skip": 0.9148908296943231,
+            "skip": 0.08971908226077224,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9881465543738858,
+            "loss_pt": 0.20483186819942878,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 6.822784810126581,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.26932489451476793
+            },
+            "fn_insertions": 17,
+            "insertions": 211,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.65,
+            "benign_skip": 0.9145851528384279,
+            "skip": 0.0887593732512591,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9887188787115018,
+            "loss_pt": 0.14759943443782841,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.894514767932488,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.30860759493670886
+            },
+            "fn_insertions": 12,
+            "insertions": 199,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.7,
+            "benign_skip": 0.9130567685589519,
+            "skip": 0.08848517067711248,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9887791233786193,
+            "loss_pt": 0.14157496772607692,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.894514767932488,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.30860759493670886
+            },
+            "fn_insertions": 11,
+            "insertions": 190,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.75,
+            "benign_skip": 0.9121397379912664,
+            "skip": 0.08829322887520985,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9887791233786193,
+            "loss_pt": 0.14157496772607692,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 2.894514767932488,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.30860759493670886
+            },
+            "fn_insertions": 11,
+            "insertions": 187,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.8,
+            "benign_skip": 0.9106113537117904,
+            "skip": 0.08486569669837717,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9889598573799717,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.447257383966244,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.3230801687763713
+            },
+            "fn_insertions": 4,
+            "insertions": 173,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.85,
+            "benign_skip": 0.9087772925764191,
+            "skip": 0.08415277000559597,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9889598573799717,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.447257383966244,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.3230801687763713
+            },
+            "fn_insertions": 3,
+            "insertions": 166,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.9,
+            "benign_skip": 0.9048034934497816,
+            "skip": 0.08311080022383883,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9889598573799717,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.447257383966244,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.3230801687763713
+            },
+            "fn_insertions": 2,
+            "insertions": 147,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.95,
+            "benign_skip": 0.8971615720524018,
+            "skip": 0.0824252937884723,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9889598573799717,
+            "loss_pt": 0.12350156759083353,
+            "worst_family": {
+              "family": "Recon",
+              "n": 474,
+              "loss_pt": 1.447257383966244,
+              "baseline_recall": 0.33755274261603374,
+              "cache_recall": 0.3230801687763713
+            },
+            "fn_insertions": 2,
+            "insertions": 125,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          },
+          {
+            "tau": 0.99,
+            "benign_skip": 0.8775982532751092,
+            "skip": 0.07932680470061555,
+            "baseline_recall": 0.99019487305588,
+            "cache_recall": 0.9895321817175877,
+            "loss_pt": 0.06626913382923316,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 3206,
+              "loss_pt": 0.6724890829694297,
+              "baseline_recall": 0.9993761696818465,
+              "cache_recall": 0.9926512788521522
+            },
+            "fn_insertions": 0,
+            "insertions": 89,
+            "n": 35740,
+            "n_attack": 32534,
+            "n_benign": 3206
+          }
+        ],
+        "frozen_tau": 0.0,
+        "calibration_tau_le3pt": 0.0,
+        "calibration_tau_le0p1pt": 0.99,
+        "prob_scores_tau_stream": {
+          "brier": 0.0066969082260772235,
+          "ece10": 0.011169278119753772
+        },
+        "prob_scores_test": {
+          "brier": 0.01524772055555556,
+          "ece10": 0.014047699999999998
+        },
+        "test": {
+          "baseline_tau0": {
+            "tau": 0.0,
+            "benign_skip": 0.9202199999999999,
+            "skip": 0.208397,
+            "baseline_recall": 0.9781,
+            "cache_recall": 0.96691575,
+            "loss_pt": 1.1184250000000007,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 11.368,
+              "baseline_recall": 0.669,
+              "cache_recall": 0.55532
+            },
+            "fn_insertions": 180,
+            "insertions": 1339,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "frozen": {
+            "tau": 0.0,
+            "benign_skip": 0.9202199999999999,
+            "skip": 0.208397,
+            "baseline_recall": 0.9781,
+            "cache_recall": 0.96691575,
+            "loss_pt": 1.1184250000000007,
+            "worst_family": {
+              "family": "Spoofing",
+              "n": 5000,
+              "loss_pt": 11.368,
+              "baseline_recall": 0.669,
+              "cache_recall": 0.55532
+            },
+            "fn_insertions": 180,
+            "insertions": 1339,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          },
+          "fixed_tau0.9": {
+            "tau": 0.9,
+            "benign_skip": 0.906451,
+            "skip": 0.1990576,
+            "baseline_recall": 0.9781,
+            "cache_recall": 0.97012525,
+            "loss_pt": 0.7974749999999919,
+            "worst_family": {
+              "family": "MQTT",
+              "n": 5000,
+              "loss_pt": 9.741200000000006,
+              "baseline_recall": 1.0,
+              "cache_recall": 0.902588
+            },
+            "fn_insertions": 47,
+            "insertions": 937,
+            "n": 100000,
+            "n_attack": 80000,
+            "n_benign": 20000
+          }
+        }
+      },
+      "runtime_seconds": 37.0862238407135
+    }
+  },
+  "median_frozen_tau": {
+    "calibrated": {
+      "tau": 0.0,
+      "per_seed": {
+        "42": {
+          "tau": 0.0,
+          "benign_skip": 0.920514,
+          "skip": 0.20817159999999998,
+          "baseline_recall": 0.978125,
+          "cache_recall": 0.9673205,
+          "loss_pt": 1.0804499999999995,
+          "worst_family": {
+            "family": "Spoofing",
+            "n": 5000,
+            "loss_pt": 11.368,
+            "baseline_recall": 0.6698,
+            "cache_recall": 0.55612
+          },
+          "fn_insertions": 176,
+          "insertions": 1336,
+          "n": 100000,
+          "n_attack": 80000,
+          "n_benign": 20000
+        },
+        "3": {
+          "tau": 0.0,
+          "benign_skip": 0.920465,
+          "skip": 0.20969059999999998,
+          "baseline_recall": 0.9780875,
+          "cache_recall": 0.9653229999999999,
+          "loss_pt": 1.2764500000000067,
+          "worst_family": {
+            "family": "Spoofing",
+            "n": 5000,
+            "loss_pt": 13.916000000000006,
+            "baseline_recall": 0.6696,
+            "cache_recall": 0.5304399999999999
+          },
+          "fn_insertions": 183,
+          "insertions": 1345,
+          "n": 100000,
+          "n_attack": 80000,
+          "n_benign": 20000
+        },
+        "5": {
+          "tau": 0.0,
+          "benign_skip": 0.920465,
+          "skip": 0.20887719999999999,
+          "baseline_recall": 0.9776875,
+          "cache_recall": 0.96635625,
+          "loss_pt": 1.1331250000000015,
+          "worst_family": {
+            "family": "Spoofing",
+            "n": 5000,
+            "loss_pt": 12.347999999999992,
+            "baseline_recall": 0.6628,
+            "cache_recall": 0.53932
+          },
+          "fn_insertions": 181,
+          "insertions": 1341,
+          "n": 100000,
+          "n_attack": 80000,
+          "n_benign": 20000
+        },
+        "10": {
+          "tau": 0.0,
+          "benign_skip": 0.920269,
+          "skip": 0.20791679999999998,
+          "baseline_recall": 0.9785625,
+          "cache_recall": 0.96762325,
+          "loss_pt": 1.0939249999999956,
+          "worst_family": {
+            "family": "Spoofing",
+            "n": 5000,
+            "loss_pt": 10.858400000000001,
+            "baseline_recall": 0.6762,
+            "cache_recall": 0.567616
+          },
+          "fn_insertions": 173,
+          "insertions": 1339,
+          "n": 100000,
+          "n_attack": 80000,
+          "n_benign": 20000
+        },
+        "11": {
+          "tau": 0.0,
+          "benign_skip": 0.9202199999999999,
+          "skip": 0.208397,
+          "baseline_recall": 0.9781,
+          "cache_recall": 0.96691575,
+          "loss_pt": 1.1184250000000007,
+          "worst_family": {
+            "family": "Spoofing",
+            "n": 5000,
+            "loss_pt": 11.368,
+            "baseline_recall": 0.669,
+            "cache_recall": 0.55532
+          },
+          "fn_insertions": 180,
+          "insertions": 1339,
+          "n": 100000,
+          "n_attack": 80000,
+          "n_benign": 20000
+        }
+      }
+    },
+    "raw": {
+      "tau": 0.0,
+      "per_seed": {
+        "42": {
+          "tau": 0.0,
+          "benign_skip": 0.920514,
+          "skip": 0.20817159999999998,
+          "baseline_recall": 0.978125,
+          "cache_recall": 0.9673205,
+          "loss_pt": 1.0804499999999995,
+          "worst_family": {
+            "family": "Spoofing",
+            "n": 5000,
+            "loss_pt": 11.368,
+            "baseline_recall": 0.6698,
+            "cache_recall": 0.55612
+          },
+          "fn_insertions": 176,
+          "insertions": 1336,
+          "n": 100000,
+          "n_attack": 80000,
+          "n_benign": 20000
+        },
+        "3": {
+          "tau": 0.0,
+          "benign_skip": 0.920465,
+          "skip": 0.20969059999999998,
+          "baseline_recall": 0.9780875,
+          "cache_recall": 0.9653229999999999,
+          "loss_pt": 1.2764500000000067,
+          "worst_family": {
+            "family": "Spoofing",
+            "n": 5000,
+            "loss_pt": 13.916000000000006,
+            "baseline_recall": 0.6696,
+            "cache_recall": 0.5304399999999999
+          },
+          "fn_insertions": 183,
+          "insertions": 1345,
+          "n": 100000,
+          "n_attack": 80000,
+          "n_benign": 20000
+        },
+        "5": {
+          "tau": 0.0,
+          "benign_skip": 0.920465,
+          "skip": 0.20887719999999999,
+          "baseline_recall": 0.9776875,
+          "cache_recall": 0.96635625,
+          "loss_pt": 1.1331250000000015,
+          "worst_family": {
+            "family": "Spoofing",
+            "n": 5000,
+            "loss_pt": 12.347999999999992,
+            "baseline_recall": 0.6628,
+            "cache_recall": 0.53932
+          },
+          "fn_insertions": 181,
+          "insertions": 1341,
+          "n": 100000,
+          "n_attack": 80000,
+          "n_benign": 20000
+        },
+        "10": {
+          "tau": 0.0,
+          "benign_skip": 0.920269,
+          "skip": 0.20791679999999998,
+          "baseline_recall": 0.9785625,
+          "cache_recall": 0.96762325,
+          "loss_pt": 1.0939249999999956,
+          "worst_family": {
+            "family": "Spoofing",
+            "n": 5000,
+            "loss_pt": 10.858400000000001,
+            "baseline_recall": 0.6762,
+            "cache_recall": 0.567616
+          },
+          "fn_insertions": 173,
+          "insertions": 1339,
+          "n": 100000,
+          "n_attack": 80000,
+          "n_benign": 20000
+        },
+        "11": {
+          "tau": 0.0,
+          "benign_skip": 0.9202199999999999,
+          "skip": 0.208397,
+          "baseline_recall": 0.9781,
+          "cache_recall": 0.96691575,
+          "loss_pt": 1.1184250000000007,
+          "worst_family": {
+            "family": "Spoofing",
+            "n": 5000,
+            "loss_pt": 11.368,
+            "baseline_recall": 0.669,
+            "cache_recall": 0.55532
+          },
+          "fn_insertions": 180,
+          "insertions": 1339,
+          "n": 100000,
+          "n_attack": 80000,
+          "n_benign": 20000
+        }
+      }
+    }
+  }
+}

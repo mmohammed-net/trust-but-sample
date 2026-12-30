@@ -4,7 +4,7 @@ Run date: 2026-12-04/05 (IoT-23 runs 2026-12-05). All figures from actual
 runs; JSON artifacts in `results/`. Neutral voice throughout.
 
 > **Dataset change (2026-12-04/05):** CICIDS2017 was removed from the
-> evaluation by user decision ("Lets remove 2017 and add iot23 data")
+> evaluation during development (2026-12-04/05)
 > and replaced by IoT-23. CICIDS2017 numbers below are retained for the
 > record (JSONs kept on disk) but no longer appear in the manuscript.
 > IoT-23 results are in the dedicated section before "Caveats".

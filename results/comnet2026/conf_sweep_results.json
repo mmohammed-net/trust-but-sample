@@ -1,0 +1,1926 @@
+{
+  "ids2018_day_disjoint_ttl300": {
+    "tau0.5_k1cum": {
+      "baseline_attack_recall": 0.8102935409655674,
+      "mean": {
+        "skip_rate": 0.7378888751809201,
+        "benign_skip_rate": 0.8760339949060114,
+        "attack_skip_rate": 0.5337686174931748,
+        "hit_rate": 0.7529478318172654,
+        "attack_recall": 0.4624138738252472,
+        "recall_loss_vs_baseline": 0.3478796671403202
+      },
+      "per_family": {
+        "Benign": {
+          "n": 990972,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.8939122397000117,
+          "skip_rate_expected": 0.8760339949060114
+        },
+        "DoS attacks-Hulk": {
+          "n": 461912,
+          "baseline_recall": 0.8736231143594451,
+          "cache_recall_expected": 0.3685384229030638,
+          "recall_loss_points": 50.508469145638124,
+          "hit_rate": 0.641734789310518,
+          "skip_rate_expected": 0.6289000935243076
+        },
+        "DoS attacks-SlowHTTPTest": {
+          "n": 139890,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "Infilteration": {
+          "n": 68871,
+          "baseline_recall": 0.00021779849283442957,
+          "cache_recall_expected": 8.973297904778498e-05,
+          "recall_loss_points": 0.012806551378664459,
+          "hit_rate": 0.9999128806028662,
+          "skip_rate_expected": 0.9799146229908089
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 104826,
+        "insertions_fn_attack": 16,
+        "insertions_benign": 104810,
+        "distinct_trusted_fingerprints_at_end": 62732
+      }
+    },
+    "tau0.5_k3consec": {
+      "baseline_attack_recall": 0.8102935409655674,
+      "mean": {
+        "skip_rate": 0.6551384441321702,
+        "benign_skip_rate": 0.7968000912235663,
+        "attack_skip_rate": 0.44582224124126063,
+        "hit_rate": 0.6685086164613981,
+        "attack_recall": 0.5305914208563637,
+        "recall_loss_vs_baseline": 0.2797021201092037
+      },
+      "per_family": {
+        "Benign": {
+          "n": 990972,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.8130613175750677,
+          "skip_rate_expected": 0.7968000912235663
+        },
+        "DoS attacks-Hulk": {
+          "n": 461912,
+          "baseline_recall": 0.8736231143594451,
+          "cache_recall_expected": 0.4675245501307609,
+          "recall_loss_points": 40.60985642286842,
+          "hit_rate": 0.5405791579348447,
+          "skip_rate_expected": 0.5297675747761478
+        },
+        "DoS attacks-SlowHTTPTest": {
+          "n": 139890,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "Infilteration": {
+          "n": 68871,
+          "baseline_recall": 0.00021779849283442957,
+          "cache_recall_expected": 0.0001181919821114838,
+          "recall_loss_points": 0.009960651072294577,
+          "hit_rate": 0.8044459932337268,
+          "skip_rate_expected": 0.7883570733690523
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 47575,
+        "insertions_fn_attack": 6118,
+        "insertions_benign": 41457,
+        "distinct_trusted_fingerprints_at_end": 23984
+      }
+    },
+    "tau0.6_k1cum": {
+      "baseline_attack_recall": 0.8102935409655674,
+      "mean": {
+        "skip_rate": 0.6091045800998408,
+        "benign_skip_rate": 0.8759954267123592,
+        "attack_skip_rate": 0.21475240541963073,
+        "hit_rate": 0.6215352858161641,
+        "attack_recall": 0.7806746357763024,
+        "recall_loss_vs_baseline": 0.02961890518926502
+      },
+      "per_family": {
+        "Benign": {
+          "n": 990972,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.8938728844003665,
+          "skip_rate_expected": 0.8759954267123592
+        },
+        "DoS attacks-Hulk": {
+          "n": 461912,
+          "baseline_recall": 0.8736231143594451,
+          "cache_recall_expected": 0.8306391693655935,
+          "recall_loss_points": 4.298394499385161,
+          "hit_rate": 0.16908631947210725,
+          "skip_rate_expected": 0.1657045930826651
+        },
+        "DoS attacks-SlowHTTPTest": {
+          "n": 139890,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "Infilteration": {
+          "n": 68871,
+          "baseline_recall": 0.00021779849283442957,
+          "cache_recall_expected": 7.550347751593559e-05,
+          "recall_loss_points": 0.0142295015318494,
+          "hit_rate": 0.9999128806028662,
+          "skip_rate_expected": 0.9799146229908089
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 104079,
+        "insertions_fn_attack": 13,
+        "insertions_benign": 104066,
+        "distinct_trusted_fingerprints_at_end": 62041
+      }
+    },
+    "tau0.6_k3consec": {
+      "baseline_attack_recall": 0.8102935409655674,
+      "mean": {
+        "skip_rate": 0.5536855946968215,
+        "benign_skip_rate": 0.7967813015907614,
+        "attack_skip_rate": 0.1944926066801556,
+        "hit_rate": 0.5649853007110424,
+        "attack_recall": 0.7808032230311941,
+        "recall_loss_vs_baseline": 0.02949031793437329
+      },
+      "per_family": {
+        "Benign": {
+          "n": 990972,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.8130421444803688,
+          "skip_rate_expected": 0.7967813015907614
+        },
+        "DoS attacks-Hulk": {
+          "n": 461912,
+          "baseline_recall": 0.8736231143594451,
+          "cache_recall_expected": 0.8308173851296351,
+          "recall_loss_points": 4.280572922980996,
+          "hit_rate": 0.16822684840402502,
+          "skip_rate_expected": 0.16486231143594451
+        },
+        "DoS attacks-SlowHTTPTest": {
+          "n": 139890,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "Infilteration": {
+          "n": 68871,
+          "baseline_recall": 0.00021779849283442957,
+          "cache_recall_expected": 0.00013242148364333317,
+          "recall_loss_points": 0.00853770091910964,
+          "hit_rate": 0.8043588738365931,
+          "skip_rate_expected": 0.7882716963598613
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 47535,
+        "insertions_fn_attack": 6105,
+        "insertions_benign": 41430,
+        "distinct_trusted_fingerprints_at_end": 23955
+      }
+    },
+    "tau0.7_k1cum": {
+      "baseline_attack_recall": 0.8102935409655674,
+      "mean": {
+        "skip_rate": 0.6083178175843817,
+        "benign_skip_rate": 0.8758243421610298,
+        "attack_skip_rate": 0.21305593038634327,
+        "hit_rate": 0.6207324669228386,
+        "attack_recall": 0.7808470595953616,
+        "recall_loss_vs_baseline": 0.02944648137020578
+      },
+      "per_family": {
+        "Benign": {
+          "n": 990972,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.8936983083275815,
+          "skip_rate_expected": 0.8758243421610298
+        },
+        "DoS attacks-Hulk": {
+          "n": 461912,
+          "baseline_recall": 0.8736231143594451,
+          "cache_recall_expected": 0.8308873984655085,
+          "recall_loss_points": 4.273571589393654,
+          "hit_rate": 0.16661398707979008,
+          "skip_rate_expected": 0.16328170733819428
+        },
+        "DoS attacks-SlowHTTPTest": {
+          "n": 139890,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "Infilteration": {
+          "n": 68871,
+          "baseline_recall": 0.00021779849283442957,
+          "cache_recall_expected": 8.973297904778498e-05,
+          "recall_loss_points": 0.012806551378664459,
+          "hit_rate": 0.9996370025119427,
+          "skip_rate_expected": 0.9796442624617038
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 103396,
+        "insertions_fn_attack": 11,
+        "insertions_benign": 103385,
+        "distinct_trusted_fingerprints_at_end": 61423
+      }
+    },
+    "tau0.7_k3consec": {
+      "baseline_attack_recall": 0.8102935409655674,
+      "mean": {
+        "skip_rate": 0.5133448480271056,
+        "benign_skip_rate": 0.7964351767759331,
+        "attack_skip_rate": 0.09505666695990445,
+        "hit_rate": 0.5238212734970465,
+        "attack_recall": 0.8102000229620099,
+        "recall_loss_vs_baseline": 9.351800355750228e-05
+      },
+      "per_family": {
+        "Benign": {
+          "n": 990972,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.8126889558938093,
+          "skip_rate_expected": 0.7964351767759331
+        },
+        "DoS attacks-Hulk": {
+          "n": 461912,
+          "baseline_recall": 0.8736231143594451,
+          "cache_recall_expected": 0.873493695768891,
+          "recall_loss_points": 0.012941859055404237,
+          "hit_rate": 0.020980186702228995,
+          "skip_rate_expected": 0.020560582968184415
+        },
+        "DoS attacks-SlowHTTPTest": {
+          "n": 139890,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "Infilteration": {
+          "n": 68871,
+          "baseline_recall": 0.00021779849283442957,
+          "cache_recall_expected": 0.0001751099882388814,
+          "recall_loss_points": 0.004268850459554819,
+          "hit_rate": 0.8038506773533127,
+          "skip_rate_expected": 0.7877736638062465
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 47452,
+        "insertions_fn_attack": 6055,
+        "insertions_benign": 41397,
+        "distinct_trusted_fingerprints_at_end": 23924
+      }
+    },
+    "tau0.8_k1cum": {
+      "baseline_attack_recall": 0.8102935409655674,
+      "mean": {
+        "skip_rate": 0.42766499462881663,
+        "benign_skip_rate": 0.6408115264608889,
+        "attack_skip_rate": 0.11272426353826678,
+        "hit_rate": 0.43639285166205777,
+        "attack_recall": 0.8101897944303708,
+        "recall_loss_vs_baseline": 0.00010374653519662491
+      },
+      "per_family": {
+        "Benign": {
+          "n": 990972,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.6538893127151928,
+          "skip_rate_expected": 0.6408115264608889
+        },
+        "DoS attacks-Hulk": {
+          "n": 461912,
+          "baseline_recall": 0.8736231143594451,
+          "cache_recall_expected": 0.8734915741526524,
+          "recall_loss_points": 0.013154020679262413,
+          "hit_rate": 0.018512184138970194,
+          "skip_rate_expected": 0.01814194045619079
+        },
+        "DoS attacks-SlowHTTPTest": {
+          "n": 139890,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "Infilteration": {
+          "n": 68871,
+          "baseline_recall": 0.00021779849283442957,
+          "cache_recall_expected": 8.973297904778498e-05,
+          "recall_loss_points": 0.012806551378664459,
+          "hit_rate": 0.9959634679328019,
+          "skip_rate_expected": 0.9760441985741458
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 91333,
+        "insertions_fn_attack": 6,
+        "insertions_benign": 91327,
+        "distinct_trusted_fingerprints_at_end": 49468
+      }
+    },
+    "tau0.8_k3consec": {
+      "baseline_attack_recall": 0.8102935409655674,
+      "mean": {
+        "skip_rate": 0.29969872024409544,
+        "benign_skip_rate": 0.43993452892715434,
+        "attack_skip_rate": 0.09248930551848665,
+        "hit_rate": 0.30581502065724026,
+        "attack_recall": 0.8102000229620099,
+        "recall_loss_vs_baseline": 9.351800355750228e-05
+      },
+      "per_family": {
+        "Benign": {
+          "n": 990972,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.44891278461954526,
+          "skip_rate_expected": 0.43993452892715434
+        },
+        "DoS attacks-Hulk": {
+          "n": 461912,
+          "baseline_recall": 0.8736231143594451,
+          "cache_recall_expected": 0.873493695768891,
+          "recall_loss_points": 0.012941859055404237,
+          "hit_rate": 0.018167962728831467,
+          "skip_rate_expected": 0.017804603474254835
+        },
+        "DoS attacks-SlowHTTPTest": {
+          "n": 139890,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "Infilteration": {
+          "n": 68871,
+          "baseline_recall": 0.00021779849283442957,
+          "cache_recall_expected": 0.0001751099882388814,
+          "recall_loss_points": 0.004268850459554819,
+          "hit_rate": 0.7972005633721014,
+          "skip_rate_expected": 0.7812565521046594
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 34601,
+        "insertions_fn_attack": 6067,
+        "insertions_benign": 28534,
+        "distinct_trusted_fingerprints_at_end": 11139
+      }
+    },
+    "tau0.85_k1cum": {
+      "baseline_attack_recall": 0.8102935409655674,
+      "mean": {
+        "skip_rate": 0.33672079174552927,
+        "benign_skip_rate": 0.4883742022983495,
+        "attack_skip_rate": 0.11264097406634828,
+        "hit_rate": 0.3435926446382952,
+        "attack_recall": 0.8101897944303708,
+        "recall_loss_vs_baseline": 0.00010374653519662491
+      },
+      "per_family": {
+        "Benign": {
+          "n": 990972,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.49834102275341785,
+          "skip_rate_expected": 0.4883742022983495
+        },
+        "DoS attacks-Hulk": {
+          "n": 461912,
+          "baseline_recall": 0.8736231143594451,
+          "cache_recall_expected": 0.8734915741526524,
+          "recall_loss_points": 0.013154020679262413,
+          "hit_rate": 0.018512184138970194,
+          "skip_rate_expected": 0.01814194045619079
+        },
+        "DoS attacks-SlowHTTPTest": {
+          "n": 139890,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "Infilteration": {
+          "n": 68871,
+          "baseline_recall": 0.00021779849283442957,
+          "cache_recall_expected": 8.973297904778498e-05,
+          "recall_loss_points": 0.012806551378664459,
+          "hit_rate": 0.9951358336600311,
+          "skip_rate_expected": 0.9752331169868305
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 76351,
+        "insertions_fn_attack": 6,
+        "insertions_benign": 76345,
+        "distinct_trusted_fingerprints_at_end": 34573
+      }
+    },
+    "tau0.85_k3consec": {
+      "baseline_attack_recall": 0.8102935409655674,
+      "mean": {
+        "skip_rate": 0.2904551453529484,
+        "benign_skip_rate": 0.424512196106449,
+        "attack_skip_rate": 0.0923753304516508,
+        "hit_rate": 0.2963828013805596,
+        "attack_recall": 0.8102000229620099,
+        "recall_loss_vs_baseline": 9.351800355750228e-05
+      },
+      "per_family": {
+        "Benign": {
+          "n": 990972,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.4331757103127031,
+          "skip_rate_expected": 0.424512196106449
+        },
+        "DoS attacks-Hulk": {
+          "n": 461912,
+          "baseline_recall": 0.8736231143594451,
+          "cache_recall_expected": 0.873493695768891,
+          "recall_loss_points": 0.012941859055404237,
+          "hit_rate": 0.018167962728831467,
+          "skip_rate_expected": 0.017804603474254835
+        },
+        "DoS attacks-SlowHTTPTest": {
+          "n": 139890,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "Infilteration": {
+          "n": 68871,
+          "baseline_recall": 0.00021779849283442957,
+          "cache_recall_expected": 0.0001751099882388814,
+          "recall_loss_points": 0.004268850459554819,
+          "hit_rate": 0.7960680112093624,
+          "skip_rate_expected": 0.7801466509851752
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 31847,
+        "insertions_fn_attack": 5959,
+        "insertions_benign": 25888,
+        "distinct_trusted_fingerprints_at_end": 8526
+      }
+    },
+    "tau0.9_k1cum": {
+      "baseline_attack_recall": 0.8102935409655674,
+      "mean": {
+        "skip_rate": 0.33184746441026813,
+        "benign_skip_rate": 0.4806753974885264,
+        "attack_skip_rate": 0.1119425114772773,
+        "hit_rate": 0.33861986164313074,
+        "attack_recall": 0.810202945399621,
+        "recall_loss_vs_baseline": 9.059556594637197e-05
+      },
+      "per_family": {
+        "Benign": {
+          "n": 990972,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.49048509947808816,
+          "skip_rate_expected": 0.4806753974885264
+        },
+        "DoS attacks-Hulk": {
+          "n": 461912,
+          "baseline_recall": 0.8736231143594451,
+          "cache_recall_expected": 0.8734915741526524,
+          "recall_loss_points": 0.013154020679262413,
+          "hit_rate": 0.018512184138970194,
+          "skip_rate_expected": 0.01814194045619079
+        },
+        "DoS attacks-SlowHTTPTest": {
+          "n": 139890,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "Infilteration": {
+          "n": 68871,
+          "baseline_recall": 0.00021779849283442957,
+          "cache_recall_expected": 0.00021779849283442957,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.9881953216883739,
+          "skip_rate_expected": 0.9684314152546064
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 71505,
+        "insertions_fn_attack": 6,
+        "insertions_benign": 71499,
+        "distinct_trusted_fingerprints_at_end": 30011
+      }
+    },
+    "tau0.9_k3consec": {
+      "baseline_attack_recall": 0.8102935409655674,
+      "mean": {
+        "skip_rate": 0.2898081599860379,
+        "benign_skip_rate": 0.4235588694736077,
+        "attack_skip_rate": 0.09218098835050763,
+        "hit_rate": 0.29572261223065094,
+        "attack_recall": 0.8102044066184265,
+        "recall_loss_vs_baseline": 8.913434714086232e-05
+      },
+      "per_family": {
+        "Benign": {
+          "n": 990972,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.4322029280342936,
+          "skip_rate_expected": 0.4235588694736077
+        },
+        "DoS attacks-Hulk": {
+          "n": 461912,
+          "baseline_recall": 0.8736231143594451,
+          "cache_recall_expected": 0.873493695768891,
+          "recall_loss_points": 0.012941859055404237,
+          "hit_rate": 0.018167962728831467,
+          "skip_rate_expected": 0.017804603474254835
+        },
+        "DoS attacks-SlowHTTPTest": {
+          "n": 139890,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "Infilteration": {
+          "n": 68871,
+          "baseline_recall": 0.00021779849283442957,
+          "cache_recall_expected": 0.00021779849283442957,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.7941368645728971,
+          "skip_rate_expected": 0.7782541272814392
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 31369,
+        "insertions_fn_attack": 5715,
+        "insertions_benign": 25654,
+        "distinct_trusted_fingerprints_at_end": 8328
+      }
+    },
+    "tau0.95_k1cum": {
+      "baseline_attack_recall": 0.8102935409655674,
+      "mean": {
+        "skip_rate": 0.3288631927999061,
+        "benign_skip_rate": 0.4780517713921281,
+        "attack_skip_rate": 0.10842535781222742,
+        "hit_rate": 0.3355746865305164,
+        "attack_recall": 0.8102935409655674,
+        "recall_loss_vs_baseline": 0.0
+      },
+      "per_family": {
+        "Benign": {
+          "n": 990972,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.4878079299919675,
+          "skip_rate_expected": 0.4780517713921281
+        },
+        "DoS attacks-Hulk": {
+          "n": 461912,
+          "baseline_recall": 0.8736231143594451,
+          "cache_recall_expected": 0.8736231143594451,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.014219158627617383,
+          "skip_rate_expected": 0.013934775455065034
+        },
+        "DoS attacks-SlowHTTPTest": {
+          "n": 139890,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "Infilteration": {
+          "n": 68871,
+          "baseline_recall": 0.00021779849283442957,
+          "cache_recall_expected": 0.00021779849283442957,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.9820388842909207,
+          "skip_rate_expected": 0.9623981066051023
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 70974,
+        "insertions_fn_attack": 4,
+        "insertions_benign": 70970,
+        "distinct_trusted_fingerprints_at_end": 29874
+      }
+    },
+    "tau0.95_k3consec": {
+      "baseline_attack_recall": 0.8102935409655674,
+      "mean": {
+        "skip_rate": 0.2873670729909217,
+        "benign_skip_rate": 0.4213871834925709,
+        "attack_skip_rate": 0.0893418402112505,
+        "hit_rate": 0.29323170713359353,
+        "attack_recall": 0.8102935409655674,
+        "recall_loss_vs_baseline": 0.0
+      },
+      "per_family": {
+        "Benign": {
+          "n": 990972,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.4299869219311948,
+          "skip_rate_expected": 0.4213871834925709
+        },
+        "DoS attacks-Hulk": {
+          "n": 461912,
+          "baseline_recall": 0.8736231143594451,
+          "cache_recall_expected": 0.8736231143594451,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.014106583072100314,
+          "skip_rate_expected": 0.013824451410658307
+        },
+        "DoS attacks-SlowHTTPTest": {
+          "n": 139890,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "Infilteration": {
+          "n": 68871,
+          "baseline_recall": 0.00021779849283442957,
+          "cache_recall_expected": 0.00021779849283442957,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.7931640313049033,
+          "skip_rate_expected": 0.7773007506788052
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 27815,
+        "insertions_fn_attack": 2249,
+        "insertions_benign": 25566,
+        "distinct_trusted_fingerprints_at_end": 7708
+      }
+    },
+    "tau0.99_k1cum": {
+      "baseline_attack_recall": 0.8102935409655674,
+      "mean": {
+        "skip_rate": 0.3142809565220008,
+        "benign_skip_rate": 0.4605289554094364,
+        "attack_skip_rate": 0.09818805886027915,
+        "hit_rate": 0.32069485359387834,
+        "attack_recall": 0.8102935409655674,
+        "recall_loss_vs_baseline": 0.0
+      },
+      "per_family": {
+        "Benign": {
+          "n": 990972,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.46992750551983303,
+          "skip_rate_expected": 0.4605289554094364
+        },
+        "DoS attacks-Hulk": {
+          "n": 461912,
+          "baseline_recall": 0.8736231143594451,
+          "cache_recall_expected": 0.8736231143594451,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "DoS attacks-SlowHTTPTest": {
+          "n": 139890,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "Infilteration": {
+          "n": 68871,
+          "baseline_recall": 0.00021779849283442957,
+          "cache_recall_expected": 0.00021779849283442957,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.9756791683001553,
+          "skip_rate_expected": 0.9561655849341522
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 66742,
+        "insertions_fn_attack": 0,
+        "insertions_benign": 66742,
+        "distinct_trusted_fingerprints_at_end": 26274
+      }
+    },
+    "tau0.99_k3consec": {
+      "baseline_attack_recall": 0.8102935409655674,
+      "mean": {
+        "skip_rate": 0.28042067950735566,
+        "benign_skip_rate": 0.41646429969767057,
+        "attack_skip_rate": 0.07940555233325332,
+        "hit_rate": 0.28614355051770984,
+        "attack_recall": 0.8102935409655674,
+        "recall_loss_vs_baseline": 0.0
+      },
+      "per_family": {
+        "Benign": {
+          "n": 990972,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.424963571120072,
+          "skip_rate_expected": 0.41646429969767057
+        },
+        "DoS attacks-Hulk": {
+          "n": 461912,
+          "baseline_recall": 0.8736231143594451,
+          "cache_recall_expected": 0.8736231143594451,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "DoS attacks-SlowHTTPTest": {
+          "n": 139890,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "Infilteration": {
+          "n": 68871,
+          "baseline_recall": 0.00021779849283442957,
+          "cache_recall_expected": 0.00021779849283442957,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.7890403798405715,
+          "skip_rate_expected": 0.7732595722437601
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 26298,
+        "insertions_fn_attack": 1427,
+        "insertions_benign": 24871,
+        "distinct_trusted_fingerprints_at_end": 7380
+      }
+    }
+  },
+  "ciciomt_attack_file_disjoint_ttl1000": {
+    "tau0.5_k1cum": {
+      "baseline_attack_recall": 0.9784625,
+      "mean": {
+        "skip_rate": 0.2095926,
+        "benign_skip_rate": 0.920563,
+        "attack_skip_rate": 0.03185,
+        "hit_rate": 0.21387,
+        "attack_recall": 0.96561225,
+        "recall_loss_vs_baseline": 0.012850250000000063
+      },
+      "per_family": {
+        "Benign": {
+          "n": 20000,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.93935,
+          "skip_rate_expected": 0.920563
+        },
+        "DDoS": {
+          "n": 40000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 0.9999020000000001,
+          "recall_loss_points": 0.009799999999993148,
+          "hit_rate": 0.0001,
+          "skip_rate_expected": 9.8e-05
+        },
+        "DoS": {
+          "n": 25000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "MQTT": {
+          "n": 5000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 0.9700120000000001,
+          "recall_loss_points": 2.9987999999999904,
+          "hit_rate": 0.0306,
+          "skip_rate_expected": 0.029987999999999997
+        },
+        "Recon": {
+          "n": 5000,
+          "baseline_recall": 0.9782,
+          "cache_recall_expected": 0.9517399999999999,
+          "recall_loss_points": 2.646000000000004,
+          "hit_rate": 0.0392,
+          "skip_rate_expected": 0.038416
+        },
+        "Spoofing": {
+          "n": 5000,
+          "baseline_recall": 0.6772,
+          "cache_recall_expected": 0.528828,
+          "recall_loss_points": 14.837200000000006,
+          "hit_rate": 0.4494,
+          "skip_rate_expected": 0.440412
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 1340,
+        "insertions_fn_attack": 172,
+        "insertions_benign": 1168,
+        "distinct_trusted_fingerprints_at_end": 88
+      }
+    },
+    "tau0.5_k3consec": {
+      "baseline_attack_recall": 0.9784625,
+      "mean": {
+        "skip_rate": 0.1950886,
+        "benign_skip_rate": 0.867006,
+        "attack_skip_rate": 0.027109249999999998,
+        "hit_rate": 0.19907,
+        "attack_recall": 0.9678540000000001,
+        "recall_loss_vs_baseline": 0.01060849999999991
+      },
+      "per_family": {
+        "Benign": {
+          "n": 20000,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.8847,
+          "skip_rate_expected": 0.867006
+        },
+        "DDoS": {
+          "n": 40000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "DoS": {
+          "n": 25000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "MQTT": {
+          "n": 5000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 0.8759319999999999,
+          "recall_loss_points": 12.406800000000008,
+          "hit_rate": 0.1266,
+          "skip_rate_expected": 0.12406799999999998
+        },
+        "Recon": {
+          "n": 5000,
+          "baseline_recall": 0.9782,
+          "cache_recall_expected": 0.975456,
+          "recall_loss_points": 0.27439999999999687,
+          "hit_rate": 0.0072,
+          "skip_rate_expected": 0.007056
+        },
+        "Spoofing": {
+          "n": 5000,
+          "baseline_recall": 0.6772,
+          "cache_recall_expected": 0.6342760000000001,
+          "recall_loss_points": 4.292399999999996,
+          "hit_rate": 0.3088,
+          "skip_rate_expected": 0.302624
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 751,
+        "insertions_fn_attack": 63,
+        "insertions_benign": 688,
+        "distinct_trusted_fingerprints_at_end": 28
+      }
+    },
+    "tau0.6_k1cum": {
+      "baseline_attack_recall": 0.9784625,
+      "mean": {
+        "skip_rate": 0.2065448,
+        "benign_skip_rate": 0.9191419999999999,
+        "attack_skip_rate": 0.0283955,
+        "hit_rate": 0.21076,
+        "attack_recall": 0.9683930000000001,
+        "recall_loss_vs_baseline": 0.010069499999999953
+      },
+      "per_family": {
+        "Benign": {
+          "n": 20000,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.9379,
+          "skip_rate_expected": 0.9191419999999999
+        },
+        "DDoS": {
+          "n": 40000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 0.9999020000000001,
+          "recall_loss_points": 0.009799999999993148,
+          "hit_rate": 0.0001,
+          "skip_rate_expected": 9.8e-05
+        },
+        "DoS": {
+          "n": 25000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "MQTT": {
+          "n": 5000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 0.9635440000000001,
+          "recall_loss_points": 3.6455999999999933,
+          "hit_rate": 0.0372,
+          "skip_rate_expected": 0.036455999999999995
+        },
+        "Recon": {
+          "n": 5000,
+          "baseline_recall": 0.9782,
+          "cache_recall_expected": 0.9572280000000001,
+          "recall_loss_points": 2.097199999999988,
+          "hit_rate": 0.0316,
+          "skip_rate_expected": 0.030968000000000002
+        },
+        "Spoofing": {
+          "n": 5000,
+          "baseline_recall": 0.6772,
+          "cache_recall_expected": 0.5743,
+          "recall_loss_points": 10.29,
+          "hit_rate": 0.394,
+          "skip_rate_expected": 0.38612
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 1276,
+        "insertions_fn_attack": 132,
+        "insertions_benign": 1144,
+        "distinct_trusted_fingerprints_at_end": 78
+      }
+    },
+    "tau0.6_k3consec": {
+      "baseline_attack_recall": 0.9784625,
+      "mean": {
+        "skip_rate": 0.1940008,
+        "benign_skip_rate": 0.865389,
+        "attack_skip_rate": 0.02615375,
+        "hit_rate": 0.19796,
+        "attack_recall": 0.968491,
+        "recall_loss_vs_baseline": 0.009971500000000022
+      },
+      "per_family": {
+        "Benign": {
+          "n": 20000,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.88305,
+          "skip_rate_expected": 0.865389
+        },
+        "DDoS": {
+          "n": 40000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "DoS": {
+          "n": 25000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "MQTT": {
+          "n": 5000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 0.8759319999999999,
+          "recall_loss_points": 12.406800000000008,
+          "hit_rate": 0.1266,
+          "skip_rate_expected": 0.12406799999999998
+        },
+        "Recon": {
+          "n": 5000,
+          "baseline_recall": 0.9782,
+          "cache_recall_expected": 0.9780040000000001,
+          "recall_loss_points": 0.019599999999986295,
+          "hit_rate": 0.0022,
+          "skip_rate_expected": 0.002156
+        },
+        "Spoofing": {
+          "n": 5000,
+          "baseline_recall": 0.6772,
+          "cache_recall_expected": 0.6419199999999999,
+          "recall_loss_points": 3.528000000000009,
+          "hit_rate": 0.2982,
+          "skip_rate_expected": 0.292236
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 719,
+        "insertions_fn_attack": 51,
+        "insertions_benign": 668,
+        "distinct_trusted_fingerprints_at_end": 21
+      }
+    },
+    "tau0.7_k1cum": {
+      "baseline_attack_recall": 0.9784625,
+      "mean": {
+        "skip_rate": 0.2032912,
+        "benign_skip_rate": 0.917623,
+        "attack_skip_rate": 0.024708249999999998,
+        "hit_rate": 0.20744,
+        "attack_recall": 0.97171275,
+        "recall_loss_vs_baseline": 0.006749749999999999
+      },
+      "per_family": {
+        "Benign": {
+          "n": 20000,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.93635,
+          "skip_rate_expected": 0.917623
+        },
+        "DDoS": {
+          "n": 40000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 0.9998040000000001,
+          "recall_loss_points": 0.019599999999986295,
+          "hit_rate": 0.0002,
+          "skip_rate_expected": 0.000196
+        },
+        "DoS": {
+          "n": 25000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "MQTT": {
+          "n": 5000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 0.9635440000000001,
+          "recall_loss_points": 3.6455999999999933,
+          "hit_rate": 0.0372,
+          "skip_rate_expected": 0.036455999999999995
+        },
+        "Recon": {
+          "n": 5000,
+          "baseline_recall": 0.9782,
+          "cache_recall_expected": 0.960364,
+          "recall_loss_points": 1.7835999999999963,
+          "hit_rate": 0.0278,
+          "skip_rate_expected": 0.027243999999999997
+        },
+        "Spoofing": {
+          "n": 5000,
+          "baseline_recall": 0.6772,
+          "cache_recall_expected": 0.6250640000000001,
+          "recall_loss_points": 5.213599999999996,
+          "hit_rate": 0.3368,
+          "skip_rate_expected": 0.33006399999999997
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 1212,
+        "insertions_fn_attack": 94,
+        "insertions_benign": 1118,
+        "distinct_trusted_fingerprints_at_end": 70
+      }
+    },
+    "tau0.7_k3consec": {
+      "baseline_attack_recall": 0.9784625,
+      "mean": {
+        "skip_rate": 0.1927758,
+        "benign_skip_rate": 0.864409,
+        "attack_skip_rate": 0.0248675,
+        "hit_rate": 0.19671,
+        "attack_recall": 0.96889525,
+        "recall_loss_vs_baseline": 0.009567250000000027
+      },
+      "per_family": {
+        "Benign": {
+          "n": 20000,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.88205,
+          "skip_rate_expected": 0.864409
+        },
+        "DDoS": {
+          "n": 40000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "DoS": {
+          "n": 25000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "MQTT": {
+          "n": 5000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 0.8759319999999999,
+          "recall_loss_points": 12.406800000000008,
+          "hit_rate": 0.1266,
+          "skip_rate_expected": 0.12406799999999998
+        },
+        "Recon": {
+          "n": 5000,
+          "baseline_recall": 0.9782,
+          "cache_recall_expected": 0.9780040000000001,
+          "recall_loss_points": 0.019599999999986295,
+          "hit_rate": 0.0022,
+          "skip_rate_expected": 0.002156
+        },
+        "Spoofing": {
+          "n": 5000,
+          "baseline_recall": 0.6772,
+          "cache_recall_expected": 0.648388,
+          "recall_loss_points": 2.881200000000006,
+          "hit_rate": 0.2772,
+          "skip_rate_expected": 0.271656
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 696,
+        "insertions_fn_attack": 43,
+        "insertions_benign": 653,
+        "distinct_trusted_fingerprints_at_end": 18
+      }
+    },
+    "tau0.8_k1cum": {
+      "baseline_attack_recall": 0.9784625,
+      "mean": {
+        "skip_rate": 0.2020662,
+        "benign_skip_rate": 0.914683,
+        "attack_skip_rate": 0.023912000000000003,
+        "hit_rate": 0.20619,
+        "attack_recall": 0.9719209999999999,
+        "recall_loss_vs_baseline": 0.006541500000000089
+      },
+      "per_family": {
+        "Benign": {
+          "n": 20000,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.93335,
+          "skip_rate_expected": 0.914683
+        },
+        "DDoS": {
+          "n": 40000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "DoS": {
+          "n": 25000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "MQTT": {
+          "n": 5000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 0.950412,
+          "recall_loss_points": 4.9587999999999965,
+          "hit_rate": 0.0506,
+          "skip_rate_expected": 0.049588
+        },
+        "Recon": {
+          "n": 5000,
+          "baseline_recall": 0.9782,
+          "cache_recall_expected": 0.963892,
+          "recall_loss_points": 1.4307999999999987,
+          "hit_rate": 0.0234,
+          "skip_rate_expected": 0.022932
+        },
+        "Spoofing": {
+          "n": 5000,
+          "baseline_recall": 0.6772,
+          "cache_recall_expected": 0.636432,
+          "recall_loss_points": 4.076800000000002,
+          "hit_rate": 0.3164,
+          "skip_rate_expected": 0.310072
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 1133,
+        "insertions_fn_attack": 71,
+        "insertions_benign": 1062,
+        "distinct_trusted_fingerprints_at_end": 57
+      }
+    },
+    "tau0.8_k3consec": {
+      "baseline_attack_recall": 0.9784625,
+      "mean": {
+        "skip_rate": 0.1918742,
+        "benign_skip_rate": 0.8620570000000001,
+        "attack_skip_rate": 0.0243285,
+        "hit_rate": 0.19579,
+        "attack_recall": 0.9684297500000001,
+        "recall_loss_vs_baseline": 0.010032749999999924
+      },
+      "per_family": {
+        "Benign": {
+          "n": 20000,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.87965,
+          "skip_rate_expected": 0.8620570000000001
+        },
+        "DDoS": {
+          "n": 40000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "DoS": {
+          "n": 25000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "MQTT": {
+          "n": 5000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 0.8677,
+          "recall_loss_points": 13.229999999999997,
+          "hit_rate": 0.135,
+          "skip_rate_expected": 0.1323
+        },
+        "Recon": {
+          "n": 5000,
+          "baseline_recall": 0.9782,
+          "cache_recall_expected": 0.977808,
+          "recall_loss_points": 0.039199999999994795,
+          "hit_rate": 0.0014,
+          "skip_rate_expected": 0.001372
+        },
+        "Spoofing": {
+          "n": 5000,
+          "baseline_recall": 0.6772,
+          "cache_recall_expected": 0.6493680000000001,
+          "recall_loss_points": 2.783199999999997,
+          "hit_rate": 0.2608,
+          "skip_rate_expected": 0.255584
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 663,
+        "insertions_fn_attack": 39,
+        "insertions_benign": 624,
+        "distinct_trusted_fingerprints_at_end": 19
+      }
+    },
+    "tau0.85_k1cum": {
+      "baseline_attack_recall": 0.9784625,
+      "mean": {
+        "skip_rate": 0.2007726,
+        "benign_skip_rate": 0.912821,
+        "attack_skip_rate": 0.0227605,
+        "hit_rate": 0.20487,
+        "attack_recall": 0.972656,
+        "recall_loss_vs_baseline": 0.005806500000000048
+      },
+      "per_family": {
+        "Benign": {
+          "n": 20000,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.93145,
+          "skip_rate_expected": 0.912821
+        },
+        "DDoS": {
+          "n": 40000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "DoS": {
+          "n": 25000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "MQTT": {
+          "n": 5000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 0.955312,
+          "recall_loss_points": 4.4687999999999946,
+          "hit_rate": 0.0456,
+          "skip_rate_expected": 0.044688
+        },
+        "Recon": {
+          "n": 5000,
+          "baseline_recall": 0.9782,
+          "cache_recall_expected": 0.963892,
+          "recall_loss_points": 1.4307999999999987,
+          "hit_rate": 0.0228,
+          "skip_rate_expected": 0.022344
+        },
+        "Spoofing": {
+          "n": 5000,
+          "baseline_recall": 0.6772,
+          "cache_recall_expected": 0.643292,
+          "recall_loss_points": 3.390800000000005,
+          "hit_rate": 0.3032,
+          "skip_rate_expected": 0.297136
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 1092,
+        "insertions_fn_attack": 63,
+        "insertions_benign": 1029,
+        "distinct_trusted_fingerprints_at_end": 55
+      }
+    },
+    "tau0.85_k3consec": {
+      "baseline_attack_recall": 0.9784625,
+      "mean": {
+        "skip_rate": 0.18373040000000002,
+        "benign_skip_rate": 0.860636,
+        "attack_skip_rate": 0.014504,
+        "hit_rate": 0.18748,
+        "attack_recall": 0.9768945,
+        "recall_loss_vs_baseline": 0.0015680000000000138
+      },
+      "per_family": {
+        "Benign": {
+          "n": 20000,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.8782,
+          "skip_rate_expected": 0.860636
+        },
+        "DDoS": {
+          "n": 40000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "DoS": {
+          "n": 25000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "MQTT": {
+          "n": 5000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 0.9986280000000001,
+          "recall_loss_points": 0.13719999999999288,
+          "hit_rate": 0.0014,
+          "skip_rate_expected": 0.001372
+        },
+        "Recon": {
+          "n": 5000,
+          "baseline_recall": 0.9782,
+          "cache_recall_expected": 0.977808,
+          "recall_loss_points": 0.039199999999994795,
+          "hit_rate": 0.0014,
+          "skip_rate_expected": 0.001372
+        },
+        "Spoofing": {
+          "n": 5000,
+          "baseline_recall": 0.6772,
+          "cache_recall_expected": 0.653876,
+          "recall_loss_points": 2.332400000000001,
+          "hit_rate": 0.234,
+          "skip_rate_expected": 0.22932
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 638,
+        "insertions_fn_attack": 34,
+        "insertions_benign": 604,
+        "distinct_trusted_fingerprints_at_end": 21
+      }
+    },
+    "tau0.9_k1cum": {
+      "baseline_attack_recall": 0.9784625,
+      "mean": {
+        "skip_rate": 0.19838139999999999,
+        "benign_skip_rate": 0.909195,
+        "attack_skip_rate": 0.020678000000000002,
+        "hit_rate": 0.20243,
+        "attack_recall": 0.97315825,
+        "recall_loss_vs_baseline": 0.00530425000000001
+      },
+      "per_family": {
+        "Benign": {
+          "n": 20000,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.92775,
+          "skip_rate_expected": 0.909195
+        },
+        "DDoS": {
+          "n": 40000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "DoS": {
+          "n": 25000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "MQTT": {
+          "n": 5000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 0.9527639999999999,
+          "recall_loss_points": 4.723600000000006,
+          "hit_rate": 0.0482,
+          "skip_rate_expected": 0.047236
+        },
+        "Recon": {
+          "n": 5000,
+          "baseline_recall": 0.9782,
+          "cache_recall_expected": 0.9709479999999999,
+          "recall_loss_points": 0.7252000000000036,
+          "hit_rate": 0.0116,
+          "skip_rate_expected": 0.011368
+        },
+        "Spoofing": {
+          "n": 5000,
+          "baseline_recall": 0.6772,
+          "cache_recall_expected": 0.64682,
+          "recall_loss_points": 3.0380000000000074,
+          "hit_rate": 0.2778,
+          "skip_rate_expected": 0.272244
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 984,
+        "insertions_fn_attack": 52,
+        "insertions_benign": 932,
+        "distinct_trusted_fingerprints_at_end": 40
+      }
+    },
+    "tau0.9_k3consec": {
+      "baseline_attack_recall": 0.9784625,
+      "mean": {
+        "skip_rate": 0.1805944,
+        "benign_skip_rate": 0.856128,
+        "attack_skip_rate": 0.011711000000000001,
+        "hit_rate": 0.18428,
+        "attack_recall": 0.976772,
+        "recall_loss_vs_baseline": 0.0016905000000000392
+      },
+      "per_family": {
+        "Benign": {
+          "n": 20000,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.8736,
+          "skip_rate_expected": 0.856128
+        },
+        "DDoS": {
+          "n": 40000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "DoS": {
+          "n": 25000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "MQTT": {
+          "n": 5000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 0.989808,
+          "recall_loss_points": 1.0191999999999979,
+          "hit_rate": 0.0104,
+          "skip_rate_expected": 0.010192
+        },
+        "Recon": {
+          "n": 5000,
+          "baseline_recall": 0.9782,
+          "cache_recall_expected": 0.9782,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0002,
+          "skip_rate_expected": 0.000196
+        },
+        "Spoofing": {
+          "n": 5000,
+          "baseline_recall": 0.6772,
+          "cache_recall_expected": 0.6603439999999999,
+          "recall_loss_points": 1.6856000000000093,
+          "hit_rate": 0.1806,
+          "skip_rate_expected": 0.176988
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 577,
+        "insertions_fn_attack": 22,
+        "insertions_benign": 555,
+        "distinct_trusted_fingerprints_at_end": 13
+      }
+    },
+    "tau0.95_k1cum": {
+      "baseline_attack_recall": 0.9784625,
+      "mean": {
+        "skip_rate": 0.1966664,
+        "benign_skip_rate": 0.900571,
+        "attack_skip_rate": 0.02069025,
+        "hit_rate": 0.20068,
+        "attack_recall": 0.97058575,
+        "recall_loss_vs_baseline": 0.007876749999999988
+      },
+      "per_family": {
+        "Benign": {
+          "n": 20000,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.91895,
+          "skip_rate_expected": 0.900571
+        },
+        "DDoS": {
+          "n": 40000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "DoS": {
+          "n": 25000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "MQTT": {
+          "n": 5000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 0.901804,
+          "recall_loss_points": 9.819599999999994,
+          "hit_rate": 0.1002,
+          "skip_rate_expected": 0.09819599999999999
+        },
+        "Recon": {
+          "n": 5000,
+          "baseline_recall": 0.9782,
+          "cache_recall_expected": 0.9725159999999999,
+          "recall_loss_points": 0.5684000000000022,
+          "hit_rate": 0.0092,
+          "skip_rate_expected": 0.009016
+        },
+        "Spoofing": {
+          "n": 5000,
+          "baseline_recall": 0.6772,
+          "cache_recall_expected": 0.6550520000000001,
+          "recall_loss_points": 2.2147999999999946,
+          "hit_rate": 0.2284,
+          "skip_rate_expected": 0.22383199999999998
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 801,
+        "insertions_fn_attack": 39,
+        "insertions_benign": 762,
+        "distinct_trusted_fingerprints_at_end": 20
+      }
+    },
+    "tau0.95_k3consec": {
+      "baseline_attack_recall": 0.9784625,
+      "mean": {
+        "skip_rate": 0.17554740000000002,
+        "benign_skip_rate": 0.849415,
+        "attack_skip_rate": 0.007080499999999999,
+        "hit_rate": 0.17913,
+        "attack_recall": 0.9772129999999999,
+        "recall_loss_vs_baseline": 0.0012495000000001255
+      },
+      "per_family": {
+        "Benign": {
+          "n": 20000,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.86675,
+          "skip_rate_expected": 0.849415
+        },
+        "DDoS": {
+          "n": 40000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "DoS": {
+          "n": 25000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "MQTT": {
+          "n": 5000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 0.988044,
+          "recall_loss_points": 1.1955999999999967,
+          "hit_rate": 0.0122,
+          "skip_rate_expected": 0.011956000000000001
+        },
+        "Recon": {
+          "n": 5000,
+          "baseline_recall": 0.9782,
+          "cache_recall_expected": 0.9782,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "Spoofing": {
+          "n": 5000,
+          "baseline_recall": 0.6772,
+          "cache_recall_expected": 0.669164,
+          "recall_loss_points": 0.8036000000000043,
+          "hit_rate": 0.1034,
+          "skip_rate_expected": 0.101332
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 485,
+        "insertions_fn_attack": 11,
+        "insertions_benign": 474,
+        "distinct_trusted_fingerprints_at_end": 10
+      }
+    },
+    "tau0.99_k1cum": {
+      "baseline_attack_recall": 0.9784625,
+      "mean": {
+        "skip_rate": 0.190512,
+        "benign_skip_rate": 0.883176,
+        "attack_skip_rate": 0.017346,
+        "hit_rate": 0.1944,
+        "attack_recall": 0.9659675,
+        "recall_loss_vs_baseline": 0.012495000000000034
+      },
+      "per_family": {
+        "Benign": {
+          "n": 20000,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.9012,
+          "skip_rate_expected": 0.883176
+        },
+        "DDoS": {
+          "n": 40000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "DoS": {
+          "n": 25000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "MQTT": {
+          "n": 5000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 0.810272,
+          "recall_loss_points": 18.9728,
+          "hit_rate": 0.1936,
+          "skip_rate_expected": 0.18972799999999998
+        },
+        "Recon": {
+          "n": 5000,
+          "baseline_recall": 0.9782,
+          "cache_recall_expected": 0.9782,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "Spoofing": {
+          "n": 5000,
+          "baseline_recall": 0.6772,
+          "cache_recall_expected": 0.667008,
+          "recall_loss_points": 1.0191999999999979,
+          "hit_rate": 0.0896,
+          "skip_rate_expected": 0.087808
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 552,
+        "insertions_fn_attack": 8,
+        "insertions_benign": 544,
+        "distinct_trusted_fingerprints_at_end": 5
+      }
+    },
+    "tau0.99_k3consec": {
+      "baseline_attack_recall": 0.9784625,
+      "mean": {
+        "skip_rate": 0.16981439999999998,
+        "benign_skip_rate": 0.8333430000000001,
+        "attack_skip_rate": 0.003932249999999999,
+        "hit_rate": 0.17328,
+        "attack_recall": 0.9745302499999999,
+        "recall_loss_vs_baseline": 0.0039322500000000815
+      },
+      "per_family": {
+        "Benign": {
+          "n": 20000,
+          "baseline_recall": null,
+          "cache_recall_expected": null,
+          "recall_loss_points": null,
+          "hit_rate": 0.85035,
+          "skip_rate_expected": 0.8333430000000001
+        },
+        "DDoS": {
+          "n": 40000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "DoS": {
+          "n": 25000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 1.0,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "MQTT": {
+          "n": 5000,
+          "baseline_recall": 1.0,
+          "cache_recall_expected": 0.937084,
+          "recall_loss_points": 6.291599999999997,
+          "hit_rate": 0.0642,
+          "skip_rate_expected": 0.06291599999999999
+        },
+        "Recon": {
+          "n": 5000,
+          "baseline_recall": 0.9782,
+          "cache_recall_expected": 0.9782,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        },
+        "Spoofing": {
+          "n": 5000,
+          "baseline_recall": 0.6772,
+          "cache_recall_expected": 0.6772,
+          "recall_loss_points": 0.0,
+          "hit_rate": 0.0,
+          "skip_rate_expected": 0.0
+        }
+      },
+      "sampling": "analytic expectation over p (seed SD in reserve <=1.6e-4)",
+      "insertions": {
+        "insertions_total": 367,
+        "insertions_fn_attack": 0,
+        "insertions_benign": 367,
+        "distinct_trusted_fingerprints_at_end": 3
+      }
+    }
+  }
+}
